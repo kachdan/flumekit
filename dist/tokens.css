@@ -1,0 +1,65 @@
+:root {
+  --fk-color-neutral-0: #ffffff;
+  --fk-color-neutral-50: #f7f8fa;
+  --fk-color-neutral-100: #eef0f4;
+  --fk-color-neutral-200: #dde1e8;
+  --fk-color-neutral-300: #c3c9d4;
+  --fk-color-neutral-400: #98a1b2;
+  --fk-color-neutral-500: #6b7487;
+  --fk-color-neutral-600: #4b5468;
+  --fk-color-neutral-700: #333b4f;
+  --fk-color-neutral-800: #1d2438;
+  --fk-color-neutral-900: #0b1226;
+  --fk-color-indigo-100: #e6e8fb;
+  --fk-color-indigo-300: #8a93ff;
+  --fk-color-indigo-500: #3b46c4;
+  --fk-color-indigo-700: #1f2a8a;
+  --fk-color-teal-100: #dcf5f3;
+  --fk-color-teal-500: #0fa39b;
+  --fk-color-teal-700: #0b7a74;
+  --fk-color-paper: #f4f1ea;
+  --fk-space-0: 0px;
+  --fk-space-1: 2px;
+  --fk-space-2: 4px;
+  --fk-space-3: 8px;
+  --fk-space-4: 12px;
+  --fk-space-5: 16px;
+  --fk-space-6: 24px;
+  --fk-space-7: 32px;
+  --fk-space-8: 48px;
+  --fk-space-9: 64px;
+  --fk-radius-none: 0px;
+  --fk-radius-sm: 4px;
+  --fk-radius-md: 8px;
+  --fk-radius-lg: 16px;
+  --fk-radius-full: 999px;
+  --fk-color-bg-default: var(--fk-color-paper);
+  --fk-color-bg-surface: var(--fk-color-neutral-0);
+  --fk-color-bg-inverse: var(--fk-color-neutral-900);
+  --fk-color-text-default: var(--fk-color-neutral-900);
+  --fk-color-text-muted: var(--fk-color-neutral-600);
+  --fk-color-text-inverse: var(--fk-color-neutral-0);
+  --fk-color-border-default: var(--fk-color-neutral-200);
+  --fk-color-border-strong: var(--fk-color-neutral-400);
+  --fk-color-action-primary: var(--fk-color-indigo-500);
+  --fk-color-action-primary-text: var(--fk-color-neutral-0);
+  --fk-color-accent-default: var(--fk-color-teal-500);
+  --fk-color-accent-text: var(--fk-color-teal-700);
+  --fk-color-focus-ring: var(--fk-color-indigo-500);
+}
+
+[data-theme="dark"] {
+  --fk-color-bg-default: var(--fk-color-neutral-900);
+  --fk-color-bg-surface: var(--fk-color-neutral-800);
+  --fk-color-bg-inverse: var(--fk-color-neutral-0);
+  --fk-color-text-default: var(--fk-color-neutral-0);
+  --fk-color-text-muted: var(--fk-color-neutral-300);
+  --fk-color-text-inverse: var(--fk-color-neutral-900);
+  --fk-color-border-default: var(--fk-color-neutral-700);
+  --fk-color-border-strong: var(--fk-color-neutral-500);
+  --fk-color-action-primary: var(--fk-color-indigo-300);
+  --fk-color-action-primary-text: var(--fk-color-neutral-900);
+  --fk-color-accent-default: var(--fk-color-teal-500);
+  --fk-color-accent-text: var(--fk-color-teal-500);
+  --fk-color-focus-ring: var(--fk-color-indigo-300);
+}

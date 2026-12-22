@@ -1,0 +1,19 @@
+{
+  "$description": "Semantic color tokens. Each has a light and a dark value, both pointing at primitives.",
+  "color": {
+    "$type": "color",
+    "bg":      { "default": { "$value": { "light": "{color.paper}",       "dark": "{color.neutral.900}" } },
+                 "surface": { "$value": { "light": "{color.neutral.0}",   "dark": "{color.neutral.800}" } },
+                 "inverse": { "$value": { "light": "{color.neutral.900}", "dark": "{color.neutral.0}" } } },
+    "text":    { "default": { "$value": { "light": "{color.neutral.900}", "dark": "{color.neutral.0}" } },
+                 "muted":   { "$value": { "light": "{color.neutral.600}", "dark": "{color.neutral.300}" } },
+                 "inverse": { "$value": { "light": "{color.neutral.0}",   "dark": "{color.neutral.900}" } } },
+    "border":  { "default": { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } },
+                 "strong":  { "$value": { "light": "{color.neutral.400}", "dark": "{color.neutral.500}" } } },
+    "action":  { "primary":       { "$value": { "light": "{color.indigo.500}", "dark": "{color.indigo.300}" } },
+                 "primary-text":  { "$value": { "light": "{color.neutral.0}",  "dark": "{color.neutral.900}" } } },
+    "accent":  { "default": { "$value": { "light": "{color.teal.500}",    "dark": "{color.teal.500}" }, "$description": "Decorative only. 2.77 to 1 on paper, so never use it for text or icons that carry meaning." },
+                 "text":    { "$value": { "light": "{color.teal.700}",    "dark": "{color.teal.500}" }, "$description": "Teal that is safe for text." } },
+    "focus":   { "ring":    { "$value": { "light": "{color.indigo.500}",  "dark": "{color.indigo.300}" } } }
+  }
+}
