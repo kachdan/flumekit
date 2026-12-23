@@ -13,35 +13,60 @@ const stages = [
 
 /** The flume: a channel that narrows from everything that happened to what needs a person. */
 function Flume() {
-  // 4 stages, each 170 wide, joined by 105 wide connectors, on a 1000 wide canvas.
+  // Drawn at the real pixel width so corners never stretch on wide screens.
+  const wrap = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(1000);
+  useEffect(() => {
+    const el = wrap.current; if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(320, Math.round(e.contentRect.width))));
+    ro.observe(el); return () => ro.disconnect();
+  }, []);
+  const H = 124, cy = 62;
   const h = [124, 72, 38, 18];
-  const x = [0, 275, 550, 825];
-  const w = 175;
-  const cy = 62;
+  const w = W * 0.175, gap = (W - 4 * w) / 3;
+  const x = [0, 1, 2, 3].map((i) => i * (w + gap));
   const fills = ["var(--op-flume-raw)", "var(--op-flume-grouped)", "var(--op-flume-look)", "var(--op-flume-now)"];
+  // Only the outer ends are rounded. Where a band meets a stage, both are square, so nothing notches.
+  const stage = (i: number) => {
+    const x0 = x[i], x1 = x[i] + w, t = cy - h[i] / 2, bt = cy + h[i] / 2;
+    const rl = i === 0 ? 2 : 0, rr = i === 3 ? 4 : 0;
+    return `M${x0 + rl} ${t} H${x1 - rr} Q${x1} ${t} ${x1} ${t + rr} V${bt - rr} Q${x1} ${bt} ${x1 - rr} ${bt} H${x0 + rl} Q${x0} ${bt} ${x0} ${bt - rl} V${t + rl} Q${x0} ${t} ${x0 + rl} ${t} Z`;
+  };
+  const band = (i: number) => {
+    const x0 = x[i] + w, x1 = x[i + 1], m = (x0 + x1) / 2, a = h[i] / 2, b = h[i + 1] / 2;
+    return `M${x0} ${cy - a} C${m} ${cy - a} ${m} ${cy - b} ${x1} ${cy - b} L${x1} ${cy + b} C${m} ${cy + b} ${m} ${cy + a} ${x0} ${cy + a} Z`;
+  };
   return (
-    <svg className="op-flume" viewBox="0 0 1000 124" preserveAspectRatio="none" role="img"
-      aria-label="1,912 raw events narrow to 128 alerts after grouping, 24 worth a look, and 7 that need you now">
-      <defs>
-        {[0, 1, 2].map((i) => (
-          <linearGradient key={i} id={`op-c${i}`} x1="0" x2="1">
-            <stop offset="0" style={{ stopColor: fills[i], stopOpacity: 0.55 }} />
-            <stop offset="1" style={{ stopColor: fills[i + 1], stopOpacity: 0.55 }} />
+    <div ref={wrap} className="op-flume-wrap">
+      <svg className="op-flume" viewBox={`0 0 ${W} ${H}`} role="img"
+        aria-label="1,912 raw events narrow to 128 alerts after grouping, 24 worth a look, and 7 that need you now">
+        <defs>
+          {[0, 1, 2].map((i) => (
+            <linearGradient key={i} id={`op-c${i}`} x1="0" x2="1">
+              <stop offset="0" style={{ stopColor: fills[i], stopOpacity: 0.55 }} />
+              <stop offset="1" style={{ stopColor: fills[i + 1], stopOpacity: 0.55 }} />
+            </linearGradient>
+          ))}
+          <linearGradient id="op-sheen" x1="0" x2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
-        ))}
-        <filter id="op-glow" x="-20%" y="-200%" width="140%" height="500%">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
-      </defs>
-      {[0, 1, 2].map((i) => {
-        const x0 = x[i] + w, x1 = x[i + 1], m = (x0 + x1) / 2;
-        const a = h[i] / 2, b = h[i + 1] / 2;
-        return <path key={i} fill={`url(#op-c${i})`}
-          d={`M${x0} ${cy - a} C${m} ${cy - a} ${m} ${cy - b} ${x1} ${cy - b} L${x1} ${cy + b} C${m} ${cy + b} ${m} ${cy + a} ${x0} ${cy + a} Z`} />;
-      })}
-      <rect className="op-flume__glow" x={x[3]} y={cy - 9} width={w} height={18} rx="4" fill={fills[3]} filter="url(#op-glow)" />
-      {h.map((hh, i) => <rect key={i} x={x[i]} y={cy - hh / 2} width={w} height={hh} rx={i === 3 ? 4 : 2} fill={fills[i]} />)}
-    </svg>
+          <clipPath id="op-flume-bands">{[0, 1, 2].map((i) => <path key={i} d={band(i)} />)}</clipPath>
+          <clipPath id="op-flume-draw"><rect className="op-flume__reveal" x="0" y="0" width={W} height={H} /></clipPath>
+          <filter id="op-glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10" /></filter>
+        </defs>
+        <g clipPath="url(#op-flume-draw)">
+          {[0, 1, 2].map((i) => <path key={i} fill={`url(#op-c${i})`} d={band(i)} />)}
+          {/* The water moving through the channel: a slow sheen inside the bands only. */}
+          <g clipPath="url(#op-flume-bands)">
+            <rect className="op-flume__sheen" x={-W * 0.3} y="0" width={W * 0.3} height={H} fill="url(#op-sheen)" style={{ ["--op-w" as string]: `${W * 1.3}px` }} />
+          </g>
+          <rect className="op-flume__glow" x={x[3]} y={cy - 9} width={w} height={18} rx="4" fill={fills[3]} filter="url(#op-glow)" />
+          {h.map((_, i) => <path key={i} d={stage(i)} fill={fills[i]} />)}
+        </g>
+      </svg>
+    </div>
   );
 }
 
