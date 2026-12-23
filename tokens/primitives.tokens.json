@@ -2,50 +2,110 @@
   "color": {
     "$type": "color",
     "neutral": {
-      "0":   { "$value": "#ffffff" },
-      "50":  { "$value": "#f7f8fa" },
-      "100": { "$value": "#eef0f4" },
-      "200": { "$value": "#dde1e8" },
-      "300": { "$value": "#c3c9d4" },
-      "400": { "$value": "#98a1b2" },
-      "500": { "$value": "#6b7487" },
-      "600": { "$value": "#4b5468" },
-      "700": { "$value": "#333b4f" },
-      "800": { "$value": "#1d2438" },
-      "900": { "$value": "#0b1226", "$description": "Ink, the logo's flume color" }
+      "0": {
+        "$value": "#ffffff"
+      },
+      "50": {
+        "$value": "#f7f8fa"
+      },
+      "100": {
+        "$value": "#eef0f4"
+      },
+      "200": {
+        "$value": "#dde1e8"
+      },
+      "300": {
+        "$value": "#c3c9d4"
+      },
+      "400": {
+        "$value": "#98a1b2"
+      },
+      "500": {
+        "$value": "#6b7487"
+      },
+      "600": {
+        "$value": "#4b5468"
+      },
+      "700": {
+        "$value": "#333b4f"
+      },
+      "800": {
+        "$value": "#1d2438"
+      },
+      "900": {
+        "$value": "#0b1226",
+        "$description": "Ink, the logo color for flume"
+      }
     },
-    "indigo": {
-      "100": { "$value": "#e6e8fb" },
-      "300": { "$value": "#8a93ff", "$description": "kit on dark backgrounds" },
-      "500": { "$value": "#3b46c4", "$description": "kit, the code color" },
-      "700": { "$value": "#1f2a8a" }
+    "purple": {
+      "100": {
+        "$value": "#f1e8fa"
+      },
+      "300": {
+        "$value": "#b98be6",
+        "$description": "kit and dots on dark backgrounds"
+      },
+      "500": {
+        "$value": "#6e17ac",
+        "$description": "Brand purple: kit and the token dots"
+      },
+      "700": {
+        "$value": "#4f0f7d"
+      }
     },
-    "teal": {
-      "100": { "$value": "#dcf5f3" },
-      "500": { "$value": "#0fa39b", "$description": "The token dots, the design color" },
-      "700": { "$value": "#0b7a74" }
-    },
-    "paper": { "$value": "#f4f1ea" }
+    "paper": {
+      "$value": "#f4f1ea"
+    }
   },
   "space": {
     "$type": "dimension",
-    "0":  { "$value": "0px" },
-    "1":  { "$value": "2px" },
-    "2":  { "$value": "4px" },
-    "3":  { "$value": "8px" },
-    "4":  { "$value": "12px" },
-    "5":  { "$value": "16px" },
-    "6":  { "$value": "24px" },
-    "7":  { "$value": "32px" },
-    "8":  { "$value": "48px" },
-    "9":  { "$value": "64px" }
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "2px"
+    },
+    "2": {
+      "$value": "4px"
+    },
+    "3": {
+      "$value": "8px"
+    },
+    "4": {
+      "$value": "12px"
+    },
+    "5": {
+      "$value": "16px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "7": {
+      "$value": "32px"
+    },
+    "8": {
+      "$value": "48px"
+    },
+    "9": {
+      "$value": "64px"
+    }
   },
   "radius": {
     "$type": "dimension",
-    "none": { "$value": "0px" },
-    "sm":   { "$value": "4px" },
-    "md":   { "$value": "8px" },
-    "lg":   { "$value": "16px" },
-    "full": { "$value": "999px" }
+    "none": {
+      "$value": "0px"
+    },
+    "sm": {
+      "$value": "4px"
+    },
+    "md": {
+      "$value": "8px"
+    },
+    "lg": {
+      "$value": "16px"
+    },
+    "full": {
+      "$value": "999px"
+    }
   }
 }

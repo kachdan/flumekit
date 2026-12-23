@@ -11,4 +11,4 @@ A design system built so one token change flows to Figma and to code together, f
 
 ## Brand colors
 
-Ink #0b1226, indigo #3b46c4, light indigo #8a93ff, teal #0fa39b, paper #f4f1ea.
+Ink #0b1226, purple #6e17ac, light purple #b98be6 (on dark), paper #f4f1ea.
