@@ -18,3 +18,15 @@ A design system built so one token change flows to Figma and to code together, f
 ## Brand colors
 
 Ink #0b1226, blue violet #4b2bc8, light violet #a99bf0 (on dark), paper #f4f1ea.
+
+## Storybook
+
+The workshop for every component: live controls, light and dark, and an accessibility check on each story.
+
+```
+npm install
+npm run storybook        # local, at localhost:6006
+npm run build-storybook  # static site in storybook-static/
+```
+
+Each component's docs say why it exists, when to use it and when not to, so a teammate or an AI agent can pick the right one.

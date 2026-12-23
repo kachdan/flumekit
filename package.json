@@ -7,8 +7,28 @@
   "main": "src/index.ts",
   "scripts": {
     "tokens": "node scripts/build-css.mjs",
-    "demo": "node scripts/build-css.mjs && esbuild demo/main.tsx --bundle --jsx=automatic --outdir=demo/build"
+    "demo": "node scripts/build-css.mjs && esbuild demo/main.tsx --bundle --jsx=automatic --outdir=demo/build",
+    "storybook": "node scripts/build-css.mjs && storybook dev -p 6006",
+    "build-storybook": "node scripts/build-css.mjs && storybook build -o storybook-static"
   },
-  "peerDependencies": { "react": ">=18", "react-dom": ">=18" },
-  "devDependencies": { "esbuild": "^0.24.0", "typescript": "^5.6.0", "@types/react": "^18.3.0", "@types/react-dom": "^18.3.0" }
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
 }

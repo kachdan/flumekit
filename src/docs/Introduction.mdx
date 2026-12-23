@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Start here/Built to flow" />
+
+# FlumeKit
+
+**Built to flow. Quiet until it matters.**
+
+A flume is a channel that guides water to where it needs to go. These rules are that channel. Every component passes through the same corners, strokes, spacing and voice, so they all arrive at the same place.
+
+Surfaces stay calm and flat. Light shows up in only 2 places: the primary button, lit from above, and layers that float, like menus and dialogs. When something stands out, it is because it is important.
+
+## The 7 rules
+
+1. **Corners follow the role, not the size.** Mark 2, control 6, container 12, overlay 16, pill fully round. A corner inside another is the outer corner minus the gap.
+2. **One stroke.** Every line is 1px. 2px only means something changed: focus, selected or error.
+3. **A 4px grid.** Inside components only 4, 8, 12, 16 and 24. Label to field 8, field to hint 4.
+4. **Three heights.** 32, 40 and 48, shared by buttons and fields so they always line up.
+5. **Focus is never hidden.** The same 2px violet ring with a 2px gap on every component.
+6. **Flat until it floats.** No shadows on cards. Shadows only on menus and dialogs.
+7. **Voice.** Sentence case. Buttons start with a verb. Errors say what happened and how to fix it. Color changes take 120ms, movement 200ms, and both turn off for reduced motion.
+
+## Light and dark, as equals
+
+Dark mode is not the light theme flipped. Each color is picked and checked on its own, so it stays calm at 9 at night in a dark room. Use the Theme button in the toolbar to switch.
+
+## For people and AI agents
+
+Every value is a token with a plain name, like `--fk-radius-control` or `--fk-color-status-danger-text`. Every component says why it exists, when to use it and when not to, so a teammate or an agent can make the right choice without asking.
