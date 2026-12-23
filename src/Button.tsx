@@ -1,11 +1,11 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import "./button.css";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Visual weight. Primary for the one main action on a screen. */
+  /** Visual weight. Primary for the one main action on a screen. Danger for destructive actions like Delete. */
   variant?: ButtonVariant;
   /** Height: sm 32px, md 40px, lg 48px. */
   size?: ButtonSize;

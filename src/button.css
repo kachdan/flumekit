@@ -47,6 +47,12 @@
   box-shadow: none;
 }
 
+/* Danger: destructive actions. Flat on purpose. Only the primary button is lit,
+   so Delete never looks more inviting than the safe choice. */
+.fk-button--danger { background: var(--fk-color-action-danger); color: var(--fk-color-action-danger-text); }
+.fk-button--danger:hover, .fk-button--danger[data-demo-state="hover"] { background: var(--fk-color-action-danger-hover); }
+.fk-button--danger:active, .fk-button--danger[data-demo-state="pressed"] { background: var(--fk-color-action-danger-pressed); }
+
 .fk-button--secondary { background: transparent; border-color: var(--fk-color-border-strong); color: var(--fk-color-text-default); }
 .fk-button--secondary:hover, .fk-button--secondary[data-demo-state="hover"] { background: var(--fk-color-action-subtle-hover); }
 .fk-button--secondary:active, .fk-button--secondary[data-demo-state="pressed"] { background: var(--fk-color-action-subtle-pressed); }

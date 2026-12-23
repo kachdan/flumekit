@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { Button } from "../src";
 
-const variants = ["primary", "secondary", "ghost"] as const;
+const variants = ["primary", "danger", "secondary", "ghost"] as const;
 const sizes = ["sm", "md", "lg"] as const;
 const states = ["default", "hover", "pressed", "focus", "disabled"] as const;
 
