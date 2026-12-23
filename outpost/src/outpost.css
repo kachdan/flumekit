@@ -59,7 +59,7 @@ svg { flex: none; }
 }
 .op-top__title h1 { font: var(--fk-type-h3-weight) 20px/28px var(--fk-font-family-sans); }
 .op-top__title p { color: var(--fk-color-text-muted); font-size: var(--fk-type-caption-size); }
-.op-top__actions { margin-left: auto; display: flex; align-items: center; gap: var(--fk-space-2); }
+.op-top__actions { margin-left: auto; display: flex; align-items: center; gap: var(--fk-space-3); }
 .op-search {
   display: flex; align-items: center; gap: var(--fk-space-2); width: 300px; height: var(--fk-control-height-sm);
   padding: 0 var(--fk-space-3); border: var(--fk-stroke-default) solid var(--fk-color-border-control); border-radius: var(--fk-radius-control);
@@ -75,7 +75,7 @@ svg { flex: none; }
 .op-card { background: var(--fk-color-bg-surface); border: var(--fk-stroke-default) solid var(--fk-color-border-default); border-radius: var(--fk-radius-container); padding: var(--fk-space-6); }
 .op-card--flush { padding: 0; overflow: hidden; }
 .op-stack { display: grid; gap: var(--fk-space-5); align-content: start; }
-.op-row { display: flex; align-items: center; gap: var(--fk-space-2); flex-wrap: wrap; }
+.op-row { display: flex; align-items: center; gap: var(--fk-space-3); flex-wrap: wrap; }
 .op-row--end { justify-content: flex-end; }
 .op-push { margin-left: auto; }
 .op-muted { color: var(--fk-color-text-muted); }
@@ -115,7 +115,7 @@ svg { flex: none; }
 .op-stage dt { color: var(--fk-color-text-muted); font-size: var(--fk-type-caption-size); }
 .op-stage--look dd { color: var(--fk-color-status-warning-text); }
 .op-stage--now dd { color: var(--fk-color-status-danger-text); }
-.op-filters { display: flex; align-items: center; gap: var(--fk-space-2); flex-wrap: wrap; padding: var(--fk-space-3) var(--fk-space-4); border-bottom: var(--fk-stroke-default) solid var(--fk-color-border-default); }
+.op-filters { display: flex; align-items: center; gap: var(--fk-space-3); flex-wrap: wrap; padding: var(--fk-space-3) var(--fk-space-4); border-bottom: var(--fk-stroke-default) solid var(--fk-color-border-default); }
 .op-select {
   all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: var(--fk-space-2);
   height: var(--fk-control-height-sm); padding: 0 var(--fk-space-3); border-radius: var(--fk-radius-control);
@@ -127,9 +127,9 @@ svg { flex: none; }
 
 .op-panel { position: sticky; top: 100px; padding: 0; display: flex; flex-direction: column; max-height: calc(100vh - 124px); }
 .op-panel__scroll { overflow: auto; padding: var(--fk-space-5); display: grid; gap: var(--fk-space-4); align-content: start; }
-.op-panel__meta { display: flex; align-items: center; gap: var(--fk-space-2); }
+.op-panel__meta { display: flex; align-items: center; gap: var(--fk-space-3); }
 .op-panel__title { font: var(--fk-type-h2-weight) 22px/30px var(--fk-font-family-sans); }
-.op-panel__actions { display: flex; gap: var(--fk-space-2); align-items: center; padding: var(--fk-space-4) var(--fk-space-5); border-top: var(--fk-stroke-default) solid var(--fk-color-border-default); margin-top: auto; }
+.op-panel__actions { display: flex; gap: var(--fk-space-3); align-items: center; padding: var(--fk-space-4) var(--fk-space-5); border-top: var(--fk-stroke-default) solid var(--fk-color-border-default); margin-top: auto; }
 .op-panel__actions .fk-button--ghost { margin-left: auto; }
 .op-tabpanel { display: grid; gap: var(--fk-space-4); }
 .op-facts { display: grid; gap: var(--fk-space-2); }
@@ -257,12 +257,16 @@ svg { flex: none; }
 }
 .op-rowlink.op-mono { font-family: var(--fk-font-family-mono); }
 
-/* Page change: the skeleton holds the layout, then the content settles in, a short fade and a small rise. */
-.op-enter { animation: op-enter var(--fk-motion-duration-move) var(--fk-motion-easing-standard) both; }
-.op-enter > * { animation: op-enter calc(var(--fk-motion-duration-move) * 1.5) var(--fk-motion-easing-standard) both; }
-.op-enter > *:nth-child(2) { animation-delay: 40ms; }
-@keyframes op-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Page change: the skeleton fades in, then the content fades in over it as the skeleton fades out. Same easing as every FlumeKit move. */
+.op-stage-wrap { display: grid; }
+.op-stage-wrap > * { grid-area: 1 / 1; min-width: 0; }
+.op-sk-layer { animation: op-fade-in 180ms var(--fk-motion-easing-standard) both; }
+.op-sk-layer--out { animation: op-fade-out 320ms var(--fk-motion-easing-standard) both; pointer-events: none; }
+.op-enter { animation: op-enter 360ms var(--fk-motion-easing-standard) both; }
+@keyframes op-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes op-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes op-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .op-sk-rows { display: grid; gap: var(--fk-space-6); padding: var(--fk-space-3) 0; }
 .op-sk-row { display: grid; gap: var(--fk-space-5); align-items: center; }
 .fk-nav-item { transition-property: background-color, color; }
-@media (prefers-reduced-motion: reduce) { .op-enter, .op-enter > * { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .op-enter, .op-sk-layer, .op-sk-layer--out { animation: none; } .op-sk-layer--out { opacity: 0; } }

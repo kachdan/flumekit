@@ -53,6 +53,7 @@ export function ScreenSkeleton({ route }: { route: string }) {
   return (
     <div className="op-stack">
       <div className="op-row">{[90, 90, 70, 60].map((w, i) => <Skeleton key={i} width={w} height={20} />)}</div>
+      {route === "alerts" && <Skeleton shape="control" />}
       <div className="op-card"><Rows n={10} cols="96px 1fr 140px 90px" /></div>
     </div>
   );

@@ -4,8 +4,9 @@ FlumeKit follows semantic versioning. Before 1.0, a minor version can change a c
 
 ## Unreleased
 
+- Rule 3: 8 between buttons and controls, everywhere. Applied to Outpost and the stories.
 - Skeleton component: text, control, container and circle shapes, a slow flow gradient, still under reduced motion.
-- Outpost: page changes show a skeleton for half a second, then the content fades in with a small rise.
+- Outpost: page changes fade the skeleton in, then crossfade to the content with a small rise, so nothing snaps. Skeleton sweep is slower and softer.
 - Outpost, the concept product, built in code from FlumeKit components (outpost/).
 - Incident card: owner is optional, with ownerLabel for Unassigned or Auto.
 - Spacing fixes to match Figma: Badge, Table cells (16), Tabs (24 between tabs), Nav item, Meter, Incident card, Stat card, Switch.

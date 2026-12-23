@@ -35,7 +35,7 @@ export const Ghost = meta.story({ args: { variant: "ghost", children: "Add filte
 
 export const Sizes = meta.story({
   render: (args) => (
-    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
       <Button {...args} size="sm">Small</Button>
       <Button {...args} size="md">Medium</Button>
       <Button {...args} size="lg">Large</Button>

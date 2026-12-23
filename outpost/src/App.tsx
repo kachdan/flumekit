@@ -39,9 +39,16 @@ function readRoute(): Route {
 export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [loading, setLoading] = useState(true);
-  // A short, honest pause: the skeleton shows the shape of the page, then the content settles in.
-  useEffect(() => { setLoading(true); const t = window.setTimeout(() => setLoading(false), 500); return () => window.clearTimeout(t); }, [route]);
+  // A short, honest pause: the skeleton fades in with the shape of the page, then the content
+  // fades in on top of it while the skeleton fades out, so nothing snaps.
+  const [phase, setPhase] = useState<"loading" | "crossfade" | "done">("loading");
+  useEffect(() => {
+    setPhase("loading");
+    const a = window.setTimeout(() => setPhase("crossfade"), 450);
+    const b = window.setTimeout(() => setPhase("done"), 450 + 320);
+    return () => { window.clearTimeout(a); window.clearTimeout(b); };
+  }, [route]);
+  const loading = phase === "loading";
 
   useEffect(() => {
     const on = () => { setRoute(readRoute()); document.getElementById("main")?.focus(); window.scrollTo(0, 0); };
@@ -88,7 +95,10 @@ export function App() {
           </div>
         </header>
         <main id="main" tabIndex={-1} className="op-main" aria-busy={loading}>
-          {loading ? <><span className="op-visually-hidden" role="status">Loading {title}</span><ScreenSkeleton route={route} /></> : <div key={route} className="op-enter">
+          <span className="op-visually-hidden" role="status">{loading ? `Loading ${title}` : ""}</span>
+          <div className="op-stage-wrap">
+          {phase !== "done" && <div key={`sk-${route}`} className={`op-sk-layer${phase === "crossfade" ? " op-sk-layer--out" : ""}`} aria-hidden="true"><ScreenSkeleton route={route} /></div>}
+          {!loading && <div key={route} className="op-enter">
           {route === "overview" && <Overview />}
           {route === "alerts" && <Alerts />}
           {route === "incidents" && <Incidents />}
@@ -97,6 +107,7 @@ export function App() {
           {route === "reports" && <Reports />}
           {route === "settings" && <Settings />}
           </div>}
+          </div>
           <p className="op-concept op-concept--foot">Concept product. The company, the people and the data are made up.</p>
         </main>
       </div>
