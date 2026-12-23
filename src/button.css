@@ -1,0 +1,47 @@
+/* FlumeKit Button. Every value comes from dist/tokens.css. */
+.fk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fk-space-3);
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--fk-radius-md);
+  font-family: var(--fk-type-label-family);
+  font-size: var(--fk-type-label-size);
+  line-height: var(--fk-type-label-line-height);
+  font-weight: var(--fk-type-label-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.fk-button--sm { height: 32px; padding-inline: var(--fk-space-4); font-size: var(--fk-type-body-sm-size); line-height: var(--fk-type-body-sm-line-height); }
+.fk-button--md { height: 40px; padding-inline: var(--fk-space-5); }
+.fk-button--lg { height: 48px; padding-inline: var(--fk-space-6); font-size: var(--fk-type-label-lg-size); line-height: var(--fk-type-label-lg-line-height); }
+
+.fk-button--primary { background: var(--fk-color-action-primary); color: var(--fk-color-action-primary-text); }
+.fk-button--primary:hover, .fk-button--primary[data-demo-state="hover"] { background: var(--fk-color-action-primary-hover); }
+.fk-button--primary:active, .fk-button--primary[data-demo-state="pressed"] { background: var(--fk-color-action-primary-pressed); }
+
+.fk-button--secondary { background: transparent; border-color: var(--fk-color-border-strong); color: var(--fk-color-text-default); }
+.fk-button--secondary:hover, .fk-button--secondary[data-demo-state="hover"] { background: var(--fk-color-action-subtle-hover); }
+.fk-button--secondary:active, .fk-button--secondary[data-demo-state="pressed"] { background: var(--fk-color-action-subtle-pressed); }
+
+.fk-button--ghost { background: transparent; color: var(--fk-color-accent-default); }
+.fk-button--ghost:hover, .fk-button--ghost[data-demo-state="hover"] { background: var(--fk-color-action-subtle-hover); }
+.fk-button--ghost:active, .fk-button--ghost[data-demo-state="pressed"] { background: var(--fk-color-action-subtle-pressed); }
+
+.fk-button:focus-visible, .fk-button[data-demo-state="focus"] {
+  outline: 2px solid var(--fk-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.fk-button:disabled, .fk-button[aria-disabled="true"] {
+  background: var(--fk-color-action-disabled);
+  border-color: transparent;
+  color: var(--fk-color-action-disabled-text);
+  cursor: not-allowed;
+}
+.fk-button--ghost:disabled, .fk-button--ghost[aria-disabled="true"] { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) { .fk-button { transition: none; } }

@@ -41,6 +41,9 @@
       "100": {
         "$value": "#ece9fb"
       },
+      "200": {
+        "$value": "#c9c0f6"
+      },
       "300": {
         "$value": "#a99bf0",
         "$description": "kit and dots on dark backgrounds"
@@ -51,6 +54,9 @@
       },
       "700": {
         "$value": "#351c96"
+      },
+      "900": {
+        "$value": "#26136e"
       }
     },
     "paper": {

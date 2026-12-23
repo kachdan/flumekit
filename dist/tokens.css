@@ -11,9 +11,11 @@
   --fk-color-neutral-800: #1d2438;
   --fk-color-neutral-900: #0b1226;
   --fk-color-violet-100: #ece9fb;
+  --fk-color-violet-200: #c9c0f6;
   --fk-color-violet-300: #a99bf0;
   --fk-color-violet-500: #4b2bc8;
   --fk-color-violet-700: #351c96;
+  --fk-color-violet-900: #26136e;
   --fk-color-paper: #f4f1ea;
   --fk-space-0: 0px;
   --fk-space-1: 2px;
@@ -40,6 +42,12 @@
   --fk-color-border-strong: var(--fk-color-neutral-400);
   --fk-color-action-primary: var(--fk-color-violet-500);
   --fk-color-action-primary-text: var(--fk-color-neutral-0);
+  --fk-color-action-primary-hover: var(--fk-color-violet-700);
+  --fk-color-action-primary-pressed: var(--fk-color-violet-900);
+  --fk-color-action-subtle-hover: var(--fk-color-violet-100);
+  --fk-color-action-subtle-pressed: var(--fk-color-neutral-200);
+  --fk-color-action-disabled: var(--fk-color-neutral-200);
+  --fk-color-action-disabled-text: var(--fk-color-neutral-500);
   --fk-color-accent-default: var(--fk-color-violet-500);
   --fk-color-focus-ring: var(--fk-color-violet-500);
   --fk-font-family-sans: Geist, system-ui, sans-serif;
@@ -87,6 +95,11 @@
   --fk-type-label-line-height: 20px;
   --fk-type-label-weight: var(--fk-font-weight-medium);
   --fk-type-label-letter-spacing: 0em;
+  --fk-type-label-lg-family: var(--fk-font-family-sans);
+  --fk-type-label-lg-size: 16px;
+  --fk-type-label-lg-line-height: 24px;
+  --fk-type-label-lg-weight: var(--fk-font-weight-medium);
+  --fk-type-label-lg-letter-spacing: 0em;
   --fk-type-caption-family: var(--fk-font-family-sans);
   --fk-type-caption-size: 12px;
   --fk-type-caption-line-height: 16px;
@@ -110,6 +123,12 @@
   --fk-color-border-strong: var(--fk-color-neutral-500);
   --fk-color-action-primary: var(--fk-color-violet-300);
   --fk-color-action-primary-text: var(--fk-color-neutral-900);
+  --fk-color-action-primary-hover: var(--fk-color-violet-200);
+  --fk-color-action-primary-pressed: var(--fk-color-violet-100);
+  --fk-color-action-subtle-hover: var(--fk-color-neutral-700);
+  --fk-color-action-subtle-pressed: var(--fk-color-neutral-800);
+  --fk-color-action-disabled: var(--fk-color-neutral-700);
+  --fk-color-action-disabled-text: var(--fk-color-neutral-400);
   --fk-color-accent-default: var(--fk-color-violet-300);
   --fk-color-focus-ring: var(--fk-color-violet-300);
 }

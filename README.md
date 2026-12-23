@@ -10,6 +10,11 @@ A design system built so one token change flows to Figma and to code together, f
 - `node scripts/build-css.mjs` writes `dist/tokens.css` as CSS variables named `--fk-...`. Dark mode uses `[data-theme="dark"]`.
 - The same tokens live as Figma variables in the FlumeKit Figma file (collections Primitives and Semantic, modes Light and Dark).
 
+## Components
+
+- `src/Button.tsx` and `src/button.css`: Button with 3 variants (primary, secondary, ghost), 3 sizes (sm 32px, md 40px, lg 48px), hover, pressed, keyboard focus and disabled. A native button, every value from the tokens.
+- Demo: `npm run demo`, then open `demo/index.html`. Add `data-theme="dark"` on `<html>` for dark mode.
+
 ## Brand colors
 
 Ink #0b1226, blue violet #4b2bc8, light violet #a99bf0 (on dark), paper #f4f1ea.

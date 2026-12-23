@@ -11,7 +11,13 @@
     "border":  { "default": { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } },
                  "strong":  { "$value": { "light": "{color.neutral.400}", "dark": "{color.neutral.500}" } } },
     "action":  { "primary":       { "$value": { "light": "{color.violet.500}", "dark": "{color.violet.300}" } },
-                 "primary-text":  { "$value": { "light": "{color.neutral.0}",  "dark": "{color.neutral.900}" } } },
+                 "primary-text":  { "$value": { "light": "{color.neutral.0}",  "dark": "{color.neutral.900}" } },
+                 "primary-hover":   { "$value": { "light": "{color.violet.700}", "dark": "{color.violet.200}" } },
+                 "primary-pressed": { "$value": { "light": "{color.violet.900}", "dark": "{color.violet.100}" } },
+                 "subtle-hover":    { "$value": { "light": "{color.violet.100}", "dark": "{color.neutral.700}" }, "$description": "Background for secondary and ghost buttons on hover" },
+                 "subtle-pressed":  { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.800}" } },
+                 "disabled":        { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } },
+                 "disabled-text":   { "$value": { "light": "{color.neutral.500}", "dark": "{color.neutral.400}" }, "$description": "Disabled controls are exempt from contrast rules, kept readable anyway" } },
     "accent":  { "default": { "$value": { "light": "{color.violet.500}", "dark": "{color.violet.300}" }, "$description": "Brand accent. 7.5 to 1 on paper and 7.7 to 1 on ink, safe for text." } },
     "focus":   { "ring":    { "$value": { "light": "{color.violet.500}",  "dark": "{color.violet.300}" } } }
   }
