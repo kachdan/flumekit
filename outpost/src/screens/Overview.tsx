@@ -82,7 +82,7 @@ function Replay() {
       <div className="op-live">
         {p < 1
           ? <button type="button" className="op-live__jump" onClick={() => { setPlaying(false); setP(1); }}>Jump to live</button>
-          : <span className="op-live__pill">Live</span>}
+          : <span className="op-live__pill"><span className="op-live__dot" aria-hidden="true" />Live</span>}
       </div>
       <ol className="op-timeline">
         {timeline.map((e) => (

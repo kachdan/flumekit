@@ -46,7 +46,7 @@ export function App() {
   useEffect(() => {
     setPhase("loading");
     const a = window.setTimeout(() => setPhase("crossfade"), 450);
-    const b = window.setTimeout(() => setPhase("done"), 450 + 320);
+    const b = window.setTimeout(() => setPhase("done"), 450 + 200);
     return () => { window.clearTimeout(a); window.clearTimeout(b); };
   }, [route]);
   const loading = phase === "loading";
