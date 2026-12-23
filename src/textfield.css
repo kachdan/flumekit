@@ -1,0 +1,74 @@
+/* FlumeKit TextField. Every value comes from dist/tokens.css.
+   Rules: control corner, one 1px stroke (2px only for error and focus), 3 shared heights,
+   label to field 8, field to hint 4, one focus ring. Flat, it never floats. */
+.fk-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fk-space-3); /* label to field: 8 */
+  font-family: var(--fk-font-family-sans);
+}
+
+.fk-field__label {
+  font-size: var(--fk-type-label-size);
+  line-height: var(--fk-type-label-line-height);
+  font-weight: var(--fk-type-label-weight);
+  color: var(--fk-color-text-default);
+}
+.fk-field__optional { font-weight: var(--fk-font-weight-regular); color: var(--fk-color-text-muted); }
+
+.fk-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: var(--fk-stroke-default) solid var(--fk-color-border-control);
+  border-radius: var(--fk-radius-control);
+  background: var(--fk-color-bg-surface);
+  color: var(--fk-color-text-default);
+  font-family: inherit;
+  font-size: var(--fk-type-body-size);
+  line-height: var(--fk-type-body-line-height);
+  transition: border-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard),
+    box-shadow var(--fk-motion-duration-color) var(--fk-motion-easing-standard);
+}
+.fk-field__input::placeholder { color: var(--fk-color-text-muted); opacity: 1; }
+
+.fk-field--sm .fk-field__input { height: var(--fk-control-height-sm); padding-inline: var(--fk-space-4); font-size: var(--fk-type-body-sm-size); line-height: var(--fk-type-body-sm-line-height); }
+.fk-field--md .fk-field__input { height: var(--fk-control-height-md); padding-inline: var(--fk-space-5); }
+.fk-field--lg .fk-field__input { height: var(--fk-control-height-lg); padding-inline: var(--fk-space-6); font-size: var(--fk-type-body-lg-size); line-height: var(--fk-type-body-lg-line-height); }
+
+.fk-field__input:hover:not(:disabled), .fk-field__input[data-demo-state="hover"] { border-color: var(--fk-color-border-control-hover); }
+
+/* One focus ring everywhere: same width, offset and color as Button. */
+.fk-field__input:focus-visible, .fk-field__input[data-demo-state="focus"] {
+  outline: var(--fk-focus-width) solid var(--fk-color-focus-ring);
+  outline-offset: var(--fk-focus-offset);
+}
+
+/* Error: 2px means a state changed. Drawn as an inner shadow on top of the 1px border,
+   so the field does not grow or shift when it turns red. */
+.fk-field--error .fk-field__input,
+.fk-field--error .fk-field__input:hover {
+  border-color: var(--fk-color-status-danger-default);
+  box-shadow: inset 0 0 0 calc(var(--fk-stroke-state) - var(--fk-stroke-default)) var(--fk-color-status-danger-default);
+}
+
+.fk-field__hint, .fk-field__error {
+  margin: calc(var(--fk-space-2) - var(--fk-space-3)) 0 0; /* field to hint: 4 (the column gap is 8) */
+  font-size: var(--fk-type-body-sm-size);
+  line-height: var(--fk-type-body-sm-line-height);
+}
+.fk-field__hint { color: var(--fk-color-text-muted); }
+
+/* The error has an icon as well as color, so it never relies on red alone. */
+.fk-field__error { display: flex; align-items: flex-start; gap: var(--fk-space-2); color: var(--fk-color-status-danger-text); }
+.fk-field__error svg { flex: none; width: var(--fk-icon-size-sm); height: var(--fk-icon-size-sm); margin-top: 2px; }
+
+.fk-field--disabled .fk-field__input {
+  background: var(--fk-color-action-disabled);
+  border-color: var(--fk-color-action-disabled);
+  color: var(--fk-color-action-disabled-text);
+  cursor: not-allowed;
+}
+.fk-field--disabled .fk-field__label { color: var(--fk-color-action-disabled-text); }
+
+@media (prefers-reduced-motion: reduce) { .fk-field__input { transition: none; } }

@@ -54,6 +54,19 @@
           "light": "{color.neutral.400}",
           "dark": "{color.neutral.500}"
         }
+      },
+      "control": {
+        "$value": {
+          "light": "{color.neutral.500}",
+          "dark": "{color.neutral.400}"
+        },
+        "$description": "Edge of inputs and other fields. At least 3 to 1 against the surface, so the field is findable."
+      },
+      "control-hover": {
+        "$value": {
+          "light": "{color.neutral.700}",
+          "dark": "{color.neutral.300}"
+        }
       }
     },
     "action": {

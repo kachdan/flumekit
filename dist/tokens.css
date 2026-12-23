@@ -78,6 +78,8 @@
   --fk-color-text-inverse: var(--fk-color-neutral-0);
   --fk-color-border-default: var(--fk-color-neutral-200);
   --fk-color-border-strong: var(--fk-color-neutral-400);
+  --fk-color-border-control: var(--fk-color-neutral-500);
+  --fk-color-border-control-hover: var(--fk-color-neutral-700);
   --fk-color-action-primary-top: var(--fk-color-violet-400);
   --fk-color-action-primary: var(--fk-color-violet-500);
   --fk-color-action-primary-highlight: var(--fk-color-highlight-35);
@@ -179,6 +181,8 @@
   --fk-color-text-inverse: var(--fk-color-neutral-900);
   --fk-color-border-default: var(--fk-color-neutral-700);
   --fk-color-border-strong: var(--fk-color-neutral-500);
+  --fk-color-border-control: var(--fk-color-neutral-400);
+  --fk-color-border-control-hover: var(--fk-color-neutral-300);
   --fk-color-action-primary-top: var(--fk-color-violet-200);
   --fk-color-action-primary: var(--fk-color-violet-300);
   --fk-color-action-primary-highlight: var(--fk-color-highlight-55);
