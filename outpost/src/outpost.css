@@ -256,3 +256,13 @@ svg { flex: none; }
   .op-play { background-image: none; background-color: var(--fk-color-action-primary); box-shadow: none; }
 }
 .op-rowlink.op-mono { font-family: var(--fk-font-family-mono); }
+
+/* Page change: the skeleton holds the layout, then the content settles in, a short fade and a small rise. */
+.op-enter { animation: op-enter var(--fk-motion-duration-move) var(--fk-motion-easing-standard) both; }
+.op-enter > * { animation: op-enter calc(var(--fk-motion-duration-move) * 1.5) var(--fk-motion-easing-standard) both; }
+.op-enter > *:nth-child(2) { animation-delay: 40ms; }
+@keyframes op-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.op-sk-rows { display: grid; gap: var(--fk-space-6); padding: var(--fk-space-3) 0; }
+.op-sk-row { display: grid; gap: var(--fk-space-5); align-items: center; }
+.fk-nav-item { transition-property: background-color, color; }
+@media (prefers-reduced-motion: reduce) { .op-enter, .op-enter > * { animation: none; } }

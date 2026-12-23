@@ -8,6 +8,7 @@ import { Devices } from "./screens/Devices";
 import { Identities } from "./screens/Identities";
 import { Reports } from "./screens/Reports";
 import { Settings } from "./screens/Settings";
+import { ScreenSkeleton } from "./ScreenSkeleton";
 
 type Route = "overview" | "alerts" | "incidents" | "devices" | "identities" | "reports" | "settings";
 
@@ -38,6 +39,9 @@ function readRoute(): Route {
 export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [loading, setLoading] = useState(true);
+  // A short, honest pause: the skeleton shows the shape of the page, then the content settles in.
+  useEffect(() => { setLoading(true); const t = window.setTimeout(() => setLoading(false), 500); return () => window.clearTimeout(t); }, [route]);
 
   useEffect(() => {
     const on = () => { setRoute(readRoute()); document.getElementById("main")?.focus(); window.scrollTo(0, 0); };
@@ -83,7 +87,8 @@ export function App() {
             <Button size="sm" onClick={() => { window.location.hash = "#/incidents"; }}>New incident</Button>
           </div>
         </header>
-        <main id="main" tabIndex={-1} className="op-main">
+        <main id="main" tabIndex={-1} className="op-main" aria-busy={loading}>
+          {loading ? <><span className="op-visually-hidden" role="status">Loading {title}</span><ScreenSkeleton route={route} /></> : <div key={route} className="op-enter">
           {route === "overview" && <Overview />}
           {route === "alerts" && <Alerts />}
           {route === "incidents" && <Incidents />}
@@ -91,6 +96,7 @@ export function App() {
           {route === "identities" && <Identities />}
           {route === "reports" && <Reports />}
           {route === "settings" && <Settings />}
+          </div>}
           <p className="op-concept op-concept--foot">Concept product. The company, the people and the data are made up.</p>
         </main>
       </div>

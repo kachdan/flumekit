@@ -24,3 +24,5 @@ export { Table, TableRow } from "./Table";
 export type { RowState } from "./Table";
 export { IncidentCard } from "./IncidentCard";
 export type { IncidentCardProps } from "./IncidentCard";
+export { Skeleton, SkeletonText } from "./Skeleton";
+export type { SkeletonProps, SkeletonShape } from "./Skeleton";
