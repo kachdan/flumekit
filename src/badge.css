@@ -1,0 +1,12 @@
+.fk-badge {
+  display: inline-flex; align-items: center; gap: var(--fk-space-1);
+  padding: 2px var(--fk-space-2);
+  border-radius: var(--fk-radius-pill);
+  font: var(--fk-type-caption-weight) var(--fk-type-caption-size)/var(--fk-type-caption-line-height) var(--fk-font-family-sans);
+  white-space: nowrap;
+}
+.fk-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.fk-badge--critical { background: var(--fk-color-status-danger-subtle); color: var(--fk-color-status-danger-text); }
+.fk-badge--high { background: var(--fk-color-status-warning-subtle); color: var(--fk-color-status-warning-text); }
+.fk-badge--medium { background: var(--fk-color-status-info-subtle); color: var(--fk-color-status-info-text); }
+.fk-badge--low { background: var(--fk-color-action-subtle-hover); color: var(--fk-color-text-muted); }

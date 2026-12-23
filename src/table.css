@@ -1,0 +1,20 @@
+.fk-table { width: 100%; border-collapse: collapse; font-family: var(--fk-font-family-sans); color: var(--fk-color-text-default); }
+.fk-table__caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fk-table th {
+  height: 36px; padding: 0 var(--fk-space-4); text-align: left;
+  font: var(--fk-type-caption-weight) var(--fk-type-caption-size)/var(--fk-type-caption-line-height) var(--fk-font-family-sans);
+  color: var(--fk-color-text-muted);
+}
+.fk-table td {
+  height: 44px; padding: 0 var(--fk-space-4); border-top: var(--fk-stroke-default) solid var(--fk-color-border-default);
+  font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans);
+}
+.fk-table td.fk-mono { font-family: var(--fk-font-family-mono); color: var(--fk-color-text-muted); }
+.fk-table__row:hover { background: var(--fk-color-action-subtle-hover); }
+/* Selected: soft violet wash plus a 2px bar, since 2px means something changed. */
+.fk-table__row--selected, .fk-table__row--selected:hover { background: linear-gradient(to right, color-mix(in srgb, var(--fk-color-accent-default) 22%, transparent), transparent); }
+.fk-table__row--selected td:first-child { box-shadow: inset var(--fk-stroke-state) 0 0 var(--fk-color-accent-default); }
+.fk-table__row--quiet td { color: var(--fk-color-text-muted); }
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .fk-table__row--selected { background: var(--fk-color-action-subtle-hover); }
+}

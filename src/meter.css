@@ -1,0 +1,25 @@
+.fk-meter { display: inline-flex; align-items: center; gap: var(--fk-space-2); }
+.fk-meter__track {
+  position: relative; display: block; width: 140px; height: 6px; overflow: hidden;
+  border-radius: 3px; background: var(--fk-color-border-default);
+}
+/* The scale: green to 40, amber to 70, red above. Lighter on the left. Never a glow. */
+.fk-meter__level {
+  display: block; height: 100%; border-radius: 3px;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0)),
+    linear-gradient(to right,
+      var(--fk-color-status-success-default) 0%,
+      var(--fk-color-status-warning-default) 40%,
+      var(--fk-color-status-warning-default) 55%,
+      var(--fk-color-status-danger-default) 70%,
+      var(--fk-color-status-danger-default) 100%);
+  background-repeat: no-repeat;
+}
+.fk-meter__value {
+  min-width: 2ch; font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans);
+  font-variant-numeric: tabular-nums; color: var(--fk-color-text-default);
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .fk-meter__level { background-image: none; background-color: var(--fk-color-text-default); }
+}

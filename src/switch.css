@@ -1,0 +1,28 @@
+.fk-switch {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-4);
+  min-height: 44px; cursor: pointer; font-family: var(--fk-font-family-sans);
+}
+.fk-switch__text { display: grid; gap: 2px; }
+.fk-switch__label { font: var(--fk-type-label-weight) var(--fk-type-label-size)/var(--fk-type-label-line-height) var(--fk-font-family-sans); color: var(--fk-color-text-default); }
+.fk-switch__desc { font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans); color: var(--fk-color-text-muted); }
+.fk-switch__input {
+  appearance: none; margin: 0; flex: none; position: relative; cursor: inherit;
+  width: 36px; height: 20px; border-radius: var(--fk-radius-pill);
+  background: var(--fk-color-border-control);
+  transition: background-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard);
+}
+.fk-switch__input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--fk-color-bg-surface);
+  transition: transform var(--fk-motion-duration-move) var(--fk-motion-easing-standard);
+}
+.fk-switch:hover .fk-switch__input { background: var(--fk-color-border-control-hover); }
+.fk-switch__input:checked { background: var(--fk-color-action-primary); }
+.fk-switch:hover .fk-switch__input:checked { background: var(--fk-color-action-primary-hover); }
+.fk-switch__input:checked::after { transform: translateX(16px); background: var(--fk-color-action-primary-text); }
+.fk-switch__input:focus-visible { outline: var(--fk-focus-width) solid var(--fk-color-focus-ring); outline-offset: var(--fk-focus-offset); }
+.fk-switch__input:disabled { background: var(--fk-color-action-disabled); }
+.fk-switch__input:disabled::after { background: var(--fk-color-action-disabled-text); }
+.fk-switch:has(.fk-switch__input:disabled) { cursor: not-allowed; }
+.fk-switch:has(.fk-switch__input:disabled) .fk-switch__label { color: var(--fk-color-action-disabled-text); }
+@media (prefers-reduced-motion: reduce) { .fk-switch__input, .fk-switch__input::after { transition: none; } }

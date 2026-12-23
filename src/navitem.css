@@ -1,0 +1,23 @@
+.fk-nav-item {
+  display: flex; align-items: center; gap: var(--fk-space-3);
+  min-height: var(--fk-control-height-md); padding: 0 var(--fk-space-3);
+  border-radius: var(--fk-radius-control); text-decoration: none;
+  font: var(--fk-type-label-weight) var(--fk-type-label-size)/var(--fk-type-label-line-height) var(--fk-font-family-sans);
+  color: var(--fk-color-text-muted);
+  transition: background-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard), color var(--fk-motion-duration-color) var(--fk-motion-easing-standard);
+}
+.fk-nav-item__icon { display: inline-flex; width: var(--fk-icon-size-lg); height: var(--fk-icon-size-lg); }
+.fk-nav-item__icon svg { width: 100%; height: 100%; }
+.fk-nav-item__label { flex: 1; }
+.fk-nav-item__count { font: var(--fk-type-caption-weight) var(--fk-type-caption-size)/var(--fk-type-caption-line-height) var(--fk-font-family-sans); font-variant-numeric: tabular-nums; }
+.fk-nav-item:hover { background: var(--fk-color-action-subtle-hover); color: var(--fk-color-text-default); }
+/* Soft violet focus wash: "you are here". Fades to the right. */
+.fk-nav-item[aria-current="page"] {
+  color: var(--fk-color-text-default);
+  background: linear-gradient(to right, color-mix(in srgb, var(--fk-color-accent-default) 28%, transparent), transparent);
+}
+.fk-nav-item[aria-current="page"] .fk-nav-item__icon { color: var(--fk-color-accent-default); }
+.fk-nav-item:focus-visible { outline: var(--fk-focus-width) solid var(--fk-color-focus-ring); outline-offset: var(--fk-focus-offset); }
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .fk-nav-item[aria-current="page"] { background: var(--fk-color-action-subtle-hover); box-shadow: inset var(--fk-stroke-state) 0 0 var(--fk-color-accent-default); }
+}

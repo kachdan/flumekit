@@ -1,0 +1,12 @@
+.fk-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: var(--fk-type-label-weight) var(--fk-type-label-size)/var(--fk-type-label-line-height) var(--fk-font-family-sans);
+  color: var(--fk-color-text-default); white-space: nowrap;
+}
+.fk-status__mark { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; flex: none; }
+.fk-status--filled .fk-status__mark { background: currentColor; }
+.fk-status--active { color: var(--fk-color-accent-default); }
+.fk-status--warning { color: var(--fk-color-status-warning-text); }
+.fk-status--danger { color: var(--fk-color-status-danger-text); }
+.fk-status--success { color: var(--fk-color-status-success-text); }
+.fk-status--muted { color: var(--fk-color-text-muted); }
