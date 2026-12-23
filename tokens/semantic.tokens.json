@@ -10,9 +10,9 @@
                  "inverse": { "$value": { "light": "{color.neutral.0}",   "dark": "{color.neutral.900}" } } },
     "border":  { "default": { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } },
                  "strong":  { "$value": { "light": "{color.neutral.400}", "dark": "{color.neutral.500}" } } },
-    "action":  { "primary":       { "$value": { "light": "{color.purple.500}", "dark": "{color.purple.300}" } },
+    "action":  { "primary":       { "$value": { "light": "{color.violet.500}", "dark": "{color.violet.300}" } },
                  "primary-text":  { "$value": { "light": "{color.neutral.0}",  "dark": "{color.neutral.900}" } } },
-    "accent":  { "default": { "$value": { "light": "{color.purple.500}", "dark": "{color.purple.300}" }, "$description": "Brand accent. 7.8 to 1 on paper and 7.0 to 1 on ink, safe for text." } },
-    "focus":   { "ring":    { "$value": { "light": "{color.purple.500}",  "dark": "{color.purple.300}" } } }
+    "accent":  { "default": { "$value": { "light": "{color.violet.500}", "dark": "{color.violet.300}" }, "$description": "Brand accent. 7.5 to 1 on paper and 7.7 to 1 on ink, safe for text." } },
+    "focus":   { "ring":    { "$value": { "light": "{color.violet.500}",  "dark": "{color.violet.300}" } } }
   }
 }

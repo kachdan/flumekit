@@ -37,20 +37,20 @@
         "$description": "Ink, the logo color for flume"
       }
     },
-    "purple": {
+    "violet": {
       "100": {
-        "$value": "#f1e8fa"
+        "$value": "#ece9fb"
       },
       "300": {
-        "$value": "#b98be6",
+        "$value": "#a99bf0",
         "$description": "kit and dots on dark backgrounds"
       },
       "500": {
-        "$value": "#6e17ac",
-        "$description": "Brand purple: kit and the token dots"
+        "$value": "#4b2bc8",
+        "$description": "Brand blue violet: kit and the token dots"
       },
       "700": {
-        "$value": "#4f0f7d"
+        "$value": "#351c96"
       }
     },
     "paper": {

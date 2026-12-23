@@ -10,10 +10,10 @@
   --fk-color-neutral-700: #333b4f;
   --fk-color-neutral-800: #1d2438;
   --fk-color-neutral-900: #0b1226;
-  --fk-color-purple-100: #f1e8fa;
-  --fk-color-purple-300: #b98be6;
-  --fk-color-purple-500: #6e17ac;
-  --fk-color-purple-700: #4f0f7d;
+  --fk-color-violet-100: #ece9fb;
+  --fk-color-violet-300: #a99bf0;
+  --fk-color-violet-500: #4b2bc8;
+  --fk-color-violet-700: #351c96;
   --fk-color-paper: #f4f1ea;
   --fk-space-0: 0px;
   --fk-space-1: 2px;
@@ -38,10 +38,10 @@
   --fk-color-text-inverse: var(--fk-color-neutral-0);
   --fk-color-border-default: var(--fk-color-neutral-200);
   --fk-color-border-strong: var(--fk-color-neutral-400);
-  --fk-color-action-primary: var(--fk-color-purple-500);
+  --fk-color-action-primary: var(--fk-color-violet-500);
   --fk-color-action-primary-text: var(--fk-color-neutral-0);
-  --fk-color-accent-default: var(--fk-color-purple-500);
-  --fk-color-focus-ring: var(--fk-color-purple-500);
+  --fk-color-accent-default: var(--fk-color-violet-500);
+  --fk-color-focus-ring: var(--fk-color-violet-500);
 }
 
 [data-theme="dark"] {
@@ -53,8 +53,8 @@
   --fk-color-text-inverse: var(--fk-color-neutral-900);
   --fk-color-border-default: var(--fk-color-neutral-700);
   --fk-color-border-strong: var(--fk-color-neutral-500);
-  --fk-color-action-primary: var(--fk-color-purple-300);
+  --fk-color-action-primary: var(--fk-color-violet-300);
   --fk-color-action-primary-text: var(--fk-color-neutral-900);
-  --fk-color-accent-default: var(--fk-color-purple-300);
-  --fk-color-focus-ring: var(--fk-color-purple-300);
+  --fk-color-accent-default: var(--fk-color-violet-300);
+  --fk-color-focus-ring: var(--fk-color-violet-300);
 }
