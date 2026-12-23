@@ -51,7 +51,7 @@ figma.ui.onmessage = async (msg) => {
     try {
       const variables = await readVariables();
       const token = await figma.clientStorage.getAsync(TOKEN_KEY);
-      figma.ui.postMessage({ type: "variables", variables, token, user: figma.currentUser ? figma.currentUser.name : "" });
+      figma.ui.postMessage({ type: "variables", variables, token });
     } catch (e) {
       figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) });
     }
