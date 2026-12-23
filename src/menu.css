@@ -1,0 +1,25 @@
+.fk-menu { position: relative; display: inline-block; }
+.fk-menu__button { font: inherit; }
+/* Floats, so it gets the one shadow and the overlay corner. */
+.fk-menu__list {
+  position: absolute; z-index: 20; top: calc(100% + var(--fk-space-2)); min-width: 200px; padding: var(--fk-space-2);
+  display: grid; gap: 2px; background: var(--fk-color-bg-surface);
+  border: var(--fk-stroke-default) solid var(--fk-color-border-default); border-radius: var(--fk-radius-container);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+  animation: fk-menu-in var(--fk-motion-duration-move) var(--fk-motion-easing-standard);
+}
+.fk-menu--start .fk-menu__list { left: 0; }
+.fk-menu--end .fk-menu__list { right: 0; }
+.fk-menu__item {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: var(--fk-space-3);
+  min-height: 36px; padding: 0 var(--fk-space-4); border-radius: var(--fk-radius-control); white-space: nowrap;
+  font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans); color: var(--fk-color-text-default);
+}
+.fk-menu__item:focus-visible, .fk-menu__item:hover { background: var(--fk-color-action-subtle-hover); outline: none; }
+.fk-menu__item:focus-visible { box-shadow: inset 0 0 0 var(--fk-focus-width) var(--fk-color-focus-ring); }
+.fk-menu__item[aria-disabled] { color: var(--fk-color-action-disabled-text); cursor: default; background: none; }
+.fk-menu__item--danger { color: var(--fk-color-status-danger-text); }
+.fk-menu__check { display: inline-grid; place-items: center; width: 16px; height: 16px; color: var(--fk-color-accent-default); }
+.fk-menu__check svg { width: 16px; height: 16px; }
+@keyframes fk-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fk-menu__list { animation: none; } }

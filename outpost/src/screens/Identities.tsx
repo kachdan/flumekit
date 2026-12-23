@@ -1,12 +1,17 @@
 import { useState } from "react";
-import { Avatar, Badge, Button, Table, TableRow } from "../../../src";
+import { Avatar, Badge, Button, Dialog, Table, TableRow } from "../../../src";
+import { matches, useStore } from "../store";
 import { people } from "../data";
 
 const signins = [42, 58, 30, 66, 48, 16, 34];
 
 export function Identities() {
-  const [sel, setSel] = useState(0);
-  const p = people[sel];
+  const { query, sessions, setSessions, notify } = useStore();
+  const [selHandle, setSelHandle] = useState("j.ortiz");
+  const [confirm, setConfirm] = useState(false);
+  const list = people.filter((r) => matches(query, r.handle, r.role));
+  const p = list.find((r) => r.handle === selHandle) ?? list[0] ?? people[0];
+  const sel = list.indexOf(p);
   const main = p.handle === "j.ortiz";
   return (
     <div className="op-grid op-grid--split">
@@ -14,10 +19,11 @@ export function Identities() {
         <Table caption="People and service accounts">
           <thead><tr><th scope="col">Person</th><th scope="col">Two step sign in</th><th scope="col">Last sign in</th><th scope="col">Risk</th></tr></thead>
           <tbody>
-            {people.map((r, i) => (
+            {list.length === 0 && <tr><td colSpan={4} className="op-muted">No one matches that search.</td></tr>}
+            {list.map((r, i) => (
               <TableRow key={r.handle} state={i === sel ? "selected" : "default"}>
                 <td><div className="op-device"><Avatar name={r.initials.split("").join(" ")} size={32} decorative />
-                  <div><button type="button" className="op-rowlink op-mono" aria-current={i === sel || undefined} onClick={() => setSel(i)}>{r.handle}</button><span className="op-sub">{r.role}</span></div></div></td>
+                  <div><button type="button" className="op-rowlink op-mono" aria-current={i === sel || undefined} onClick={() => setSelHandle(r.handle)}>{r.handle}</button><span className="op-sub">{r.role}</span></div></div></td>
                 <td className={r.twoStep === "Off" ? "op-warn" : undefined}>{r.twoStep}</td>
                 <td>{r.last}</td>
                 <td><Badge severity={r.risk} /></td>
@@ -48,15 +54,19 @@ export function Identities() {
             {main && <div><dt>Groups</dt><dd>Payroll, Finance admins</dd></div>}
             <div><dt>Two step sign in</dt><dd>{main ? "Push, approved at 02:23" : p.twoStep}</dd></div>
             <div><dt>Last sign in</dt><dd>{p.last}</dd></div>
-            {main && <div><dt>Open sessions</dt><dd>3</dd></div>}
+            {main && <div><dt>Open sessions</dt><dd>{sessions}</dd></div>}
             {main && <div><dt>Password changed</dt><dd>94 days ago</dd></div>}
           </dl>
         </div>
         <div className="op-panel__actions">
-          <Button variant="danger">Sign out everywhere</Button>
-          <Button variant="secondary">Reset password</Button>
+          <Button variant="danger" disabled={main && sessions === 0} onClick={() => setConfirm(true)}>{main && sessions === 0 ? "Signed out" : "Sign out everywhere"}</Button>
+          <Button variant="secondary" onClick={() => notify(`Reset link sent to ${p.handle}`)}>Reset password</Button>
         </div>
       </aside>
+      <Dialog open={confirm} onClose={() => setConfirm(false)} title={`Sign ${p.handle} out everywhere?`}
+        description="Every open session ends now. They sign in again with two step sign in."
+        footer={<><Button variant="secondary" onClick={() => setConfirm(false)}>Cancel</Button>
+          <Button variant="danger" onClick={() => { const before = sessions; if (main) setSessions(0); setConfirm(false); notify(`${p.handle} signed out of every session`, main ? () => setSessions(before) : undefined); }}>Sign out everywhere</Button></>} />
     </div>
   );
 }

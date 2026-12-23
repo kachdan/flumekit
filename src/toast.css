@@ -1,0 +1,12 @@
+.fk-toast {
+  position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: var(--fk-space-5);
+  padding: var(--fk-space-3) var(--fk-space-5); border-radius: var(--fk-radius-container);
+  background: var(--fk-color-bg-inverse); color: var(--fk-color-text-inverse);
+  font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans);
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity var(--fk-motion-duration-move) ease-out, transform var(--fk-motion-duration-move) ease-out;
+}
+.fk-toast[data-on] { opacity: 1; transform: none; pointer-events: auto; transition-duration: 300ms; transition-timing-function: var(--fk-motion-easing-standard); }
+.fk-toast__action { all: unset; cursor: pointer; font-weight: var(--fk-font-weight-semibold); text-decoration: underline; border-radius: 4px; }
+.fk-toast__action:focus-visible { outline: var(--fk-focus-width) solid currentColor; outline-offset: var(--fk-focus-offset); }
+@media (prefers-reduced-motion: reduce) { .fk-toast { transition: none; } }

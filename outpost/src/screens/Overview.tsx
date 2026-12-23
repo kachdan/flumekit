@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Play, Pause, Sparkles } from "lucide-react";
-import { Badge, Button, HealthStrip, Status, Table, TableRow, Tabs } from "../../../src";
-import { overviewAlerts, statusTone, timeline } from "../data";
+import { ChevronDown, ChevronUp, Play, Pause, Sparkles, X } from "lucide-react";
+import { Badge, Button, HealthStrip, Menu, Status, Table, TableRow, Tabs } from "../../../src";
+import { statusTone, timeline } from "../data";
+import { matches, useStore } from "../store";
 
 const stages = [
   { n: "1,912", label: "Raw events", tone: "raw" },
@@ -94,11 +95,31 @@ function Replay() {
 }
 
 export function Overview() {
-  const [sel, setSel] = useState(0);
+  const { alerts, setAlerts, devices, setDevices, query, notify, go } = useStore();
+  const [views, setViews] = useState<string[]>(["now", "look"]);
+  const [statuses, setStatuses] = useState<string[]>(["Open", "Investigating"]);
+  const [sources, setSources] = useState<string[]>([]);
+  const [selId, setSelId] = useState("4821");
   const [tab, setTab] = useState("overview");
-  const [isolated, setIsolated] = useState(false);
-  const a = overviewAlerts[sel];
-  const main = a.id === "4821";
+  const sevOf = (sev: string) => (sev === "critical" ? "now" : sev === "high" || sev === "medium" ? "look" : "quiet");
+  const rows = alerts.filter((a) => views.includes(sevOf(a.severity)) && statuses.includes(a.status)
+    && (!sources.length || sources.includes(a.source)) && matches(query, a.title, a.target, a.source));
+  const sel = Math.max(0, rows.findIndex((r) => r.id === selId));
+  const a = rows[sel];
+  const main = a?.id === "4821";
+  const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+  const viewNames: Record<string, string> = { now: "Need you now", look: "Worth a look", quiet: "Quiet" };
+  const viewLabel = views.length === 0 ? "No views" : views.length === 3 ? "All alerts" : views.map((v, i) => (i ? viewNames[v].toLowerCase() : viewNames[v])).join(" and ");
+  const statusLabel = statuses.length ? `Status: ${statuses.join(", ")}` : "Status: none";
+  const device = a ? devices.find((d) => d.name === a.target) : undefined;
+  const isolated = device?.status === "Isolated";
+
+  const update = (id: string, patch: Partial<(typeof alerts)[number]>, message: string) => {
+    const before = alerts;
+    setAlerts(alerts.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+    notify(message, () => setAlerts(before));
+  };
+
   return (
     <div className="op-grid op-grid--overview">
       <div className="op-col">
@@ -128,36 +149,53 @@ export function Overview() {
 
         <section className="op-card op-card--flush" aria-label="Alerts that need a person">
           <div className="op-filters">
-            <button type="button" className="op-select op-select--on">Need you now and worth a look <ChevronDown aria-hidden="true" /></button>
-            <button type="button" className="op-select">Status: Open, Investigating <ChevronDown aria-hidden="true" /></button>
-            <Button variant="ghost" size="sm">Add filter</Button>
-            <span className="op-muted op-small op-push">Severity, then newest · 24</span>
+            <Menu buttonClassName="op-select op-select--on" label={<>{viewLabel} <ChevronDown aria-hidden="true" /></>}
+              items={(["now", "look", "quiet"] as const).map((v) => ({ id: v, label: viewNames[v], checked: views.includes(v) }))}
+              onSelect={(v) => toggle(views, setViews, v)} />
+            <Menu buttonClassName="op-select" label={<>{statusLabel} <ChevronDown aria-hidden="true" /></>}
+              items={["Open", "Investigating", "Resolved", "Closed by rule"].map((v) => ({ id: v, label: v, checked: statuses.includes(v) }))}
+              onSelect={(v) => toggle(statuses, setStatuses, v)} />
+            {sources.map((src) => (
+              <button key={src} type="button" className="op-chip" aria-label={`Remove filter Source ${src}`} onClick={() => toggle(sources, setSources, src)}>
+                Source: {src} <X aria-hidden="true" />
+              </button>
+            ))}
+            <Menu buttonClassName="op-textbtn" label="Add filter"
+              items={["Network", "Endpoint", "Identity", "Cloud", "Physical"].map((v) => ({ id: v, label: `Source: ${v}`, checked: sources.includes(v) }))}
+              onSelect={(v) => toggle(sources, setSources, v)} />
+            <span className="op-muted op-small op-push">Severity, then newest · {rows.length}</span>
           </div>
-          <Table caption="Alerts that need a person">
-            <thead><tr><th scope="col">Severity</th><th scope="col">Alert</th><th scope="col">Device or person</th><th scope="col">Status</th><th scope="col">Seen</th></tr></thead>
-            <tbody>
-              {overviewAlerts.map((r, i) => (
-                <TableRow key={r.id} state={i === sel ? "selected" : r.severity === "medium" || r.severity === "low" ? "quiet" : "default"}>
-                  <td className="op-w-sev"><Badge severity={r.severity} /></td>
-                  <td><button type="button" className="op-rowlink" aria-current={i === sel || undefined} onClick={() => { setSel(i); setTab("overview"); }}>{r.title}</button></td>
-                  <td className="fk-mono">{r.target}</td>
-                  <td className="op-w-status"><Status tone={statusTone[r.status]}>{r.status}</Status></td>
-                  <td>{r.seen}</td>
-                </TableRow>
-              ))}
-            </tbody>
-          </Table>
+          {rows.length ? (
+            <Table caption="Alerts that need a person">
+              <thead><tr><th scope="col">Severity</th><th scope="col">Alert</th><th scope="col">Device or person</th><th scope="col">Status</th><th scope="col">Seen</th></tr></thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <TableRow key={r.id} state={i === sel ? "selected" : r.severity === "medium" || r.severity === "low" ? "quiet" : "default"}>
+                    <td className="op-w-sev"><Badge severity={r.severity} /></td>
+                    <td><button type="button" className="op-rowlink" aria-current={i === sel || undefined} onClick={() => { setSelId(r.id); setTab("overview"); }}>{r.title}</button></td>
+                    <td className="fk-mono">{r.target}</td>
+                    <td className="op-w-status"><Status tone={statusTone[r.status]}>{r.status}</Status></td>
+                    <td>{r.seen}</td>
+                  </TableRow>
+                ))}
+              </tbody>
+            </Table>
+          ) : (
+            <div className="op-empty"><p>No alerts match these filters.</p>
+              <Button variant="secondary" size="sm" onClick={() => { setViews(["now", "look"]); setStatuses(["Open", "Investigating"]); setSources([]); }}>Reset filters</Button></div>
+          )}
         </section>
       </div>
 
       <aside className="op-card op-panel" aria-label="Alert details">
-        <div className="op-panel__scroll">
+        {a ? <>
+        <div className="op-panel__scroll" key={a.id}>
           <div className="op-panel__meta">
             <Badge severity={a.severity} />
-            <span className="op-muted op-small">Alert {a.id} · {sel + 1} of 24</span>
+            <span className="op-muted op-small">Alert {a.id} · {sel + 1} of {rows.length}</span>
             <span className="op-push" />
-            <button type="button" className="op-icon-btn" aria-label="Previous alert" disabled={sel === 0} onClick={() => setSel(sel - 1)}><ChevronUp aria-hidden="true" /></button>
-            <button type="button" className="op-icon-btn" aria-label="Next alert" disabled={sel === overviewAlerts.length - 1} onClick={() => setSel(sel + 1)}><ChevronDown aria-hidden="true" /></button>
+            <button type="button" className="op-icon-btn" aria-label="Previous alert" disabled={sel === 0} onClick={() => setSelId(rows[sel - 1].id)}><ChevronUp aria-hidden="true" /></button>
+            <button type="button" className="op-icon-btn" aria-label="Next alert" disabled={sel === rows.length - 1} onClick={() => setSelId(rows[sel + 1].id)}><ChevronDown aria-hidden="true" /></button>
           </div>
           <h2 className="op-panel__title">{a.title}</h2>
           {main ? (
@@ -192,7 +230,7 @@ export function Overview() {
                 </ol>
               )}
               {tab === "raw" && (
-                <pre className="op-raw">{`{
+                <pre className="op-raw" tabIndex={0} aria-label="Raw alert data">{`{
   "alert": 4821,
   "rule": "credential_stuffing",
   "target": "vpn-gw-01",
@@ -207,11 +245,30 @@ export function Overview() {
           </>}
         </div>
         <div className="op-panel__actions">
-          <Button variant="danger" size="md" disabled={isolated} onClick={() => setIsolated(true)}>{isolated ? "Device isolated" : "Isolate device"}</Button>
-          <Button variant="secondary">Assign to me</Button>
-          <Button variant="ghost">More</Button>
+          {device ? (
+            <Button variant="danger" disabled={isolated} onClick={() => {
+              const before = devices;
+              setDevices(devices.map((d) => (d.name === device.name ? { ...d, status: "Isolated" } : d)));
+              notify(`${device.name} is isolated from the network`, () => setDevices(before));
+            }}>{isolated ? "Device isolated" : "Isolate device"}</Button>
+          ) : null}
+          <Button variant="secondary" disabled={a.owner === "Dana Reyes"} onClick={() => update(a.id, { owner: "Dana Reyes" }, `Alert ${a.id} assigned to you`)}>
+            {a.owner === "Dana Reyes" ? "Assigned to you" : "Assign to me"}</Button>
+          <Menu align="end" buttonClassName="op-textbtn op-push" label="More" items={[
+            { id: "investigate", label: "Mark as investigating", disabled: a.status === "Investigating" },
+            { id: "resolve", label: "Resolve" },
+            { id: "false", label: "Close as false positive" },
+            { id: "copy", label: "Copy alert ID" },
+            { id: "all", label: "Open in Alerts" },
+          ]} onSelect={(id) => {
+            if (id === "investigate") update(a.id, { status: "Investigating" }, `Alert ${a.id} is being investigated`);
+            if (id === "resolve") update(a.id, { status: "Resolved" }, `Alert ${a.id} resolved`);
+            if (id === "false") update(a.id, { status: "Closed by rule", owner: "Auto" }, `Alert ${a.id} closed as a false positive`);
+            if (id === "copy") { navigator.clipboard?.writeText(a.id).catch(() => {}); notify(`Copied ${a.id}`); }
+            if (id === "all") go("alerts");
+          }} />
         </div>
-        <p className="op-visually-hidden" role="status">{isolated ? "vpn-gw-01 is isolated" : ""}</p>
+        </> : <div className="op-empty"><p>Pick an alert to see the details.</p></div>}
       </aside>
     </div>
   );

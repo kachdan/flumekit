@@ -4,6 +4,8 @@ FlumeKit follows semantic versioning. Before 1.0, a minor version can change a c
 
 ## Unreleased
 
+- New components: Menu, Dialog, Toast. Incident card can open in place (onOpen).
+- Outpost: every control works. Filter menus and Add filter on the Overview, More and Assign on alerts, undo on changes, search on every list, New incident dialog, open and move incidents (or drag them), bulk resolve and isolate, Load more, Export CSV, Add device, Sign out everywhere with a confirm, report dialogs, Custom report, Settings sections, Cancel and Save. Phone nav scrolls without a visible bar.
 - Outpost motion: the Live pill's dot pulses slowly; things leave faster than they arrive (skeleton and toast fade out in 200ms, in at 300ms).
 - New components: Segmented control, Filter panel, Health strip, Step health. In Figma, React and Storybook.
 - Outpost: time range picker in the top bar, filter rails with counts on Alerts and Devices, a 24 hour health strip on the Overview, step health on Reports, and a Live marker on the attack replay.

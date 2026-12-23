@@ -2,13 +2,13 @@
 import type { Severity } from "../../src/Badge";
 import type { StatusTone } from "../../src/Status";
 
-export type AlertStatus = "Open" | "Investigating" | "Closed by rule";
+export type AlertStatus = "Open" | "Investigating" | "Closed by rule" | "Resolved";
 export interface Alert {
   id: string; severity: Severity; title: string; source: string; target: string; owner: string; status: AlertStatus; seen: string;
 }
 
 export const statusTone: Record<string, StatusTone> = {
-  Open: "default", Investigating: "active", "Closed by rule": "muted", Isolated: "danger",
+  Open: "default", Investigating: "active", "Closed by rule": "muted", Resolved: "success", Isolated: "danger",
   "At risk": "warning", Healthy: "success", "Not seen": "muted",
 };
 

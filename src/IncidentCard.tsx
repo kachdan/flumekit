@@ -14,17 +14,19 @@ export interface IncidentCardProps {
   when: string;
   resolved?: boolean;
   href?: string;
+  /** Opens the incident, when it opens in place rather than at a link. */
+  onOpen?: () => void;
 }
 
 /** One incident on the board. Resolved cards fade so open work stands out. */
-export function IncidentCard({ id, title, severity, scope, owner, ownerLabel = "Unassigned", when, resolved = false, href }: IncidentCardProps) {
+export function IncidentCard({ id, title, severity, scope, owner, ownerLabel = "Unassigned", when, resolved = false, href, onOpen }: IncidentCardProps) {
   return (
     <article className={`fk-incident${resolved ? " fk-incident--resolved" : ""}`}>
       <div className="fk-incident__top">
         <Badge severity={severity} />
         <span className="fk-incident__id">{id}</span>
       </div>
-      <h3 className="fk-incident__title">{href ? <a href={href}>{title}</a> : title}</h3>
+      <h3 className="fk-incident__title">{onOpen ? <button type="button" onClick={onOpen}>{title}</button> : href ? <a href={href}>{title}</a> : title}</h3>
       <p className="fk-incident__scope">{scope}</p>
       <div className="fk-incident__bottom">
         {owner ? <Avatar name={owner} size={24} /> : <span className="fk-incident__owner">{ownerLabel}</span>}

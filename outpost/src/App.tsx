@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Bell, ShieldAlert, Monitor, Users, FileText, SlidersHorizontal, Search, Shield, Sun, Moon } from "lucide-react";
-import { NavItem, Button, SegmentedControl } from "../../src";
+import { NavItem, Button, SegmentedControl, Toast } from "../../src";
+import { useStore } from "./store";
+import { NewIncident } from "./NewIncident";
 import { Overview } from "./screens/Overview";
 import { Alerts } from "./screens/Alerts";
 import { Incidents } from "./screens/Incidents";
@@ -40,6 +42,9 @@ export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [range, setRange] = useState("1d");
+  const [creating, setCreating] = useState(false);
+  const store = useStore();
+  const searchable = ["overview", "alerts", "devices", "identities"].includes(route);
   // A short, honest pause: the skeleton fades in with the shape of the page, then the content
   // fades in on top of it while the skeleton fades out, so nothing snaps.
   const [phase, setPhase] = useState<"loading" | "crossfade" | "done">("loading");
@@ -91,12 +96,14 @@ export function App() {
             <label className="op-search">
               <Search aria-hidden="true" />
               <span className="op-visually-hidden">Search</span>
-              <input type="search" placeholder="Search alerts, devices, people" />
+              <input type="search" placeholder="Search alerts, devices, people" value={store.query}
+                onChange={(e) => store.setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && !searchable) store.go("alerts"); }} />
             </label>
             <SegmentedControl label="Time range" value={range} onChange={setRange} options={[
               { value: "1h", label: "1h", ariaLabel: "Last hour" }, { value: "1d", label: "1D", ariaLabel: "Last 24 hours" },
               { value: "1w", label: "1W", ariaLabel: "Last 7 days" }, { value: "1m", label: "1M", ariaLabel: "Last 30 days" }]} />
-            <Button size="sm" onClick={() => { window.location.hash = "#/incidents"; }}>New incident</Button>
+            <Button size="sm" onClick={() => setCreating(true)}>New incident</Button>
           </div>
         </header>
         <main id="main" tabIndex={-1} className="op-main" aria-busy={loading}>
@@ -113,6 +120,9 @@ export function App() {
           {route === "settings" && <Settings />}
           </div>}
           </div>
+          <NewIncident open={creating} onClose={() => setCreating(false)} />
+          <Toast message={store.toast.message} actionLabel={store.toast.undo ? "Undo" : undefined}
+            onAction={() => { store.toast.undo?.(); store.notify("Undone"); }} />
           <p className="op-concept op-concept--foot">Concept product. The company, the people and the data are made up.</p>
         </main>
       </div>

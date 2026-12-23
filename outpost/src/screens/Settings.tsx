@@ -1,20 +1,32 @@
 import { useState } from "react";
 import { Button, Switch, TextField } from "../../../src";
+import { useStore } from "../store";
 import { quietRules } from "../data";
 
 const sections = ["Workspace", "Quiet rules", "Notifications", "Integrations", "People and roles", "Audit log"];
 
 export function Settings() {
-  const [saved, setSaved] = useState(false);
+  const { notify } = useStore();
+  const [section, setSection] = useState("Workspace");
+  const [formKey, setFormKey] = useState(0);
+  const core = section === "Workspace" || section === "Quiet rules";
   return (
     <div className="op-settings">
       <nav aria-label="Settings sections" className="op-subnav">
-        {sections.map((s, i) => (
-          <a key={s} href={i < 2 ? `#/settings` : "#/settings"} aria-current={i === 0 ? "page" : undefined}
-            onClick={(e) => { e.preventDefault(); document.getElementById(i === 1 ? "quiet-h" : "ws-h")?.scrollIntoView({ behavior: "smooth" }); }}>{s}</a>
+        {sections.map((s) => (
+          <a key={s} href="#/settings" aria-current={section === s ? "page" : undefined}
+            onClick={(e) => { e.preventDefault(); setSection(s);
+              if (s === "Workspace" || s === "Quiet rules") requestAnimationFrame(() => document.getElementById(s === "Quiet rules" ? "quiet-h" : "ws-h")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}>{s}</a>
         ))}
       </nav>
-      <form className="op-stack op-settings__form" onSubmit={(e) => { e.preventDefault(); setSaved(true); }} onChange={() => setSaved(false)}>
+      {!core ? (
+        <section className="op-card op-stack op-enter" aria-labelledby="sec-h">
+          <h2 id="sec-h" className="op-h2">{section}</h2>
+          <p className="op-muted">This part of settings isn't built in the concept. Workspace and Quiet rules are.</p>
+          <div><Button variant="secondary" size="sm" onClick={() => setSection("Workspace")}>Go to Workspace</Button></div>
+        </section>
+      ) : (
+      <form key={formKey} className="op-stack op-settings__form" onSubmit={(e) => { e.preventDefault(); notify("Settings saved"); }}>
         <section className="op-card op-stack" aria-labelledby="ws-h">
           <h2 id="ws-h" className="op-h2">Workspace</h2>
           <div className="op-two">
@@ -31,11 +43,11 @@ export function Settings() {
           </ul>
         </section>
         <div className="op-row op-row--end">
-          <span className="op-small op-muted" role="status">{saved ? "Changes saved" : ""}</span>
-          <Button variant="secondary" type="reset" onClick={() => setSaved(false)}>Cancel</Button>
+          <Button variant="secondary" onClick={() => { setFormKey(formKey + 1); notify("Changes discarded"); }}>Cancel</Button>
           <Button type="submit">Save changes</Button>
         </div>
       </form>
+      )}
     </div>
   );
 }
