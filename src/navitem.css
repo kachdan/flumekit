@@ -1,6 +1,6 @@
 .fk-nav-item {
   display: flex; align-items: center; gap: var(--fk-space-3);
-  min-height: var(--fk-control-height-md); padding: 0 var(--fk-space-3);
+  min-height: var(--fk-control-height-md); padding: 0 var(--fk-space-4);
   border-radius: var(--fk-radius-control); text-decoration: none;
   font: var(--fk-type-label-weight) var(--fk-type-label-size)/var(--fk-type-label-line-height) var(--fk-font-family-sans);
   color: var(--fk-color-text-muted);

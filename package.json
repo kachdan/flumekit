@@ -9,7 +9,9 @@
     "tokens": "node scripts/build-css.mjs",
     "demo": "node scripts/build-css.mjs && esbuild demo/main.tsx --bundle --jsx=automatic --outdir=demo/build",
     "storybook": "node scripts/build-css.mjs && storybook dev -p 6006",
-    "build-storybook": "node scripts/build-css.mjs && storybook build -o storybook-static"
+    "build-storybook": "node scripts/build-css.mjs && storybook build -o storybook-static",
+    "outpost": "node scripts/build-css.mjs && vite --config vite.outpost.config.ts",
+    "build-outpost": "node scripts/build-css.mjs && vite build --config vite.outpost.config.ts"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -30,5 +32,8 @@
     "storybook": "^11.1.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0"
   }
 }

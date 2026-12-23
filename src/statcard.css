@@ -1,5 +1,5 @@
 .fk-stat {
-  display: grid; gap: var(--fk-space-2); padding: var(--fk-space-5);
+  display: grid; gap: var(--fk-space-3); padding: var(--fk-space-5);
   background: var(--fk-color-bg-surface); border: var(--fk-stroke-default) solid var(--fk-color-border-default);
   border-radius: var(--fk-radius-container); font-family: var(--fk-font-family-sans);
 }

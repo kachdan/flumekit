@@ -1,3 +1,5 @@
 node_modules
 demo/build
 storybook-static
+outpost-dist
+notes/

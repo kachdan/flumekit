@@ -1,5 +1,5 @@
 .fk-switch {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-4);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--fk-space-5);
   min-height: 44px; cursor: pointer; font-family: var(--fk-font-family-sans);
 }
 .fk-switch__text { display: grid; gap: 2px; }

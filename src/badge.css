@@ -1,6 +1,6 @@
 .fk-badge {
-  display: inline-flex; align-items: center; gap: var(--fk-space-1);
-  padding: 2px var(--fk-space-2);
+  display: inline-flex; align-items: center; gap: var(--fk-space-2);
+  padding: 2px var(--fk-space-3);
   border-radius: var(--fk-radius-pill);
   font: var(--fk-type-caption-weight) var(--fk-type-caption-size)/var(--fk-type-caption-line-height) var(--fk-font-family-sans);
   white-space: nowrap;

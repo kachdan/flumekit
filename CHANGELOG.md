@@ -2,6 +2,12 @@
 
 FlumeKit follows semantic versioning. Before 1.0, a minor version can change a component's API; every such change is listed here.
 
+## Unreleased
+
+- Outpost, the concept product, built in code from FlumeKit components (outpost/).
+- Incident card: owner is optional, with ownerLabel for Unassigned or Auto.
+- Spacing fixes to match Figma: Badge, Table cells (16), Tabs (24 between tabs), Nav item, Meter, Incident card, Stat card, Switch.
+
 ## 0.1.0, Dec 23, 2026
 
 First release.
