@@ -48,6 +48,10 @@
         "$value": "#a99bf0",
         "$description": "kit and dots on dark backgrounds"
       },
+      "400": {
+        "$value": "#6346e0",
+        "$description": "Top of the light primary gradient, lit from above"
+      },
       "500": {
         "$value": "#4b2bc8",
         "$description": "Brand blue violet: kit and the token dots"
@@ -61,6 +65,16 @@
     },
     "paper": {
       "$value": "#f4f1ea"
+    },
+    "highlight": {
+      "35": {
+        "$value": "#ffffff59",
+        "$description": "Light line on the inner top edge of the primary button, light mode"
+      },
+      "55": {
+        "$value": "#ffffff8c",
+        "$description": "Same light line, dark mode"
+      }
     }
   },
   "space": {
@@ -98,20 +112,97 @@
   },
   "radius": {
     "$type": "dimension",
+    "$description": "Corners follow the role, not the size. Nested inner radius = outer minus the gap.",
     "none": {
       "$value": "0px"
     },
-    "sm": {
-      "$value": "4px"
+    "mark": {
+      "$value": "2px",
+      "$description": "Checkboxes, tags inside text, small marks"
     },
-    "md": {
-      "$value": "8px"
+    "control": {
+      "$value": "6px",
+      "$description": "Anything you press or type in: buttons, inputs, selects"
     },
-    "lg": {
-      "$value": "16px"
+    "container": {
+      "$value": "12px",
+      "$description": "Cards, menus, popovers"
     },
-    "full": {
-      "$value": "999px"
+    "overlay": {
+      "$value": "16px",
+      "$description": "Dialogs and sheets"
+    },
+    "pill": {
+      "$value": "999px",
+      "$description": "Badges and avatars"
+    }
+  },
+  "stroke": {
+    "$type": "dimension",
+    "$description": "One line weight. 2px only ever means a state changed.",
+    "default": {
+      "$value": "1px"
+    },
+    "state": {
+      "$value": "2px",
+      "$description": "Focus, selected, error"
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": "2px"
+    },
+    "offset": {
+      "$value": "2px",
+      "$description": "Ring radius = control radius + offset + width"
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "$description": "Three heights shared by buttons, inputs and selects",
+    "height": {
+      "sm": {
+        "$value": "32px"
+      },
+      "md": {
+        "$value": "40px"
+      },
+      "lg": {
+        "$value": "48px"
+      }
+    }
+  },
+  "icon": {
+    "$type": "dimension",
+    "size": {
+      "sm": {
+        "$value": "16px",
+        "$description": "Icons in sm and md controls"
+      },
+      "lg": {
+        "$value": "20px",
+        "$description": "Icons in lg controls"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "color": {
+        "$value": "120ms",
+        "$description": "Color and background changes"
+      },
+      "move": {
+        "$value": "200ms",
+        "$description": "Anything that moves or resizes"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "cubic-bezier(0.2, 0, 0, 1)"
+      }
     }
   }
 }

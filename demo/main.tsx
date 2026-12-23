@@ -13,7 +13,7 @@ function Board() {
         <section key={v}>
           <h2>{v[0].toUpperCase() + v.slice(1)}</h2>
           <table>
-            <thead><tr><th /> {states.map((s) => <th key={s}>{s}</th>)}</tr></thead>
+            <thead><tr><th />{states.map((s) => <th key={s}>{s}</th>)}</tr></thead>
             <tbody>
               {sizes.map((z) => (
                 <tr key={z}>

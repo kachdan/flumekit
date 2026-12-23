@@ -1,27 +1,51 @@
-/* FlumeKit Button. Every value comes from dist/tokens.css. */
+/* FlumeKit Button. Every value comes from dist/tokens.css.
+   Rules: control corner, one 1px stroke, 3 shared heights, one focus ring,
+   and the one lit surface in the system: the primary button. */
 .fk-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--fk-space-3);
   box-sizing: border-box;
-  border: 1px solid transparent;
-  border-radius: var(--fk-radius-md);
+  border: var(--fk-stroke-default) solid transparent;
+  border-radius: var(--fk-radius-control);
   font-family: var(--fk-type-label-family);
   font-size: var(--fk-type-label-size);
   line-height: var(--fk-type-label-line-height);
   font-weight: var(--fk-type-label-weight);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition:
+    background-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard),
+    border-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard),
+    color var(--fk-motion-duration-color) var(--fk-motion-easing-standard),
+    box-shadow var(--fk-motion-duration-color) var(--fk-motion-easing-standard);
 }
-.fk-button--sm { height: 32px; padding-inline: var(--fk-space-4); font-size: var(--fk-type-body-sm-size); line-height: var(--fk-type-body-sm-line-height); }
-.fk-button--md { height: 40px; padding-inline: var(--fk-space-5); }
-.fk-button--lg { height: 48px; padding-inline: var(--fk-space-6); font-size: var(--fk-type-label-lg-size); line-height: var(--fk-type-label-lg-line-height); }
+.fk-button svg { flex: none; width: var(--fk-icon-size-sm); height: var(--fk-icon-size-sm); }
 
-.fk-button--primary { background: var(--fk-color-action-primary); color: var(--fk-color-action-primary-text); }
-.fk-button--primary:hover, .fk-button--primary[data-demo-state="hover"] { background: var(--fk-color-action-primary-hover); }
-.fk-button--primary:active, .fk-button--primary[data-demo-state="pressed"] { background: var(--fk-color-action-primary-pressed); }
+.fk-button--sm { height: var(--fk-control-height-sm); padding-inline: var(--fk-space-4); font-size: var(--fk-type-body-sm-size); line-height: var(--fk-type-body-sm-line-height); }
+.fk-button--md { height: var(--fk-control-height-md); padding-inline: var(--fk-space-5); }
+.fk-button--lg { height: var(--fk-control-height-lg); padding-inline: var(--fk-space-6); font-size: var(--fk-type-label-lg-size); line-height: var(--fk-type-label-lg-line-height); }
+.fk-button--lg svg { width: var(--fk-icon-size-lg); height: var(--fk-icon-size-lg); }
+
+/* Primary: lit from above. Lighter on top, darker at the bottom, a light line on the inner top edge.
+   The solid color underneath is the fallback and the color contrast is checked against. */
+.fk-button--primary {
+  background-color: var(--fk-color-action-primary);
+  background-image: linear-gradient(to bottom, var(--fk-color-action-primary-top), var(--fk-color-action-primary));
+  box-shadow: inset 0 1px 0 var(--fk-color-action-primary-highlight);
+  color: var(--fk-color-action-primary-text);
+}
+.fk-button--primary:hover, .fk-button--primary[data-demo-state="hover"] {
+  background-color: var(--fk-color-action-primary-hover);
+  background-image: linear-gradient(to bottom, var(--fk-color-action-primary-hover-top), var(--fk-color-action-primary-hover));
+}
+/* Pressed flips the light: darker on top, no highlight, so it reads as pushed in. */
+.fk-button--primary:active, .fk-button--primary[data-demo-state="pressed"] {
+  background-color: var(--fk-color-action-primary-pressed);
+  background-image: linear-gradient(to bottom, var(--fk-color-action-primary-pressed-top), var(--fk-color-action-primary-pressed));
+  box-shadow: none;
+}
 
 .fk-button--secondary { background: transparent; border-color: var(--fk-color-border-strong); color: var(--fk-color-text-default); }
 .fk-button--secondary:hover, .fk-button--secondary[data-demo-state="hover"] { background: var(--fk-color-action-subtle-hover); }
@@ -31,14 +55,16 @@
 .fk-button--ghost:hover, .fk-button--ghost[data-demo-state="hover"] { background: var(--fk-color-action-subtle-hover); }
 .fk-button--ghost:active, .fk-button--ghost[data-demo-state="pressed"] { background: var(--fk-color-action-subtle-pressed); }
 
+/* One focus ring everywhere. Its corner follows: control radius + offset + width. */
 .fk-button:focus-visible, .fk-button[data-demo-state="focus"] {
-  outline: 2px solid var(--fk-color-focus-ring);
-  outline-offset: 2px;
+  outline: var(--fk-focus-width) solid var(--fk-color-focus-ring);
+  outline-offset: var(--fk-focus-offset);
 }
 
 .fk-button:disabled, .fk-button[aria-disabled="true"] {
   background: var(--fk-color-action-disabled);
   border-color: transparent;
+  box-shadow: none;
   color: var(--fk-color-action-disabled-text);
   cursor: not-allowed;
 }

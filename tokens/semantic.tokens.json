@@ -2,23 +2,156 @@
   "$description": "Semantic color tokens. Each has a light and a dark value, both pointing at primitives.",
   "color": {
     "$type": "color",
-    "bg":      { "default": { "$value": { "light": "{color.paper}",       "dark": "{color.neutral.900}" } },
-                 "surface": { "$value": { "light": "{color.neutral.0}",   "dark": "{color.neutral.800}" } },
-                 "inverse": { "$value": { "light": "{color.neutral.900}", "dark": "{color.neutral.0}" } } },
-    "text":    { "default": { "$value": { "light": "{color.neutral.900}", "dark": "{color.neutral.0}" } },
-                 "muted":   { "$value": { "light": "{color.neutral.600}", "dark": "{color.neutral.300}" } },
-                 "inverse": { "$value": { "light": "{color.neutral.0}",   "dark": "{color.neutral.900}" } } },
-    "border":  { "default": { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } },
-                 "strong":  { "$value": { "light": "{color.neutral.400}", "dark": "{color.neutral.500}" } } },
-    "action":  { "primary":       { "$value": { "light": "{color.violet.500}", "dark": "{color.violet.300}" } },
-                 "primary-text":  { "$value": { "light": "{color.neutral.0}",  "dark": "{color.neutral.900}" } },
-                 "primary-hover":   { "$value": { "light": "{color.violet.700}", "dark": "{color.violet.200}" } },
-                 "primary-pressed": { "$value": { "light": "{color.violet.900}", "dark": "{color.violet.100}" } },
-                 "subtle-hover":    { "$value": { "light": "{color.violet.100}", "dark": "{color.neutral.700}" }, "$description": "Background for secondary and ghost buttons on hover" },
-                 "subtle-pressed":  { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.800}" } },
-                 "disabled":        { "$value": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } },
-                 "disabled-text":   { "$value": { "light": "{color.neutral.500}", "dark": "{color.neutral.400}" }, "$description": "Disabled controls are exempt from contrast rules, kept readable anyway" } },
-    "accent":  { "default": { "$value": { "light": "{color.violet.500}", "dark": "{color.violet.300}" }, "$description": "Brand accent. 7.5 to 1 on paper and 7.7 to 1 on ink, safe for text." } },
-    "focus":   { "ring":    { "$value": { "light": "{color.violet.500}",  "dark": "{color.violet.300}" } } }
+    "bg": {
+      "default": {
+        "$value": {
+          "light": "{color.paper}",
+          "dark": "{color.neutral.900}"
+        }
+      },
+      "surface": {
+        "$value": {
+          "light": "{color.neutral.0}",
+          "dark": "{color.neutral.800}"
+        }
+      },
+      "inverse": {
+        "$value": {
+          "light": "{color.neutral.900}",
+          "dark": "{color.neutral.0}"
+        }
+      }
+    },
+    "text": {
+      "default": {
+        "$value": {
+          "light": "{color.neutral.900}",
+          "dark": "{color.neutral.0}"
+        }
+      },
+      "muted": {
+        "$value": {
+          "light": "{color.neutral.600}",
+          "dark": "{color.neutral.300}"
+        }
+      },
+      "inverse": {
+        "$value": {
+          "light": "{color.neutral.0}",
+          "dark": "{color.neutral.900}"
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": {
+          "light": "{color.neutral.200}",
+          "dark": "{color.neutral.700}"
+        }
+      },
+      "strong": {
+        "$value": {
+          "light": "{color.neutral.400}",
+          "dark": "{color.neutral.500}"
+        }
+      }
+    },
+    "action": {
+      "primary-top": {
+        "$value": {
+          "light": "{color.violet.400}",
+          "dark": "{color.violet.200}"
+        },
+        "$description": "Top of the primary gradient. Light comes from above."
+      },
+      "primary": {
+        "$value": {
+          "light": "{color.violet.500}",
+          "dark": "{color.violet.300}"
+        },
+        "$description": "Bottom of the primary gradient, and the solid fallback"
+      },
+      "primary-highlight": {
+        "$value": {
+          "light": "{color.highlight.35}",
+          "dark": "{color.highlight.55}"
+        },
+        "$description": "1px light line on the inner top edge"
+      },
+      "primary-text": {
+        "$value": {
+          "light": "{color.neutral.0}",
+          "dark": "{color.neutral.900}"
+        }
+      },
+      "primary-hover-top": {
+        "$value": {
+          "light": "{color.violet.500}",
+          "dark": "{color.violet.100}"
+        }
+      },
+      "primary-hover": {
+        "$value": {
+          "light": "{color.violet.700}",
+          "dark": "{color.violet.200}"
+        }
+      },
+      "primary-pressed-top": {
+        "$value": {
+          "light": "{color.violet.900}",
+          "dark": "{color.violet.300}"
+        },
+        "$description": "Pressed flips the gradient, darker on top, so it reads as pushed in"
+      },
+      "primary-pressed": {
+        "$value": {
+          "light": "{color.violet.700}",
+          "dark": "{color.violet.200}"
+        }
+      },
+      "subtle-hover": {
+        "$value": {
+          "light": "{color.violet.100}",
+          "dark": "{color.neutral.700}"
+        },
+        "$description": "Background for secondary and ghost buttons on hover"
+      },
+      "subtle-pressed": {
+        "$value": {
+          "light": "{color.neutral.200}",
+          "dark": "{color.neutral.800}"
+        }
+      },
+      "disabled": {
+        "$value": {
+          "light": "{color.neutral.200}",
+          "dark": "{color.neutral.700}"
+        }
+      },
+      "disabled-text": {
+        "$value": {
+          "light": "{color.neutral.500}",
+          "dark": "{color.neutral.400}"
+        },
+        "$description": "Disabled controls are exempt from contrast rules, kept readable anyway"
+      }
+    },
+    "accent": {
+      "default": {
+        "$value": {
+          "light": "{color.violet.500}",
+          "dark": "{color.violet.300}"
+        },
+        "$description": "Brand accent. 7.5 to 1 on paper and 7.7 to 1 on ink, safe for text."
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": {
+          "light": "{color.violet.500}",
+          "dark": "{color.violet.300}"
+        }
+      }
+    }
   }
 }
