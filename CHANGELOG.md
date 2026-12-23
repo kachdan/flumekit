@@ -1,0 +1,11 @@
+# Changelog
+
+FlumeKit follows semantic versioning. Before 1.0, a minor version can change a component's API; every such change is listed here.
+
+## 0.1.0, Dec 23, 2026
+
+First release.
+
+- Tokens: primitives, semantic colors for light and dark, type, radius, stroke, focus, motion. One source feeds Figma variables and CSS.
+- Components: Avatar, Badge, Button, Checkbox, Incident card, Meter, Nav item, Stat card, Status, Switch, Table, Tabs, Text field.
+- Storybook with why, when, when not, and rules for each component. Axe checks pass on every story in light and dark.
