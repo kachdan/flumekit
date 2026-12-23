@@ -1,0 +1,21 @@
+name: Update kachdan.com
+# After every merge to main, ask the kachdan.com repo to rebuild,
+# so Storybook, Outpost and the design system page pick up the change.
+on:
+  push:
+    branches: [main]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask kachdan.com to rebuild
+        env:
+          TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "No SITE_DISPATCH_TOKEN secret yet, skipping"; exit 0; fi
+          curl -sf -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/kachdan/kachdan.github.io/dispatches \
+            -d '{"event_type":"flumekit-updated"}'
+          echo "Rebuild requested"

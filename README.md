@@ -12,12 +12,12 @@ A design system built so one token change flows to Figma and to code together, f
 
 ## Components
 
-- `src/Button.tsx` and `src/button.css`: Button with 3 variants (primary, secondary, ghost), 3 sizes (sm 32px, md 40px, lg 48px), hover, pressed, keyboard focus and disabled. A native button, every value from the tokens.
-- Demo: `npm run demo`, then open `demo/index.html`. Add `data-theme="dark"` on `<html>` for dark mode.
+- 21 components in `src/`, each a React component, a CSS file and a Storybook story, with every value from the tokens.
+- Outpost, a concept product built only from these components, lives in `outpost/`. Run it with `npm run outpost`.
 
 ## Brand colors
 
-Ink #0b1226, blue violet #4b2bc8, light violet #a99bf0 (on dark), paper #f4f1ea.
+Ink #0b1226, blue violet #4b2bc8, light violet #a99bf0 (on dark), paper #faf9f7.
 
 ## Storybook
 
@@ -30,3 +30,10 @@ npm run build-storybook  # static site in storybook-static/
 ```
 
 Each component's docs say why it exists, when to use it and when not to, so a teammate or an AI agent can pick the right one.
+
+## Figma to code
+
+`figma-plugin/` holds Token Sync, a private Figma plugin. It compares the Figma variables with the token files and opens a pull request with only the values that changed. See `figma-plugin/README.md`.
+
+Every merge to `main` asks kachdan.com to rebuild, so the live Storybook and Outpost follow.
+
