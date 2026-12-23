@@ -13,4 +13,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check token files
+        run: node figma-plugin/check-format.mjs
       - run: npm run build-storybook
+      - name: Build Outpost
+        run: npm run build-outpost

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --bg: var(--figma-color-bg, #ffffff);
+    --surface: var(--figma-color-bg-secondary, #f5f5f5);
+    --text: var(--figma-color-text, #10233f);
+    --muted: var(--figma-color-text-secondary, #4b5468);
+    --border: var(--figma-color-border, #dde1e8);
+    --accent: #4b2bc8;
+    --accent-text: #ffffff;
+    --ok: #167a3e;
+    --bad: #c62828;
+  }
+  .figma-dark { --accent: #a796f2; --accent-text: #10233f; --ok: #5fd08f; --bad: #f49a9a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12px/1.5 Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); }
+  main { padding: 16px; display: grid; gap: 16px; }
+  h1 { font-size: 14px; font-weight: 600; margin: 0; }
+  p { margin: 0; color: var(--muted); }
+  label { display: grid; gap: 4px; font-weight: 500; }
+  input { height: 32px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hint { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .btns { display: flex; gap: 8px; justify-content: flex-end; }
+  button { height: 32px; padding: 0 12px; border-radius: 6px; font: 500 12px Inter, system-ui, sans-serif; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .link { background: none; border: 0; padding: 0; height: auto; color: var(--accent); text-decoration: underline; }
+  ul.changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 260px; overflow: auto; }
+  ul.changes li { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); display: grid; gap: 4px; }
+  code { font: 11px/1.4 ui-monospace, monospace; word-break: break-all; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--border); vertical-align: -2px; margin-right: 4px; }
+  .from { color: var(--muted); text-decoration: line-through; }
+  .status { padding: 8px; border-radius: 6px; background: var(--surface); }
+  .status.bad { color: var(--bad); }
+  .status.ok { color: var(--ok); }
+  details summary { cursor: pointer; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Setup -->
+  <section id="setup" hidden>
+    <div style="display:grid;gap:4px"><h1>Connect a repo</h1><p>Token Sync compares this file's variables with the token files in a repo, then opens a pull request with only what changed.</p></div>
+    <div class="row">
+      <label>Owner<input id="owner" placeholder="kachdan" autocomplete="off" /></label>
+      <label>Repo<input id="repo" placeholder="flumekit" autocomplete="off" /></label>
+    </div>
+    <label>Base branch<input id="base" placeholder="main" autocomplete="off" /></label>
+    <label>Token files<input id="paths" placeholder="tokens/primitives.tokens.json, tokens/semantic.tokens.json" autocomplete="off" /><span class="hint">W3C token JSON files, separated by commas.</span></label>
+    <label>GitHub token<input id="token" type="password" autocomplete="off" /><span class="hint" id="tokenHint">A fine-grained token for this one repo, with Contents and Pull requests set to Read and write. Saved on this computer only, never in the Figma file.</span></label>
+    <div class="btns"><button id="forget" class="link" hidden>Forget saved token</button><span style="flex:1"></span><button id="saveBtn" class="primary">Save and compare</button></div>
+  </section>
+
+  <!-- Review -->
+  <section id="review" hidden>
+    <div style="display:grid;gap:4px"><h1 id="reviewTitle">Comparing</h1><p id="reviewSub"></p></div>
+    <ul class="changes" id="changes" aria-label="Changes"></ul>
+    <details id="missingBox" hidden><summary id="missingSummary"></summary><p id="missing" style="margin-top:8px"></p></details>
+    <label id="titleLabel">Pull request title<input id="prTitle" /></label>
+    <div class="btns"><button id="settingsBtn">Settings</button><button id="refreshBtn">Compare again</button><button id="prBtn" class="primary">Open pull request</button></div>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+</main>
+
+<script>
+// Token Sync core: compares Figma variables with the W3C token files in a repo
+// and patches only the values that changed. Pure functions, no Figma or network,
+// so the same code runs in the plugin UI and in the Node test.
+
+/* A variable as the plugin's main thread sends it:
+   { name: "color/paper", collection: "Primitives", type: "COLOR",
+     modes: { Value: { kind: "color", r, g, b, a } | { kind: "alias", name } | { kind: "raw", value } } } */
+
+function hex2(n) {
+  return Math.round(Math.max(0, Math.min(1, n)) * 255).toString(16).padStart(2, "0");
+}
+
+function colorToHex(c) {
+  const base = "#" + hex2(c.r) + hex2(c.g) + hex2(c.b);
+  return c.a === undefined || c.a >= 0.999 ? base : base + hex2(c.a);
+}
+
+function aliasRef(name) {
+  return "{" + name.split("/").join(".") + "}";
+}
+
+// Turns one mode value into what the token file would hold, given the token's $type.
+function toTokenValue(v, type, current) {
+  if (v.kind === "alias") return aliasRef(v.name);
+  if (v.kind === "color") return colorToHex(v);
+  const raw = v.value;
+  if (typeof raw === "number") {
+    if (type === "dimension") return round(raw) + "px";
+    if (type === "duration") return round(raw) + "ms";
+    if (typeof current === "string" && /px$/.test(current)) return round(raw) + "px";
+    return round(raw);
+  }
+  if (typeof raw === "string" && type === "fontFamily" && Array.isArray(current)) {
+    // Figma holds one family. Keep the fallbacks the code already lists.
+    return [raw].concat(current.slice(1));
+  }
+  return raw;
+}
+
+function round(n) {
+  return Math.round(n * 1000) / 1000;
+}
+
+// Composite typography tokens hold size and line height inside one $value.
+const COMPOSITE_KEYS = { size: "fontSize", "line-height": "lineHeight", "letter-spacing": "letterSpacing", weight: "fontWeight" };
+
+// Finds where a variable lives in the token files. Returns { file, holder, key, type } or null.
+function locate(files, path) {
+  for (const file of Object.keys(files)) {
+    let node = files[file];
+    let type = node && node.$type;
+    let ok = true;
+    for (let i = 0; i < path.length; i++) {
+      const seg = path[i];
+      if (node && node.$type) type = node.$type;
+      if (node && typeof node === "object" && !seg.startsWith("$") && (seg in node || MARK + seg in node)) {
+        node = seg in node ? node[seg] : node[MARK + seg];
+        continue;
+      }
+      // type/display/size → type.display.$value.fontSize
+      if (i === path.length - 1 && node && node.$value && typeof node.$value === "object" && COMPOSITE_KEYS[seg]) {
+        const key = COMPOSITE_KEYS[seg];
+        if (key in node.$value) return { file, holder: node.$value, key, type: key === "fontWeight" ? "fontWeight" : "dimension" };
+      }
+      ok = false;
+      break;
+    }
+    if (ok && node && typeof node === "object" && "$value" in node) {
+      return { file, holder: node, key: "$value", type: node.$type || type };
+    }
+  }
+  return null;
+}
+
+function same(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+// Main entry. files: { "tokens/primitives.tokens.json": parsedJson, ... } (cloned before patching).
+// Returns { files: patched clones, changes: [...], missing: [...], changedFiles: [...] }
+function diffAndPatch(variables, filesIn) {
+  const files = JSON.parse(JSON.stringify(filesIn));
+  const changes = [];
+  const missing = [];
+  for (const v of variables) {
+    const path = v.name.split("/");
+    const where = locate(files, path);
+    if (!where) {
+      missing.push(v.name);
+      continue;
+    }
+    const current = where.holder[where.key];
+    const modeNames = Object.keys(v.modes);
+    let next;
+    if (modeNames.length === 1) {
+      const only = v.modes[modeNames[0]];
+      if (current && typeof current === "object" && !Array.isArray(current) && !("r" in current)) {
+        // Code has per-mode values but Figma has one: leave it alone and report it.
+        missing.push(v.name + " (one mode in Figma, several in code)");
+        continue;
+      }
+      next = toTokenValue(only, where.type, current);
+    } else {
+      next = {};
+      for (const m of modeNames) {
+        const key = m.toLowerCase();
+        next[key] = toTokenValue(v.modes[m], where.type, current && current[key]);
+      }
+      // Keep any extra modes the code has that Figma does not.
+      if (current && typeof current === "object") for (const k of Object.keys(current)) if (!(k in next)) next[k] = current[k];
+    }
+    if (!same(current, next)) {
+      changes.push({ name: v.name, file: where.file, from: current, to: next });
+      where.holder[where.key] = next;
+    }
+  }
+  const changedFiles = [...new Set(changes.map((c) => c.file))];
+  return { files, changes, missing, changedFiles };
+}
+
+// JavaScript moves number-like keys ("0", "50") to the front of an object, which
+// would reorder the file. A marker keeps them as plain strings while we work.
+const MARK = "\u2063";
+function parseTokens(text) {
+  return JSON.parse(text.replace(/"(\d+)"(\s*):/g, '"' + MARK + '$1"$2:'));
+}
+function stringify(json) {
+  return JSON.stringify(json, null, 2).split(MARK).join("") + "\n";
+}
+
+if (typeof module !== "undefined") module.exports = { diffAndPatch, colorToHex, stringify, parseTokens, locate };
+
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+let settings = null, token = null, result = null, baseFiles = null, variables = null;
+
+function show(id) { for (const s of ["setup", "review"]) $(s).hidden = s !== id; }
+function status(text, tone) { const el = $("status"); el.hidden = !text; el.textContent = text || ""; el.className = "status" + (tone ? " " + tone : ""); }
+
+async function gh(path, opts = {}) {
+  const res = await fetch("https://api.github.com" + path, {
+    ...opts,
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) },
+  });
+  if (!res.ok) {
+    let detail = ""; try { detail = (await res.json()).message; } catch (e) {}
+    const hint = res.status === 401 ? " Check the GitHub token." : res.status === 404 ? " Check the owner, repo, branch and file paths, and that the token can see this repo." : res.status === 403 ? " The token needs Contents and Pull requests set to Read and write." : "";
+    throw new Error("GitHub said " + res.status + (detail ? ", " + detail : "") + "." + hint);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+function b64ToText(b64) { const bin = atob(b64.replace(/\n/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); }
+
+function fmt(v) { return typeof v === "string" ? v : JSON.stringify(v); }
+function swatch(v) { return typeof v === "string" && /^#[0-9a-f]{6,8}$/i.test(v) ? `<span class="swatch" style="background:${v}"></span>` : ""; }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function fillSetup() {
+  const s = settings || {};
+  $("owner").value = s.owner || ""; $("repo").value = s.repo || ""; $("base").value = s.base || "main";
+  $("paths").value = (s.paths || ["tokens/primitives.tokens.json", "tokens/semantic.tokens.json", "tokens/typography.tokens.json"]).join(", ");
+}
+
+async function compare() {
+  status("Reading variables and the repo…");
+  parent.postMessage({ pluginMessage: { type: "read" } }, "*");
+}
+
+async function afterRead() {
+  try {
+    const { owner, repo, base, paths } = settings;
+    baseFiles = {};
+    for (const p of paths) {
+      const f = await gh(`/repos/${owner}/${repo}/contents/${encodeURI(p)}?ref=${encodeURIComponent(base)}`);
+      baseFiles[p] = parseTokens(b64ToText(f.content));
+    }
+    result = diffAndPatch(variables, baseFiles);
+    renderReview();
+    status("");
+  } catch (e) { show("setup"); status(e.message, "bad"); }
+}
+
+function renderReview() {
+  show("review");
+  const n = result.changes.length;
+  $("reviewTitle").textContent = n ? `${n} change${n === 1 ? "" : "s"} to send` : "Figma and code match";
+  $("reviewSub").textContent = n ? `Compared with ${settings.owner}/${settings.repo} on ${settings.base}.` : `Nothing to send to ${settings.owner}/${settings.repo}.`;
+  $("changes").innerHTML = result.changes.map((c) => {
+    const pairs = typeof c.to === "object" && !Array.isArray(c.to)
+      ? Object.keys(c.to).filter((k) => fmt(c.to[k]) !== fmt(c.from && c.from[k])).map((k) => `<div>${esc(k)}: <span class="from">${swatch(c.from && c.from[k])}<code>${esc(fmt(c.from && c.from[k]))}</code></span> → ${swatch(c.to[k])}<code>${esc(fmt(c.to[k]))}</code></div>`).join("")
+      : `<div><span class="from">${swatch(c.from)}<code>${esc(fmt(c.from))}</code></span> → ${swatch(c.to)}<code>${esc(fmt(c.to))}</code></div>`;
+    return `<li><strong>${esc(c.name)}</strong>${pairs}<span class="hint">${esc(c.file)}</span></li>`;
+  }).join("");
+  $("missingBox").hidden = !result.missing.length;
+  $("missingSummary").textContent = `${result.missing.length} variable${result.missing.length === 1 ? "" : "s"} not in the code, left out`;
+  $("missing").textContent = result.missing.join(", ");
+  $("titleLabel").hidden = !n; $("prBtn").hidden = !n;
+  $("prTitle").value = n === 1 ? `Tokens: update ${result.changes[0].name}` : `Tokens: update ${n} values from Figma`;
+}
+
+async function openPr() {
+  $("prBtn").disabled = true;
+  try {
+    const { owner, repo, base } = settings;
+    const R = `/repos/${owner}/${repo}`;
+    status("Opening a pull request…");
+    const ref = await gh(`${R}/git/ref/heads/${encodeURIComponent(base)}`);
+    const baseCommit = await gh(`${R}/git/commits/${ref.object.sha}`);
+    // Re-check against the latest code, in case someone changed it since the compare.
+    const fresh = {};
+    for (const p of settings.paths) fresh[p] = parseTokens(b64ToText((await gh(`${R}/contents/${encodeURI(p)}?ref=${ref.object.sha}`)).content));
+    const latest = diffAndPatch(variables, fresh);
+    if (!latest.changes.length) { result = latest; renderReview(); status("The code already matches Figma. Nothing to send.", "ok"); return; }
+    const tree = [];
+    for (const p of latest.changedFiles) {
+      const blob = await gh(`${R}/git/blobs`, { method: "POST", body: JSON.stringify({ content: stringify(latest.files[p]), encoding: "utf-8" }) });
+      tree.push({ path: p, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    const newTree = await gh(`${R}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree }) });
+    const lines = latest.changes.map((c) => `- \`${c.name}\`: ${fmt(c.from)} → ${fmt(c.to)}`).join("\n");
+    const commit = await gh(`${R}/git/commits`, { method: "POST", body: JSON.stringify({ message: $("prTitle").value + "\n\n" + lines, tree: newTree.sha, parents: [ref.object.sha] }) });
+    const branch = "tokens/figma-" + new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+    await gh(`${R}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/heads/" + branch, sha: commit.sha }) });
+    const pr = await gh(`${R}/pulls`, { method: "POST", body: JSON.stringify({ title: $("prTitle").value, head: branch, base, body: `Sent from Figma with Token Sync.\n\n${lines}\n\nThe checks on this pull request rebuild the tokens before anything merges.` }) });
+    $("status").hidden = false; $("status").className = "status ok";
+    $("status").innerHTML = `Pull request #${pr.number} is open. <a href="${esc(pr.html_url)}" target="_blank" rel="noopener">Open it on GitHub</a>`;
+  } catch (e) { status(e.message, "bad"); }
+  finally { $("prBtn").disabled = false; }
+}
+
+$("saveBtn").onclick = () => {
+  const s = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), base: $("base").value.trim() || "main", paths: $("paths").value.split(",").map((p) => p.trim()).filter(Boolean) };
+  if (!s.owner || !s.repo || !s.paths.length) { status("Add the owner, the repo and at least one token file.", "bad"); return; }
+  const t = $("token").value.trim();
+  if (!t && !token && !settings?.hasToken) { status("Add a GitHub token to connect.", "bad"); return; }
+  settings = s;
+  parent.postMessage({ pluginMessage: { type: "save-settings", settings: s, token: t || null } }, "*");
+  $("token").value = "";
+  compare();
+};
+$("forget").onclick = () => parent.postMessage({ pluginMessage: { type: "forget-token" } }, "*");
+$("settingsBtn").onclick = () => { fillSetup(); show("setup"); status(""); };
+$("refreshBtn").onclick = compare;
+$("prBtn").onclick = openPr;
+
+onmessage = (e) => {
+  const m = e.data.pluginMessage; if (!m) return;
+  if (m.type === "settings") {
+    settings = m.settings;
+    if (settings) settings.hasToken = m.hasToken;
+    $("forget").hidden = !m.hasToken;
+    $("tokenHint").textContent = m.hasToken ? "A token is saved on this computer. Leave this empty to keep it." : $("tokenHint").textContent;
+    fillSetup();
+    if (settings && m.hasToken) compare(); else show("setup");
+  }
+  if (m.type === "variables") {
+    variables = m.variables; token = m.token;
+    if (!token) { show("setup"); status("Add a GitHub token to connect.", "bad"); return; }
+    afterRead();
+  }
+  if (m.type === "saved" && m.forgot) { token = null; if (settings) settings.hasToken = false; $("forget").hidden = true; status("Token removed from this computer.", "ok"); }
+  if (m.type === "error") status(m.message, "bad");
+};
+parent.postMessage({ pluginMessage: { type: "load" } }, "*");
+</script>
+</body>
+</html>

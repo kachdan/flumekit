@@ -1,0 +1,13 @@
+{
+  "name": "Token Sync",
+  "id": "token-sync-flumekit-private",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://api.github.com"],
+    "reasoning": "Reads the repo's token files and opens a pull request with the changed values."
+  }
+}
