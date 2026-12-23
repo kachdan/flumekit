@@ -1,0 +1,29 @@
+/* FlumeKit Checkbox. Every value comes from dist/tokens.css. Flat, it never glows. */
+.fk-checkbox { font-family: var(--fk-font-family-sans); }
+.fk-checkbox__row { display: inline-flex; align-items: flex-start; gap: var(--fk-space-4); cursor: pointer; padding-block: var(--fk-space-2); min-height: 44px; box-sizing: border-box; }
+.fk-checkbox--disabled .fk-checkbox__row { cursor: not-allowed; }
+.fk-checkbox__box { position: relative; display: inline-flex; flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.fk-checkbox__input {
+  appearance: none; margin: 0; width: 16px; height: 16px; cursor: inherit;
+  border: var(--fk-stroke-default) solid var(--fk-color-border-control);
+  border-radius: var(--fk-radius-mark);
+  background: var(--fk-color-bg-surface);
+  transition: background-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard), border-color var(--fk-motion-duration-color) var(--fk-motion-easing-standard);
+}
+.fk-checkbox__input:hover:not(:disabled) { border-color: var(--fk-color-border-control-hover); }
+.fk-checkbox__input:checked, .fk-checkbox__input:indeterminate { background: var(--fk-color-action-primary); border-color: var(--fk-color-action-primary); }
+.fk-checkbox__input:checked:hover:not(:disabled), .fk-checkbox__input:indeterminate:hover:not(:disabled) { background: var(--fk-color-action-primary-hover); border-color: var(--fk-color-action-primary-hover); }
+.fk-checkbox__input:focus-visible { outline: var(--fk-focus-width) solid var(--fk-color-focus-ring); outline-offset: var(--fk-focus-offset); }
+.fk-checkbox__mark { position: absolute; inset: 0; width: 16px; height: 16px; pointer-events: none; fill: none; stroke: var(--fk-color-action-primary-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fk-checkbox__check, .fk-checkbox__dash { display: none; }
+.fk-checkbox__input:checked:not(:indeterminate) + .fk-checkbox__mark .fk-checkbox__check { display: inline; }
+.fk-checkbox__input:indeterminate + .fk-checkbox__mark .fk-checkbox__dash { display: inline; }
+.fk-checkbox--error .fk-checkbox__input:not(:checked) { border-color: var(--fk-color-status-danger-default); box-shadow: inset 0 0 0 calc(var(--fk-stroke-state) - var(--fk-stroke-default)) var(--fk-color-status-danger-default); }
+.fk-checkbox__input:disabled { background: var(--fk-color-action-disabled); border-color: var(--fk-color-action-disabled); }
+.fk-checkbox__input:disabled + .fk-checkbox__mark { stroke: var(--fk-color-action-disabled-text); }
+.fk-checkbox__text { display: flex; flex-direction: column; gap: 2px; }
+.fk-checkbox__label { font-size: var(--fk-type-label-size); line-height: var(--fk-type-label-line-height); font-weight: var(--fk-type-label-weight); color: var(--fk-color-text-default); }
+.fk-checkbox__desc, .fk-checkbox__error { font-size: var(--fk-type-body-sm-size); line-height: var(--fk-type-body-sm-line-height); color: var(--fk-color-text-muted); }
+.fk-checkbox__error { color: var(--fk-color-status-danger-text); }
+.fk-checkbox--disabled .fk-checkbox__label, .fk-checkbox--disabled .fk-checkbox__desc { color: var(--fk-color-action-disabled-text); }
+@media (prefers-reduced-motion: reduce) { .fk-checkbox__input { transition: none; } }
