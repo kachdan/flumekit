@@ -6,6 +6,7 @@ A design system built so one token change flows to Figma and to code together, f
 
 - `tokens/primitives.tokens.json`: raw values (color, space, radius), W3C design tokens format.
 - `tokens/semantic.tokens.json`: what each color is for, with a light and a dark value pointing at primitives.
+- `tokens/typography.tokens.json`: Geist for UI text and Geist Mono for code, with 10 type styles from display to code.
 - `node scripts/build-css.mjs` writes `dist/tokens.css` as CSS variables named `--fk-...`. Dark mode uses `[data-theme="dark"]`.
 - The same tokens live as Figma variables in the FlumeKit Figma file (collections Primitives and Semantic, modes Light and Dark).
 

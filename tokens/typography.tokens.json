@@ -1,0 +1,29 @@
+{
+  "$description": "FlumeKit type. Geist for UI text, Geist Mono for code. Both free, from Vercel.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Geist", "system-ui", "sans-serif"] },
+      "mono": { "$value": ["Geist Mono", "ui-monospace", "monospace"] }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular":  { "$value": 400 },
+      "medium":   { "$value": 500 },
+      "semibold": { "$value": 600 }
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "display": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "48px", "lineHeight": "56px", "fontWeight": "{font.weight.semibold}", "letterSpacing": "-0.02em" } },
+    "h1":      { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "36px", "lineHeight": "44px", "fontWeight": "{font.weight.semibold}", "letterSpacing": "-0.02em" } },
+    "h2":      { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "28px", "lineHeight": "36px", "fontWeight": "{font.weight.semibold}", "letterSpacing": "-0.01em" } },
+    "h3":      { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "22px", "lineHeight": "30px", "fontWeight": "{font.weight.semibold}", "letterSpacing": "0em" } },
+    "body-lg": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "18px", "lineHeight": "28px", "fontWeight": "{font.weight.regular}", "letterSpacing": "0em" } },
+    "body":    { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": "{font.weight.regular}", "letterSpacing": "0em" } },
+    "body-sm": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": "{font.weight.regular}", "letterSpacing": "0em" } },
+    "label":   { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": "{font.weight.medium}", "letterSpacing": "0em" } },
+    "caption": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "12px", "lineHeight": "16px", "fontWeight": "{font.weight.medium}", "letterSpacing": "0.01em" } },
+    "code":    { "$value": { "fontFamily": "{font.family.mono}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": "{font.weight.regular}", "letterSpacing": "0em" } }
+  }
+}
