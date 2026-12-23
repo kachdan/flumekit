@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Play, Pause, Sparkles } from "lucide-react";
-import { Badge, Button, Status, Table, TableRow, Tabs } from "../../../src";
+import { Badge, Button, HealthStrip, Status, Table, TableRow, Tabs } from "../../../src";
 import { overviewAlerts, statusTone, timeline } from "../data";
 
 const stages = [
@@ -45,7 +45,7 @@ function Flume() {
 }
 
 function Replay() {
-  const [p, setP] = useState(0.7);
+  const [p, setP] = useState(1);
   const [playing, setPlaying] = useState(false);
   const raf = useRef<number>(0);
   useEffect(() => {
@@ -79,6 +79,11 @@ function Replay() {
           aria-valuetext={`02:${String(minute).padStart(2, "0")}`}
           onChange={(e) => { setPlaying(false); setP(Number(e.target.value) / 100); }} />
       </div>
+      <div className="op-live">
+        {p < 1
+          ? <button type="button" className="op-live__jump" onClick={() => { setPlaying(false); setP(1); }}>Jump to live</button>
+          : <span className="op-live__pill">Live</span>}
+      </div>
       <ol className="op-timeline">
         {timeline.map((e) => (
           <li key={e.t} data-on={p >= e.at || undefined}><span className="op-mono-sm">{e.t}</span>{e.text}</li>
@@ -111,6 +116,14 @@ export function Overview() {
               <div key={s.label} className={`op-stage op-stage--${s.tone}`}><dt>{s.label}</dt><dd>{s.n}</dd></div>
             ))}
           </dl>
+          <HealthStrip start="24 h ago" end="Now" summary="Quiet until the last hour: 2 critical and 3 high alerts."
+            marks={[
+              { at: 0.964, label: "High, mass download from shared drive, 52 min ago", tone: "warning" },
+              { at: 0.978, label: "High, admin role added outside change window, 31 min ago", tone: "warning" },
+              { at: 0.99, label: "High, impossible travel sign in, 14 min ago", tone: "warning" },
+              { at: 0.994, label: "Critical, ransomware behavior on a finance laptop, 9 min ago" },
+              { at: 0.999, label: "Critical, credential stuffing on VPN gateway, 2 min ago" },
+            ]} />
         </section>
 
         <section className="op-card op-card--flush" aria-label="Alerts that need a person">

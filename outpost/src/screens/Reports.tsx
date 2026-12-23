@@ -1,5 +1,5 @@
 import { FileText, Shield, Users, Monitor, SlidersHorizontal } from "lucide-react";
-import { Button } from "../../../src";
+import { Button, StepHealth } from "../../../src";
 import { reports, weekBars } from "../data";
 
 const icons: Record<string, React.ReactNode> = {
@@ -22,6 +22,16 @@ export function Reports() {
             <div key={b.d} className="op-week__day"><span className="op-week__bar" data-today={i === 6 || undefined} style={{ height: `${b.v * 0.68}px` }} /><span className="op-small op-muted">{b.d}</span></div>
           ))}
         </div>
+      </section>
+      <section className="op-card op-stack" aria-labelledby="steps-h">
+        <div><h2 id="steps-h" className="op-h2">Where alerts get stuck</h2>
+          <p className="op-muted">Each step an alert goes through this week, and how much of it got through on time.</p></div>
+        <StepHealth label="Alert steps this week" steps={[
+          { label: "Detect", value: 100, detail: "9,840 events seen" },
+          { label: "Group", value: 98, detail: "612 alerts" },
+          { label: "Triage", value: 81, detail: "Median 18 min" },
+          { label: "Contain", value: 64, detail: "1 incident still open" },
+        ]} />
       </section>
       <h2 className="op-h3">All reports</h2>
       <ul className="op-reports">

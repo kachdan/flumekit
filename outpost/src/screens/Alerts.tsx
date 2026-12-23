@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Badge, Button, Checkbox, Status, Table, TableRow, Tabs } from "../../../src";
+import { Badge, Button, Checkbox, FilterPanel, Status, Table, TableRow, Tabs } from "../../../src";
 import { alerts, statusTone } from "../data";
 
 const views = [
@@ -13,7 +13,20 @@ export function Alerts() {
   const [view, setView] = useState("all");
   const [picked, setPicked] = useState<Set<string>>(new Set(["4821", "4820"]));
   const [note, setNote] = useState("");
-  const rows = useMemo(() => alerts.filter((a) => views.find((v) => v.id === view)!.keep(a.severity)), [view]);
+  const [facets, setFacets] = useState<Record<string, string[]>>({ severity: [], status: [], source: [] });
+  const inView = useMemo(() => alerts.filter((a) => views.find((v) => v.id === view)!.keep(a.severity)), [view]);
+  const pass = (a: (typeof alerts)[number], skip?: string) =>
+    (skip === "severity" || !facets.severity.length || facets.severity.includes(a.severity)) &&
+    (skip === "status" || !facets.status.length || facets.status.includes(a.status)) &&
+    (skip === "source" || !facets.source.length || facets.source.includes(a.source));
+  const rows = inView.filter((a) => pass(a));
+  // Each count shows what you'd get if you ticked it, given the other groups' picks.
+  const count = (g: "severity" | "status" | "source", v: string) => inView.filter((a) => pass(a, g) && a[g] === v).length;
+  const groups = [
+    { id: "severity", label: "Severity", options: (["critical", "high", "medium", "low"] as const).map((v) => ({ value: v, label: <Badge severity={v} />, name: v[0].toUpperCase() + v.slice(1), count: count("severity", v) })) },
+    { id: "status", label: "Status", options: ["Open", "Investigating", "Closed by rule"].map((v) => ({ value: v, label: v, count: count("status", v) })) },
+    { id: "source", label: "Source", options: ["Network", "Endpoint", "Identity", "Cloud", "Physical"].map((v) => ({ value: v, label: v, count: count("source", v) })) },
+  ];
   const shown = rows.filter((r) => picked.has(r.id));
   const all = shown.length === rows.length && rows.length > 0;
   const some = shown.length > 0 && !all;
@@ -23,6 +36,8 @@ export function Alerts() {
     <div className="op-stack">
       <Tabs label="Alert views" value={view} onChange={setView} panelIdPrefix="op-view"
         items={views.map(({ id, label, count }) => ({ id, label, count }))} />
+      <div className="op-with-rail">
+      <FilterPanel groups={groups} selected={facets} onChange={setFacets} label="Filter alerts" />
       <div id={`op-view-${view}`} role="tabpanel" className="op-stack">
         {shown.length > 0 && (
           <div className="op-bulk" role="region" aria-label="Bulk actions">
@@ -63,6 +78,7 @@ export function Alerts() {
             <Button variant="secondary" size="sm">Load more</Button>
           </div>
         </section>
+      </div>
       </div>
       <p className="op-toast" role="status" data-on={note || undefined}>{note}</p>
     </div>

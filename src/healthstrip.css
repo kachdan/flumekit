@@ -1,0 +1,8 @@
+.fk-health { margin: 0; display: grid; gap: var(--fk-space-2); font-family: var(--fk-font-family-sans); }
+.fk-health__track { position: relative; height: 6px; border-radius: 3px; background: var(--fk-color-status-success-default); }
+[data-theme="dark"] .fk-health__track { background: color-mix(in srgb, var(--fk-color-status-success-default) 70%, var(--fk-color-bg-surface)); }
+.fk-health__mark { position: absolute; top: -3px; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 2px; }
+.fk-health__mark--danger { background: var(--fk-color-status-danger-default); }
+.fk-health__mark--warning { background: var(--fk-color-status-warning-default); }
+.fk-health__caption { display: flex; justify-content: space-between; gap: var(--fk-space-3); font-size: var(--fk-type-caption-size); line-height: var(--fk-type-caption-line-height); color: var(--fk-color-text-muted); }
+.fk-health__summary { text-align: center; }

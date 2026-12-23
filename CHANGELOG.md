@@ -4,6 +4,8 @@ FlumeKit follows semantic versioning. Before 1.0, a minor version can change a c
 
 ## Unreleased
 
+- New components: Segmented control, Filter panel, Health strip, Step health. In Figma, React and Storybook.
+- Outpost: time range picker in the top bar, filter rails with counts on Alerts and Devices, a 24 hour health strip on the Overview, step health on Reports, and a Live marker on the attack replay.
 - Rule 3: 8 between buttons and controls, everywhere. Applied to Outpost and the stories.
 - Skeleton component: text, control, container and circle shapes, a slow flow gradient, still under reduced motion.
 - Outpost: page changes fade the skeleton in, then crossfade to the content with a small rise, so nothing snaps. Skeleton sweep is slower and softer.

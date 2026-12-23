@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Monitor, Shield } from "lucide-react";
-import { Button, Meter, Status, Table, TableRow, Tabs } from "../../../src";
+import { Button, FilterPanel, Meter, Status, Table, TableRow, Tabs } from "../../../src";
 import { devices, statusTone } from "../data";
 
 const views = [
@@ -15,7 +15,18 @@ const keep: Record<string, (s: string) => boolean> = {
 
 export function Devices() {
   const [view, setView] = useState("all");
-  const rows = devices.filter((d) => keep[view](d.status));
+  const [facets, setFacets] = useState<Record<string, string[]>>({ status: [], kind: [] });
+  const kindOf = (d: (typeof devices)[number]) => d.kind.split(",")[0];
+  const inView = devices.filter((d) => keep[view](d.status));
+  const pass = (d: (typeof devices)[number], skip?: string) =>
+    (skip === "status" || !facets.status.length || facets.status.includes(d.status)) &&
+    (skip === "kind" || !facets.kind.length || facets.kind.includes(kindOf(d)));
+  const rows = inView.filter((d) => pass(d));
+  const kinds = [...new Set(devices.map(kindOf))];
+  const groups = [
+    { id: "status", label: "Status", options: ["Isolated", "At risk", "Healthy", "Not seen"].map((v) => ({ value: v, label: v, count: inView.filter((d) => pass(d, "status") && d.status === v).length })) },
+    { id: "kind", label: "Type", options: kinds.map((v) => ({ value: v, label: v, count: inView.filter((d) => pass(d, "kind") && kindOf(d) === v).length })) },
+  ];
   return (
     <div className="op-stack">
       <div className="op-row">
@@ -24,6 +35,8 @@ export function Devices() {
         <Button variant="secondary" size="sm">Export</Button>
         <Button variant="secondary" size="sm">Add device</Button>
       </div>
+      <div className="op-with-rail">
+      <FilterPanel groups={groups} selected={facets} onChange={setFacets} label="Filter devices" />
       <section id={`op-dev-${view}`} role="tabpanel" tabIndex={0} aria-label="Devices table" className="op-card op-card--flush">
         <Table caption="Devices">
           <thead><tr><th scope="col">Device</th><th scope="col">Owner</th><th scope="col">System</th><th scope="col">Risk</th><th scope="col">Last seen</th><th scope="col">Status</th></tr></thead>
@@ -42,6 +55,7 @@ export function Devices() {
           </tbody>
         </Table>
       </section>
+      </div>
     </div>
   );
 }

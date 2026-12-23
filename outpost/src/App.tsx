@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Bell, ShieldAlert, Monitor, Users, FileText, SlidersHorizontal, Search, Shield, Sun, Moon } from "lucide-react";
-import { NavItem, Button } from "../../src";
+import { NavItem, Button, SegmentedControl } from "../../src";
 import { Overview } from "./screens/Overview";
 import { Alerts } from "./screens/Alerts";
 import { Incidents } from "./screens/Incidents";
@@ -39,6 +39,7 @@ function readRoute(): Route {
 export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [range, setRange] = useState("1d");
   // A short, honest pause: the skeleton fades in with the shape of the page, then the content
   // fades in on top of it while the skeleton fades out, so nothing snaps.
   const [phase, setPhase] = useState<"loading" | "crossfade" | "done">("loading");
@@ -58,7 +59,9 @@ export function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => { document.title = `${headers[route][0]} · Outpost`; }, [route]);
 
-  const [title, sub] = headers[route];
+  const rangeWords: Record<string, string> = { "1h": "last hour", "1d": "last 24 hours", "1w": "last 7 days", "1m": "last 30 days" };
+  const [title, baseSub] = headers[route];
+  const sub = route === "overview" ? `Halden Freight, ${rangeWords[range]}` : baseSub;
   return (
     <div className="op">
       <a className="op-skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
@@ -90,7 +93,9 @@ export function App() {
               <span className="op-visually-hidden">Search</span>
               <input type="search" placeholder="Search alerts, devices, people" />
             </label>
-            <Button variant="secondary" size="sm">Last 24 hours</Button>
+            <SegmentedControl label="Time range" value={range} onChange={setRange} options={[
+              { value: "1h", label: "1h", ariaLabel: "Last hour" }, { value: "1d", label: "1D", ariaLabel: "Last 24 hours" },
+              { value: "1w", label: "1W", ariaLabel: "Last 7 days" }, { value: "1m", label: "1M", ariaLabel: "Last 30 days" }]} />
             <Button size="sm" onClick={() => { window.location.hash = "#/incidents"; }}>New incident</Button>
           </div>
         </header>
