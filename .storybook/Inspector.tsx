@@ -97,81 +97,144 @@ const partName = (el: Element) => {
   return fk.length ? "." + fk.join(" .") : el.tagName.toLowerCase();
 };
 
-function Chain({ name }: { name: string }) {
-  const t = TOKENS[name];
-  if (!t) return <code>{name}</code>;
-  const mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  const via = mode === "dark" ? t.darkRef : t.lightRef;
+type Group = "Color" | "Shape" | "Space" | "Type";
+const groupOf = (p: string): Group =>
+  isColor(p) && !/radius|width|style/.test(p) ? "Color"
+  : /radius|border-width|outline-width|outline-offset/.test(p) ? "Shape"
+  : /font|line-height|letter-spacing|text-/.test(p) ? "Type" : "Space";
+const GROUPS: Group[] = ["Color", "Shape", "Space", "Type"];
+
+// ".fk-button .fk-button--primary .fk-button--md" becomes Button, with primary and md as chips.
+function partLabel(el: Element) {
+  const fk = Array.from(el.classList).filter((c) => c.startsWith("fk-"));
+  if (!fk.length) return { title: el.tagName.toLowerCase(), chips: [] as string[] };
+  const base = fk.find((c) => !c.includes("--")) || fk[0];
+  const [block, elem] = base.replace(/^fk-/, "").split("__");
+  const cap = (x: string) => x.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+  return { title: cap(block) + (elem ? " · " + elem.replace(/-/g, " ") : ""), chips: fk.filter((c) => c.includes("--")).map((c) => c.split("--")[1]) };
+}
+const cur = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+const leaf = (path: string) => path.split(".").slice(-2).join(".");
+
+function Pill({ v, label }: { v: string; label?: string }) {
+  const isC = /^#|^rgb/.test(v);
+  return <span className="fk-insp__pill">{isC && <span className="fk-insp__sw" style={{ background: v }} aria-hidden="true" />}{label && <b>{label}</b>}{v}</span>;
+}
+
+function TokenRow({ d, tk }: { d: Decl; tk: string }) {
+  const t = TOKENS[tk];
+  const via = t ? (cur() === "dark" ? t.darkRef : t.lightRef) : undefined;
   return (
-    <span>
-      <code>{t.path}</code>
-      {via && <> <span aria-hidden="true">→</span> <code>{TOKENS[via]?.path ?? via}</code></>}
-    </span>
+    <div className="fk-insp__tr">
+      <div className="fk-insp__trTop">
+        <span className="fk-insp__propName">{d.prop}{d.state && <span className="fk-insp__state">{d.state}</span>}</span>
+        <span className="fk-insp__vals">
+          {t ? (t.light === t.dark ? <Pill v={show(t.light)} /> : <><Pill v={t.light} label="L" /><Pill v={t.dark} label="D" /></>) : null}
+        </span>
+      </div>
+      <div className="fk-insp__chain">
+        <span className={"fk-insp__chip fk-insp__chip--" + (t?.tier || "x")}>{t ? t.path : tk}</span>
+        {via && <><span className="fk-insp__arrow" aria-hidden="true">→</span><span className="fk-insp__chip fk-insp__chip--primitive">{TOKENS[via]?.path ?? via}</span></>}
+      </div>
+      {t && (
+        <div className="fk-insp__meta">
+          <span>Figma {t.figma.replace(" / ", " › ")}</span>
+          {groupOf(d.prop) === "Color" && t.usedBy.length > 0 && <span>Also in {t.usedBy.filter((c) => c).join(", ")}</span>}
+        </div>
+      )}
+    </div>
   );
 }
 
-function Swatch({ v }: { v: string }) {
-  return /^#|^rgb/.test(v) ? <span className="fk-insp__sw" style={{ background: v }} aria-hidden="true" /> : null;
-}
-
-function Card({ info, pinned }: { info: Info; pinned: boolean }) {
-  const { decls, contrast, part, box } = info;
+function Card({ info, pinned, onPin }: { info: Info; pinned: boolean; onPin: () => void }) {
+  const { decls, contrast, box, el } = info;
+  const [tab, setTab] = useState<Group>("Color");
   const raws = decls.filter((d) => d.raw);
-  const min = (l: boolean) => (l ? 3 : 4.5);
-  const top = Math.min(window.innerHeight - 24, box.bottom + 8);
-  const left = Math.max(8, Math.min(box.left, window.innerWidth - 376));
+  const tokened = decls.filter((d) => d.tokens.length);
+  const byGroup = (g: Group) => tokened.filter((d) => groupOf(d.prop) === g);
+  useEffect(() => { const first = GROUPS.find((g) => byGroup(g).length); if (first && !byGroup(tab).length) setTab(first); }, [info]);
+  const min = contrast?.large ? 3 : 4.5;
+  const reach = new Set<string>();
+  byGroup("Color").forEach((d) => d.tokens.forEach((tk) => TOKENS[tk]?.usedBy.forEach((c) => reach.add(c))));
+  const { title, chips } = partLabel(el);
+  const W = 400;
+  const below = box.bottom + 12, above = box.top - 12;
+  const top = below + 420 < window.innerHeight ? below : Math.max(8, above - 420);
+  const left = Math.max(8, Math.min(box.left, window.innerWidth - W - 8));
+  const cPass = contrast ? contrast.light >= min && contrast.dark >= min : null;
   return (
-    <div className="fk-insp__card" style={{ top, left }} role="dialog" aria-label={`Inspect ${part}`}>
-      <div className="fk-insp__head"><code>{part}</code><span>{pinned ? "Pinned, Esc to let go" : "Click to pin"}</span></div>
+    <div className="fk-insp__card" style={{ top, left, width: W }} role="dialog" aria-label={`Inspect ${title}`}>
+      <header className="fk-insp__head">
+        <div>
+          <div className="fk-insp__title">{title}</div>
+          <div className="fk-insp__chips">{chips.map((c) => <span key={c} className="fk-insp__tag">{c}</span>)}</div>
+        </div>
+        <button type="button" className="fk-insp__pin" aria-pressed={pinned} onClick={onPin}>{pinned ? "Pinned" : "Pin"}</button>
+      </header>
+
+      <div className="fk-insp__health">
+        <div className={"fk-insp__h " + (raws.length ? "bad" : "ok")}>
+          <span className="fk-insp__hk">Tokens</span>
+          <span className="fk-insp__hv">{raws.length ? `${raws.length} raw` : `${tokened.length} of ${tokened.length}`}</span>
+        </div>
+        <div className={"fk-insp__h " + (cPass === null ? "na" : cPass ? "ok" : "bad")}>
+          <span className="fk-insp__hk">Contrast</span>
+          <span className="fk-insp__hv">{contrast ? `${contrast.light} · ${contrast.dark}` : "No text"}</span>
+        </div>
+        <div className="fk-insp__h na">
+          <span className="fk-insp__hk">Reach</span>
+          <span className="fk-insp__hv">{reach.size ? `${reach.size} component${reach.size === 1 ? "" : "s"}` : "This only"}</span>
+        </div>
+      </div>
+      {contrast && <div className="fk-insp__hint">Contrast light · dark, needs {min} to 1. {cPass ? "Passes in both modes." : "Fails in at least one mode."}</div>}
+
       {raws.length > 0 && (
         <div className="fk-insp__raw">
-          <strong>Not from a token</strong>
           {raws.map((d) => { const ok = (allow as { allow: { match: string; reason: string }[] }).allow.find((a) => d.value.includes(a.match) || sameColor(a.match, d.raw!));
-            return <div key={d.prop}><code>{d.prop}</code> uses <code>{d.raw}</code>{ok ? <div className="fk-insp__why">Written exception: {ok.reason}</div> : <div className="fk-insp__why">No exception on file. The drift check fails on this.</div>}</div>; })}
+            return <div key={d.prop}><b>{d.prop}</b> uses <code>{d.raw}</code>, not a token. <span className="fk-insp__why">{ok ? "Written exception: " + ok.reason : "No exception on file, the drift check fails on this."}</span></div>; })}
         </div>
       )}
-      {contrast && (
-        <div className="fk-insp__row">
-          <div className="fk-insp__prop">Text contrast, needs {min(contrast.large)} to 1</div>
-          <div className="fk-insp__vals">
-            <span className={contrast.light >= min(contrast.large) ? "ok" : "bad"}>Light {contrast.light} to 1 {contrast.light >= min(contrast.large) ? "pass" : "fail"}</span>
-            <span className={contrast.dark >= min(contrast.large) ? "ok" : "bad"}>Dark {contrast.dark} to 1 {contrast.dark >= min(contrast.large) ? "pass" : "fail"}</span>
-          </div>
-        </div>
-      )}
-      {decls.filter((d) => d.tokens.length && isColor(d.prop)).map((d) => (
-        <div className="fk-insp__row" key={d.prop}>
-          <div className="fk-insp__prop">{d.prop}{d.state && <span className="fk-insp__state">{d.state} state</span>}</div>
-          {d.tokens.map((tk) => {
-            const t = TOKENS[tk];
-            return (
-              <div key={tk} className="fk-insp__tok">
-                <Chain name={tk} />
-                {t && <div className="fk-insp__vals">{t.light === t.dark ? <span><Swatch v={show(t.light)} />{show(t.light)}</span> : <><span><Swatch v={t.light} />Light {t.light}</span><span><Swatch v={t.dark} />Dark {t.dark}</span></>}</div>}
-                {t && <div className="fk-insp__figma">Figma: {t.figma}</div>}
-                {t && t.usedBy.length > 0 && isColor(d.prop) && <div className="fk-insp__used">Also changes: {t.usedBy.join(", ")}</div>}
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      {decls.filter((d) => d.tokens.length && !isColor(d.prop)).map((d) => (
-        <div className="fk-insp__row" key={d.prop}>
-          <div className="fk-insp__prop">{d.prop}{d.state && <span className="fk-insp__state">{d.state} state</span>}</div>
-          {d.tokens.map((tk) => {
-            const t = TOKENS[tk];
-            return (
-              <div key={tk} className="fk-insp__tok">
-                <Chain name={tk} />
-                {t && <div className="fk-insp__vals">{t.light === t.dark ? <span><Swatch v={show(t.light)} />{show(t.light)}</span> : <><span><Swatch v={t.light} />Light {t.light}</span><span><Swatch v={t.dark} />Dark {t.dark}</span></>}</div>}
-                {t && <div className="fk-insp__figma">Figma: {t.figma}</div>}
-                {t && t.usedBy.length > 0 && isColor(d.prop) && <div className="fk-insp__used">Also changes: {t.usedBy.join(", ")}</div>}
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      {!decls.length && <div className="fk-insp__row">No FlumeKit styles on this part.</div>}
+
+      <div className="fk-insp__tabs" role="tablist" aria-label="Token groups">
+        {GROUPS.map((g) => (
+          <button key={g} type="button" role="tab" aria-selected={tab === g} disabled={!byGroup(g).length} className="fk-insp__tab" onClick={() => setTab(g)}>
+            {g}<span className="fk-insp__count">{byGroup(g).reduce((n, d) => n + d.tokens.length, 0)}</span>
+          </button>
+        ))}
+      </div>
+      <div className="fk-insp__list" role="tabpanel" aria-label={tab}>
+        {byGroup(tab).flatMap((d) => d.tokens.map((tk) => <TokenRow key={d.prop + tk} d={d} tk={tk} />))}
+        {!tokened.length && <div className="fk-insp__empty">No FlumeKit tokens on this part.</div>}
+      </div>
+      <footer className="fk-insp__foot">{pinned ? "Esc or Pin to let go" : "Click the part to pin this card"}</footer>
+    </div>
+  );
+}
+
+// Draws padding, radius and height on the real element, labeled with the token behind each.
+function Anatomy({ info }: { info: Info }) {
+  const { el, decls, box } = info;
+  const cs = getComputedStyle(el);
+  const find = (...props: string[]) => { for (const p of props) { const d = decls.find((x) => x.prop === p && x.tokens.length); if (d) return d.tokens; } return null; };
+  const name = (tks: string[] | null, i = 0) => (tks ? leaf(TOKENS[tks[Math.min(i, tks.length - 1)]]?.path ?? tks[0]) : null);
+  const pad = { top: parseFloat(cs.paddingTop), right: parseFloat(cs.paddingRight), bottom: parseFloat(cs.paddingBottom), left: parseFloat(cs.paddingLeft) };
+  const sh = find("padding");
+  const tok = {
+    top: name(find("padding-top", "padding-block-start", "padding-block")) ?? name(sh, 0),
+    left: name(find("padding-left", "padding-inline-start", "padding-inline")) ?? name(sh, 1),
+  };
+  const h = name(find("height", "min-height", "block-size"));
+  const r = name(find("border-radius"));
+  return (
+    <div className="fk-insp__anat" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} aria-hidden="true">
+      {pad.top > 0 && <div className="fk-insp__pad" style={{ top: 0, left: 0, right: 0, height: pad.top }} />}
+      {pad.bottom > 0 && <div className="fk-insp__pad" style={{ bottom: 0, left: 0, right: 0, height: pad.bottom }} />}
+      {pad.left > 0 && <div className="fk-insp__pad" style={{ top: pad.top, bottom: pad.bottom, left: 0, width: pad.left }} />}
+      {pad.right > 0 && <div className="fk-insp__pad" style={{ top: pad.top, bottom: pad.bottom, right: 0, width: pad.right }} />}
+      {tok.left && pad.left > 0 && <span className="fk-insp__lbl" style={{ left: 2, top: "50%", transform: "translateY(-50%)" }}>{tok.left} {Math.round(pad.left)}</span>}
+      {tok.top && pad.top > 0 && <span className="fk-insp__lbl" style={{ top: -18, left: "50%", transform: "translateX(-50%)" }}>{tok.top} {Math.round(pad.top)}</span>}
+      {h && <span className="fk-insp__lbl fk-insp__lbl--h" style={{ left: "100%", top: "50%", transform: "translate(8px, -50%)" }}>{h} {Math.round(box.height)}</span>}
+      {r && <span className="fk-insp__lbl fk-insp__lbl--r" style={{ top: -18, left: -2 }}>{r} {cs.borderTopLeftRadius}</span>}
     </div>
   );
 }
@@ -215,7 +278,8 @@ export function Inspector({ active }: { active: boolean }) {
   return (
     <>
       <div className="fk-insp__box" style={{ top: b.top, left: b.left, width: b.width, height: b.height }} aria-hidden="true" />
-      <Card info={info} pinned={pinned} />
+      <Anatomy info={info} />
+      <Card info={info} pinned={pinned} onPin={() => setPinned((p) => !p)} />
     </>
   );
 }
