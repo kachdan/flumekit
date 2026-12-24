@@ -80,7 +80,7 @@
       "primary": {
         "$value": {
           "light": "{color.violet.500}",
-          "dark": "{color.orange.600}"
+          "dark": "{color.violet.300}"
         },
         "$description": "Bottom of the primary gradient, and the solid fallback"
       },
