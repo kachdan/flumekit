@@ -23,10 +23,60 @@ async function readVariables() {
           modes[m.name] = { kind: "raw", value: x };
         }
       }
-      out.push({ name: v.name, collection: c.name, type: v.resolvedType, modes });
+      out.push({ name: v.name, collection: c.name, type: v.resolvedType, modes, scopes: v.scopes });
     }
   }
   return out;
+}
+
+async function readCollections() {
+  const collections = await figma.variables.getLocalVariableCollectionsAsync();
+  return collections.map((c) => ({ name: c.name, modes: c.modes.map((m) => m.name) }));
+}
+
+// Writes code values into Figma. creates first, so updates can point aliases at new variables.
+async function applyPull({ updates, creates }) {
+  const collections = await figma.variables.getLocalVariableCollectionsAsync();
+  const all = await figma.variables.getLocalVariablesAsync();
+  const byName = new Map(all.map((v) => [v.name, v]));
+  const report = { updated: 0, created: 0, errors: [] };
+  const write = (variable, collection, modes) => {
+    for (const modeName of Object.keys(modes)) {
+      const mode = collection.modes.find((m) => m.name === modeName);
+      if (!mode) { report.errors.push(variable.name + ": no mode named " + modeName); continue; }
+      const val = modes[modeName];
+      if (val.kind === "alias") {
+        const target = byName.get(val.name);
+        if (!target) { report.errors.push(variable.name + ": points at " + val.name + ", which Figma doesn't have"); continue; }
+        variable.setValueForMode(mode.modeId, figma.variables.createVariableAlias(target));
+      } else if (val.kind === "color") {
+        variable.setValueForMode(mode.modeId, { r: val.r, g: val.g, b: val.b, a: val.a });
+      } else {
+        variable.setValueForMode(mode.modeId, val.value);
+      }
+    }
+  };
+  for (const c of creates || []) {
+    try {
+      const collection = collections.find((x) => x.name === c.collection);
+      if (!collection) { report.errors.push(c.name + ": no collection named " + c.collection); continue; }
+      const v = figma.variables.createVariable(c.name, collection, c.type);
+      if (c.scopes) v.scopes = c.scopes;
+      byName.set(c.name, v);
+      write(v, collection, c.modes);
+      report.created++;
+    } catch (e) { report.errors.push(c.name + ": " + (e && e.message ? e.message : e)); }
+  }
+  for (const u of updates || []) {
+    try {
+      const v = byName.get(u.name);
+      const collection = collections.find((x) => x.name === u.collection);
+      if (!v || !collection) { report.errors.push(u.name + ": not found in Figma"); continue; }
+      write(v, collection, u.modes);
+      report.updated++;
+    } catch (e) { report.errors.push(u.name + ": " + (e && e.message ? e.message : e)); }
+  }
+  return report;
 }
 
 const SETTINGS_KEY = "token-sync-settings";
@@ -50,8 +100,17 @@ figma.ui.onmessage = async (msg) => {
   if (msg.type === "read") {
     try {
       const variables = await readVariables();
+      const collections = await readCollections();
       const token = await figma.clientStorage.getAsync(TOKEN_KEY);
-      figma.ui.postMessage({ type: "variables", variables, token });
+      figma.ui.postMessage({ type: "variables", variables, collections, token });
+    } catch (e) {
+      figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) });
+    }
+  }
+  if (msg.type === "apply") {
+    try {
+      const report = await applyPull(msg.plan);
+      figma.ui.postMessage({ type: "applied", report });
     } catch (e) {
       figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) });
     }
