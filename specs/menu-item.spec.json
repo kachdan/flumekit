@@ -1,0 +1,49 @@
+{
+  "component": "Menu item",
+  "figma": "Menu item",
+  "code": {
+    "file": "src/Menu.tsx",
+    "type": "MenuItem"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "checked",
+      "kind": "boolean",
+      "code": "checked",
+      "state": {
+        "figma": "State",
+        "option": "Checked"
+      }
+    },
+    {
+      "name": "danger",
+      "kind": "boolean",
+      "code": "danger",
+      "state": {
+        "figma": "State",
+        "option": "Danger"
+      }
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "code": "disabled",
+      "state": {
+        "figma": "State",
+        "option": "Disabled"
+      }
+    }
+  ],
+  "figmaOnly": [
+    "State"
+  ],
+  "codeOnly": [
+    "id"
+  ]
+}

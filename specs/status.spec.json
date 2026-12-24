@@ -1,0 +1,40 @@
+{
+  "component": "Status",
+  "figma": "Status",
+  "code": {
+    "file": "src/Status.tsx",
+    "type": "StatusProps"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "children",
+      "figma": "Label"
+    },
+    {
+      "name": "tone",
+      "kind": "enum",
+      "code": "tone",
+      "figma": "Tone",
+      "values": {
+        "default": "Default",
+        "active": "Active",
+        "warning": "Warning",
+        "danger": "Danger",
+        "success": "Success",
+        "muted": "Muted"
+      }
+    },
+    {
+      "name": "filled",
+      "kind": "boolean",
+      "code": "filled",
+      "figma": "Mark",
+      "values": {
+        "false": "Ring",
+        "true": "Filled"
+      }
+    }
+  ]
+}

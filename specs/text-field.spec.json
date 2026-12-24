@@ -1,0 +1,53 @@
+{
+  "component": "Text field",
+  "figma": "Text field",
+  "code": {
+    "file": "src/TextField.tsx",
+    "type": "TextFieldProps"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "hint",
+      "kind": "text",
+      "code": "hint",
+      "figma": "Hint",
+      "toggle": "Show hint",
+      "optional": true
+    },
+    {
+      "name": "error",
+      "kind": "text",
+      "code": "error",
+      "figma": "Error message",
+      "state": {
+        "figma": "State",
+        "option": "Error"
+      }
+    },
+    {
+      "name": "size",
+      "kind": "enum",
+      "code": "size",
+      "figma": "Size",
+      "values": {
+        "sm": "SM",
+        "md": "MD",
+        "lg": "LG"
+      },
+      "default": "md"
+    }
+  ],
+  "figmaOnly": [
+    "Value",
+    "State"
+  ],
+  "codeOnly": [
+    "optional"
+  ]
+}

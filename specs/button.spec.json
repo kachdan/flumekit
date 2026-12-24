@@ -1,0 +1,52 @@
+{
+  "component": "Button",
+  "figma": "Button",
+  "code": {
+    "file": "src/Button.tsx",
+    "type": "ButtonProps"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "children",
+      "figma": "Label"
+    },
+    {
+      "name": "variant",
+      "kind": "enum",
+      "code": "variant",
+      "figma": "Variant",
+      "values": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "ghost": "Ghost",
+        "danger": "Danger"
+      },
+      "default": "primary"
+    },
+    {
+      "name": "size",
+      "kind": "enum",
+      "code": "size",
+      "figma": "Size",
+      "values": {
+        "sm": "SM",
+        "md": "MD",
+        "lg": "LG"
+      },
+      "default": "md"
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "code": "icon",
+      "figma": "Icon",
+      "toggle": "Show icon",
+      "optional": true
+    }
+  ],
+  "figmaOnly": [
+    "State"
+  ]
+}

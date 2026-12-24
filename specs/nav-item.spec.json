@@ -1,0 +1,40 @@
+{
+  "component": "Nav item",
+  "figma": "Nav item",
+  "code": {
+    "file": "src/NavItem.tsx",
+    "type": "NavItemProps"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "children",
+      "figma": "Label"
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "code": "icon",
+      "figma": "Icon"
+    },
+    {
+      "name": "current",
+      "kind": "boolean",
+      "code": "current",
+      "figma": "State",
+      "values": {
+        "false": "Default",
+        "true": "Active"
+      }
+    },
+    {
+      "name": "count",
+      "kind": "text",
+      "code": "count",
+      "figma": "Count",
+      "toggle": "Show count",
+      "optional": true
+    }
+  ]
+}

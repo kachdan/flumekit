@@ -1,0 +1,29 @@
+{
+  "component": "Checkbox",
+  "figma": "Checkbox",
+  "code": {
+    "file": "src/Checkbox.tsx",
+    "type": "CheckboxProps"
+  },
+  "props": [
+    {
+      "name": "indeterminate",
+      "kind": "boolean",
+      "code": "indeterminate",
+      "state": {
+        "figma": "Value",
+        "option": "Indeterminate"
+      }
+    }
+  ],
+  "figmaOnly": [
+    "Value",
+    "State"
+  ],
+  "notes": "Checked and unchecked come from the input itself",
+  "codeOnly": [
+    "label",
+    "description",
+    "error"
+  ]
+}

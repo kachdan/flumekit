@@ -1,0 +1,29 @@
+{
+  "component": "Filter option",
+  "figma": "Filter option",
+  "code": {
+    "file": "src/FilterPanel.tsx",
+    "type": "FilterOption"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "count",
+      "kind": "text",
+      "code": "count",
+      "figma": "Count"
+    }
+  ],
+  "figmaOnly": [
+    "Value"
+  ],
+  "codeOnly": [
+    "value",
+    "name"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "component": "Health strip",
+  "figma": "Health strip",
+  "code": {
+    "file": "src/HealthStrip.tsx",
+    "type": "HealthStripProps"
+  },
+  "props": [],
+  "codeOnly": [
+    "marks",
+    "start",
+    "end",
+    "summary"
+  ]
+}

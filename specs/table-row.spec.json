@@ -1,0 +1,30 @@
+{
+  "component": "Table row",
+  "figma": "Table row",
+  "code": {
+    "file": "src/Table.tsx",
+    "type": "RowState"
+  },
+  "props": [
+    {
+      "name": "state",
+      "kind": "enum",
+      "figma": "State",
+      "values": {
+        "default": "Default",
+        "selected": "Selected",
+        "quiet": "Quiet"
+      },
+      "figmaExtra": [
+        "Header",
+        "Hover"
+      ],
+      "codeUnion": "RowState"
+    }
+  ],
+  "figmaOnly": [
+    "Primary",
+    "Secondary",
+    "Meta"
+  ]
+}

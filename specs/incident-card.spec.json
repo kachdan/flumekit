@@ -1,0 +1,65 @@
+{
+  "component": "Incident card",
+  "figma": "Incident card",
+  "code": {
+    "file": "src/IncidentCard.tsx",
+    "type": "IncidentCardProps"
+  },
+  "props": [
+    {
+      "name": "title",
+      "kind": "text",
+      "code": "title",
+      "figma": "Title"
+    },
+    {
+      "name": "id",
+      "kind": "text",
+      "code": "id",
+      "figma": "ID"
+    },
+    {
+      "name": "scope",
+      "kind": "text",
+      "code": "scope",
+      "figma": "Scope"
+    },
+    {
+      "name": "when",
+      "kind": "text",
+      "code": "when",
+      "figma": "When"
+    },
+    {
+      "name": "owner",
+      "kind": "text",
+      "code": "owner",
+      "toggle": "Show owner",
+      "optional": true
+    },
+    {
+      "name": "ownerLabel",
+      "kind": "text",
+      "code": "ownerLabel",
+      "figma": "Owner label",
+      "toggle": "Show owner label",
+      "optional": true
+    },
+    {
+      "name": "resolved",
+      "kind": "boolean",
+      "code": "resolved",
+      "figma": "State",
+      "values": {
+        "false": "Open",
+        "true": "Resolved"
+      }
+    }
+  ],
+  "codeOnly": [
+    "severity",
+    "href",
+    "onOpen"
+  ],
+  "notes": "Severity comes from the Badge inside the card"
+}

@@ -51,6 +51,12 @@
   .group { display: grid; gap: 8px; }
   .btns.split { justify-content: space-between; flex-wrap: wrap; }
   [hidden] { display: none !important; }
+  .tabs { display: flex; gap: 4px; padding: 3px; border-radius: 8px; background: var(--surface); }
+  .tabs button { flex: 1; height: 28px; border: 0; background: transparent; color: var(--muted); }
+  .tabs button[aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+  .tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+  .comp-ok { color: var(--ok); }
+  #compList button { flex: none; white-space: nowrap; height: 28px; }
 </style>
 </head>
 <body>
@@ -68,8 +74,23 @@
     <div class="btns"><button id="forget" class="link" hidden>Forget saved token</button><span style="flex:1"></span><button id="saveBtn" class="primary">Save and compare</button></div>
   </section>
 
+  <div class="tabs" role="tablist" aria-label="What to compare" id="tabs" hidden>
+    <button role="tab" id="tabTokens" aria-selected="true" aria-controls="review">Tokens</button>
+    <button role="tab" id="tabComps" aria-selected="false" aria-controls="comps">Components</button>
+  </div>
+
+  <!-- Components -->
+  <section id="comps" hidden role="tabpanel" aria-labelledby="tabComps">
+    <div style="display:grid;gap:4px"><h1 id="compTitle">Checking components</h1><p id="compSub">Each component's spec in the repo says which options it has, in Figma and in code.</p></div>
+    <ul class="changes" id="compList" aria-label="Component findings"></ul>
+    <p class="hint" id="compOk"></p>
+    <label id="specTitleLabel" hidden>Pull request title<input id="specTitle" /></label>
+    <div class="btns split"><button id="compRefresh">Check again</button><button id="specBtn" class="primary" hidden>Send to spec</button></div>
+    <p class="hint">Code has something Figma doesn't? Add it here. Figma has something new? Send it to the spec, and the code check lists what code needs next.</p>
+  </section>
+
   <!-- Review -->
-  <section id="review" hidden>
+  <section id="review" hidden role="tabpanel" aria-labelledby="tabTokens">
     <div style="display:grid;gap:4px"><h1 id="reviewTitle">Comparing</h1><p id="reviewSub"></p></div>
     <ul class="changes" id="changes" aria-label="Differences"></ul>
     <div class="group" id="newBox" hidden>
@@ -325,11 +346,103 @@ if (typeof module !== "undefined") module.exports = { diffAndPatch, colorToHex, 
 
 </script>
 <script>
+// Spec contract, Figma side. Pure functions shared by the plugin and the Node tests.
+// A spec (specs/<name>.spec.json) says which props a component has in Figma and in code.
+// comp: { name, props: [{ name, type: "VARIANT" | "TEXT" | "BOOLEAN" | "INSTANCE_SWAP", options? }] }
+
+const EXPECT = { text: "TEXT", enum: "VARIANT", slot: "INSTANCE_SWAP", number: "VARIANT" };
+function expectedType(p) { return p.values ? "VARIANT" : p.kind === "boolean" ? "VARIANT" : EXPECT[p.kind]; }
+const lc = (s) => String(s).toLowerCase();
+
+// Returns a list of findings. Each: { component, prop, issue, fix } where fix is
+// "add-slot" or "add-toggle" (Token Sync can do it), "to-spec" (send Figma's version to the spec),
+// or "design" (needs a designer, like a new variant).
+function checkFigma(spec, comp) {
+  const out = [];
+  const add = (prop, issue, fix) => out.push({ component: spec.component, figma: spec.figma, prop, issue, fix });
+  if (!comp) { add(null, `No component named "${spec.figma}" in this file`, "design"); return out; }
+  const byName = new Map(comp.props.map((p) => [lc(p.name), p]));
+  const used = new Set((spec.figmaOnly || []).map(lc));
+  for (const p of spec.props) {
+    if (p.toggle) used.add(lc(p.toggle));
+    if (p.state) {
+      used.add(lc(p.state.figma));
+      const st = byName.get(lc(p.state.figma));
+      if (!st || !(st.options || []).map(lc).includes(lc(p.state.option))) add(p.name, `Figma ${p.state.figma} has no ${p.state.option} option`, "design");
+    }
+    if (!p.figma) continue;
+    used.add(lc(p.figma));
+    const f = byName.get(lc(p.figma));
+    const want = expectedType(p);
+    if (!f) {
+      if (p.kind === "slot") add(p.name, `Code has ${p.name}, Figma has no ${p.figma}${p.toggle ? " or " + p.toggle : ""}`, "add-slot");
+      else add(p.name, `Code has ${p.name}, Figma has no ${p.figma}`, "design");
+      continue;
+    }
+    if (p.kind === "number" && (f.type === "VARIANT" || f.type === "TEXT")) continue;
+    if (f.type !== want) { add(p.name, `Figma ${p.figma} is ${f.type.toLowerCase().replace("_", " ")}, spec expects ${want.toLowerCase().replace("_", " ")}`, "design"); continue; }
+    if (want === "VARIANT" && p.values) {
+      const expected = Object.values(p.values).concat(p.figmaExtra || []).map(lc);
+      const have = (f.options || []).map(lc);
+      const miss = Object.values(p.values).filter((v) => !have.includes(lc(v)));
+      const extra = (f.options || []).filter((o) => !expected.includes(lc(o)));
+      if (miss.length) add(p.name, `Figma ${p.figma} is missing ${miss.join(", ")}`, "design");
+      if (extra.length) add(p.name, `Figma ${p.figma} has ${extra.join(", ")}, the spec doesn't`, "to-spec");
+    }
+    if (p.toggle && !byName.has(lc(p.toggle))) add(p.name, `Figma has no ${p.toggle} switch for ${p.figma}`, p.kind === "slot" ? "add-toggle" : "design");
+  }
+  for (const f of comp.props) if (!used.has(lc(f.name))) add(f.name, `Figma has ${f.name}, the spec doesn't`, "to-spec");
+  return out;
+}
+
+const camel = (s) => s.replace(/^show\s+/i, "").split(/[\s-]+/).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w.toLowerCase())).join("");
+
+// Figma is newer: fold what Figma has into the spec. Returns { spec, changes: [text] }.
+function specFromFigma(specIn, comp) {
+  const spec = JSON.parse(JSON.stringify(specIn));
+  const changes = [];
+  const findings = checkFigma(spec, comp).filter((x) => x.fix === "to-spec");
+  for (const x of findings) {
+    const f = comp.props.find((p) => lc(p.name) === lc(x.prop) || (x.prop && spec.props.find((s) => s.name === x.prop && lc(s.figma) === lc(p.name))));
+    const existing = spec.props.find((s) => s.name === x.prop);
+    if (existing && existing.values && f && f.options) {
+      // New variant options: add them, the code check will then ask for them in code.
+      for (const o of f.options) if (!Object.values(existing.values).map(lc).includes(lc(o)) && !(existing.figmaExtra || []).map(lc).includes(lc(o))) {
+        existing.values[lc(o)] = o; changes.push(`${spec.component}: ${existing.name} gets ${lc(o)}`);
+      }
+      continue;
+    }
+    if (!f) continue;
+    if (f.type === "BOOLEAN" && /^show\s+/i.test(f.name)) {
+      // "Show icon" belongs to the Icon slot if there is one, else it's a yes or no.
+      const target = comp.props.find((p) => p.type === "INSTANCE_SWAP" && lc(p.name) === lc(f.name.replace(/^show\s+/i, "")));
+      const slot = spec.props.find((s) => target && lc(s.figma) === lc(target.name));
+      if (slot) { slot.toggle = f.name; slot.optional = true; changes.push(`${spec.component}: ${slot.name} can be hidden`); continue; }
+      if (target) continue; // the slot itself is added below, with this toggle
+    }
+    const name = camel(f.name);
+    const p = { name, kind: f.type === "INSTANCE_SWAP" ? "slot" : f.type === "TEXT" ? "text" : f.type === "BOOLEAN" ? "boolean" : "enum", code: name, figma: f.name };
+    if (f.type === "VARIANT") p.values = Object.fromEntries((f.options || []).map((o) => [lc(o), o]));
+    if (f.type === "INSTANCE_SWAP") {
+      const t = comp.props.find((q) => q.type === "BOOLEAN" && lc(q.name) === "show " + lc(f.name));
+      if (t) { p.toggle = t.name; p.optional = true; }
+    }
+    if (spec.props.some((s) => s.name === name)) continue;
+    spec.props.push(p);
+    changes.push(`${spec.component}: new ${p.kind} ${name}${p.values ? " (" + Object.keys(p.values).join(", ") + ")" : ""}`);
+  }
+  return { spec, changes };
+}
+
+if (typeof module !== "undefined") module.exports = { checkFigma, specFromFigma };
+
+</script>
+<script>
 const $ = (id) => document.getElementById(id);
 let settings = null, token = null, result = null, plan = null, baseFiles = null, variables = null, collections = [], usage = {};
 let picked = new Set(), pickedNew = new Set(), pendingStatus = null;
 
-function show(id) { for (const s of ["setup", "review"]) $(s).hidden = s !== id; }
+function show(id) { for (const s of ["setup", "review", "comps"]) $(s).hidden = s !== id; $("tabs").hidden = id === "setup"; $("tabTokens").setAttribute("aria-selected", id === "review"); $("tabComps").setAttribute("aria-selected", id === "comps"); $("tabTokens").tabIndex = id === "comps" ? -1 : 0; $("tabComps").tabIndex = id === "comps" ? 0 : -1; }
 function status(text, tone) { const el = $("status"); el.hidden = !text; el.textContent = text || ""; el.className = "status" + (tone ? " " + tone : ""); }
 
 async function gh(path, opts = {}) {
@@ -468,6 +581,96 @@ async function openPr() {
   finally { $("prBtn").disabled = false; }
 }
 
+
+// ---- Components: the spec contract ----
+let specs = null, comps = null, findings = [], pickedSpec = new Set();
+async function loadSpecs() {
+  const { owner, repo, base } = settings;
+  const list = await gh(`/repos/${owner}/${repo}/contents/specs?ref=${encodeURIComponent(base)}`);
+  specs = {};
+  for (const f of list.filter((x) => x.name.endsWith(".spec.json"))) {
+    const c = await gh(`/repos/${owner}/${repo}/contents/${encodeURI(f.path)}?ref=${encodeURIComponent(base)}`);
+    specs[f.path] = JSON.parse(b64ToText(c.content));
+  }
+}
+async function checkComponents() {
+  show("comps"); status("Reading components and specs…");
+  try { if (!specs) await loadSpecs(); } catch (e) { status(e.message, "bad"); return; }
+  parent.postMessage({ pluginMessage: { type: "read-components" } }, "*");
+}
+function renderComps() {
+  const byName = new Map(comps.map((c) => [c.name, c]));
+  findings = [];
+  for (const [path, spec] of Object.entries(specs)) for (const f of checkFigma(spec, byName.get(spec.figma))) findings.push({ ...f, path, componentId: byName.get(spec.figma) && byName.get(spec.figma).id });
+  pickedSpec = new Set(findings.filter((f) => f.fix === "to-spec").map((f) => f.path));
+  const total = Object.keys(specs).length;
+  const off = new Set(findings.map((f) => f.component));
+  $("compTitle").textContent = findings.length ? `${off.size} of ${total} components differ` : `All ${total} components match their specs`;
+  $("compOk").textContent = `${total - off.size} match: ${Object.values(specs).map((s) => s.component).filter((n) => !off.has(n)).join(", ")}.`;
+  const groups = {};
+  for (const f of findings) (groups[f.component] = groups[f.component] || []).push(f);
+  $("compList").innerHTML = Object.entries(groups).map(([name, fs]) => `<li><strong>${esc(name)}</strong>${fs.map((f, i) => {
+    const k = findings.indexOf(f);
+    const act = f.fix === "add-slot" ? `<button data-slot="${k}">Add ${esc(f.prop[0].toUpperCase() + f.prop.slice(1))} to Figma</button>`
+      : f.fix === "to-spec" ? `<span class="tag">Goes to spec</span>` : `<span class="tag">Needs a design</span>`;
+    return `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span>${esc(f.issue)}</span>${act}</div>`;
+  }).join("")}<span class="hint">${esc(fs[0].path)}</span></li>`).join("");
+  for (const el of document.querySelectorAll("[data-slot]")) el.onclick = () => {
+    const f = findings[+el.dataset.slot];
+    const spec = specs[f.path], p = spec.props.find((x) => x.name === f.prop);
+    el.disabled = true; status(`Adding ${p.figma} to ${f.figma}…`);
+    parent.postMessage({ pluginMessage: { type: "add-slot", componentId: f.componentId, slot: p.figma, toggle: p.toggle || "Show " + p.figma.toLowerCase() } }, "*");
+  };
+  const n = pickedSpec.size;
+  $("specBtn").hidden = !n; $("specTitleLabel").hidden = !n;
+  $("specTitle").value = n === 1 ? `Specs: update ${specs[[...pickedSpec][0]].component} from Figma` : `Specs: update ${n} components from Figma`;
+}
+async function sendSpecs() {
+  $("specBtn").disabled = true;
+  try {
+    const byName = new Map(comps.map((c) => [c.name, c]));
+    const files = {}, lines = [];
+    for (const path of pickedSpec) {
+      const r = specFromFigma(specs[path], byName.get(specs[path].figma));
+      if (!r.changes.length) continue;
+      files[path] = JSON.stringify(r.spec, null, 2) + "\n";
+      lines.push(...r.changes.map((c) => "- " + c));
+    }
+    if (!Object.keys(files).length) { status("Nothing to send.", "ok"); return; }
+    const pr = await commitFiles(files, $("specTitle").value, `Sent from Figma with Token Sync.\n\n${lines.join("\n")}\n\nThe spec check on this pull request lists what the code needs to match.`, "specs/figma-");
+    specs = null;
+    $("status").hidden = false; $("status").className = "status ok";
+    $("status").innerHTML = `Pull request #${pr.number} is open. <a href="${esc(pr.html_url)}" target="_blank" rel="noopener">Open it on GitHub</a>`;
+  } catch (e) { status(e.message, "bad"); }
+  finally { $("specBtn").disabled = false; }
+}
+// Commits whole files to a new branch and opens a pull request.
+async function commitFiles(files, title, body, prefix) {
+  const { owner, repo, base } = settings;
+  const R = `/repos/${owner}/${repo}`;
+  status("Opening a pull request…");
+  const ref = await gh(`${R}/git/ref/heads/${encodeURIComponent(base)}`);
+  const baseCommit = await gh(`${R}/git/commits/${ref.object.sha}`);
+  const tree = [];
+  for (const [p, content] of Object.entries(files)) {
+    const blob = await gh(`${R}/git/blobs`, { method: "POST", body: JSON.stringify({ content, encoding: "utf-8" }) });
+    tree.push({ path: p, mode: "100644", type: "blob", sha: blob.sha });
+  }
+  const newTree = await gh(`${R}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree }) });
+  const commit = await gh(`${R}/git/commits`, { method: "POST", body: JSON.stringify({ message: title, tree: newTree.sha, parents: [ref.object.sha] }) });
+  const branch = prefix + new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+  await gh(`${R}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/heads/" + branch, sha: commit.sha }) });
+  return gh(`${R}/pulls`, { method: "POST", body: JSON.stringify({ title, head: branch, base, body }) });
+}
+$("tabTokens").onclick = () => { show("review"); status(""); };
+$("tabComps").onclick = () => { if (comps && specs) { show("comps"); renderComps(); } else checkComponents(); };
+$("compRefresh").onclick = () => { specs = null; checkComponents(); };
+$("specBtn").onclick = sendSpecs;
+for (const t of [$("tabTokens"), $("tabComps")]) t.onkeydown = (e) => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const next = t === $("tabTokens") ? $("tabComps") : $("tabTokens"); next.focus(); next.click();
+};
+
 $("saveBtn").onclick = () => {
   const s = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), base: $("base").value.trim() || "main", paths: $("paths").value.split(",").map((p) => p.trim()).filter(Boolean) };
   if (!s.owner || !s.repo || !s.paths.length) { status("Add the owner, the repo and at least one token file.", "bad"); return; }
@@ -510,6 +713,8 @@ onmessage = (e) => {
     pendingStatus = { text: head + keep, tone: r.errors.length ? "bad" : "ok" };
     compare();
   }
+  if (m.type === "components") { comps = m.components; renderComps(); status(""); }
+  if (m.type === "slot-added") { comps = m.components; renderComps(); status(`Added ${m.result.icon.replace(/^Icon\//, "")} as the default icon to all ${m.result.placed} ${m.result.component} variants. It stays hidden until you turn Show icon on.`, "ok"); }
   if (m.type === "error") status(m.message, "bad");
 };
 parent.postMessage({ pluginMessage: { type: "load" } }, "*");

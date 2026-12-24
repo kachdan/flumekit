@@ -79,6 +79,21 @@ async function applyPull({ updates, creates }) {
   return report;
 }
 
+/*ADD_SLOT*/
+
+// Every component and its properties, for the spec check.
+async function readComponents() {
+  await figma.loadAllPagesAsync();
+  const out = [];
+  for (const n of figma.root.findAllWithCriteria({ types: ["COMPONENT_SET", "COMPONENT"] })) {
+    if (n.type === "COMPONENT" && n.parent && n.parent.type === "COMPONENT_SET") continue;
+    let defs = {};
+    try { defs = n.componentPropertyDefinitions; } catch (e) { continue; }
+    out.push({ id: n.id, name: n.name, props: Object.entries(defs).map(([k, d]) => ({ key: k, name: k.split("#")[0], type: d.type, options: d.variantOptions })) });
+  }
+  return out;
+}
+
 const SETTINGS_KEY = "token-sync-settings";
 const TOKEN_KEY = "token-sync-github-token";
 
@@ -114,6 +129,16 @@ figma.ui.onmessage = async (msg) => {
     } catch (e) {
       figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) });
     }
+  }
+  if (msg.type === "read-components") {
+    try { figma.ui.postMessage({ type: "components", components: await readComponents() }); }
+    catch (e) { figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) }); }
+  }
+  if (msg.type === "add-slot") {
+    try {
+      const r = await addSlot(msg);
+      figma.ui.postMessage({ type: "slot-added", result: r, components: await readComponents() });
+    } catch (e) { figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) }); }
   }
   if (msg.type === "close") figma.closePlugin();
 };

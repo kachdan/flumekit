@@ -1,0 +1,29 @@
+{
+  "component": "Segmented control",
+  "figma": "Segmented control",
+  "code": {
+    "file": "src/SegmentedControl.tsx",
+    "type": "SegmentedControlProps"
+  },
+  "props": [
+    {
+      "name": "size",
+      "kind": "enum",
+      "code": "size",
+      "figma": "Size",
+      "values": {
+        "sm": "SM",
+        "md": "MD"
+      }
+    }
+  ],
+  "figmaOnly": [
+    "Selected"
+  ],
+  "codeOnly": [
+    "options",
+    "value",
+    "onChange",
+    "label"
+  ]
+}

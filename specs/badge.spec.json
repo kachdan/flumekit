@@ -1,0 +1,26 @@
+{
+  "component": "Badge",
+  "figma": "Severity badge",
+  "code": {
+    "file": "src/Badge.tsx",
+    "type": "BadgeProps"
+  },
+  "props": [
+    {
+      "name": "severity",
+      "kind": "enum",
+      "code": "severity",
+      "figma": "Severity",
+      "values": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      }
+    }
+  ],
+  "codeOnly": [
+    "children"
+  ],
+  "notes": "Children replace the word, the severity still sets the color"
+}

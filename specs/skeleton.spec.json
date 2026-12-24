@@ -1,0 +1,27 @@
+{
+  "component": "Skeleton",
+  "figma": "Skeleton",
+  "code": {
+    "file": "src/Skeleton.tsx",
+    "type": "SkeletonProps"
+  },
+  "props": [
+    {
+      "name": "shape",
+      "kind": "enum",
+      "code": "shape",
+      "figma": "Shape",
+      "values": {
+        "text": "Text",
+        "control": "Control",
+        "container": "Container",
+        "circle": "Circle"
+      }
+    }
+  ],
+  "codeOnly": [
+    "width",
+    "height",
+    "className"
+  ]
+}
