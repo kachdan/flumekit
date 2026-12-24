@@ -31,6 +31,7 @@ export function Devices() {
     setDevices([{ name: name.trim(), kind: kind.trim() || "New device", icon: "monitor", owner: "Unassigned", system: "Checking", risk: 0, seen: "Now", status: "Healthy" }, ...devices]);
     notify(`${name.trim()} added`); setName(""); setKind(""); setErr(""); setAdding(false);
   };
+  const [showFilters, setShowFilters] = useState(false);
   const [facets, setFacets] = useState<Record<string, string[]>>({ status: [], kind: [] });
   const kindOf = (d: (typeof devices)[number]) => d.kind.split(",")[0];
   const inView = devices.filter((d) => keep[view](d.status) && matches(query, d.name, d.kind, d.owner, d.system));
@@ -51,7 +52,13 @@ export function Devices() {
         <Button variant="secondary" size="sm" onClick={exportCsv}>Export</Button>
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>Add device</Button>
       </div>
-      <div className="op-with-rail">
+      <div className="op-filters-toggle">
+        <Button variant="secondary" size="sm" aria-expanded={showFilters} aria-controls="op-filters"
+          onClick={() => setShowFilters(!showFilters)}>
+          {showFilters ? "Hide filters" : `Filters${Object.values(facets).flat().length ? ` (${Object.values(facets).flat().length})` : ""}`}
+        </Button>
+      </div>
+      <div className={`op-with-rail${showFilters ? " op-with-rail--open" : ""}`} id="op-filters">
       <FilterPanel groups={groups} selected={facets} onChange={setFacets} label="Filter devices" />
       <section id={`op-dev-${view}`} role="tabpanel" tabIndex={0} aria-label="Devices table" className="op-card op-card--flush">
         <Table caption="Devices">
