@@ -1,0 +1,18 @@
+{
+  "component": "Switch",
+  "figma": "Switch",
+  "code": {
+    "file": "src/Switch.tsx",
+    "type": "SwitchProps"
+  },
+  "props": [],
+  "figmaOnly": [
+    "Value",
+    "State"
+  ],
+  "codeOnly": [
+    "label",
+    "description"
+  ],
+  "notes": "Figma draws the switch on its own, code adds the label beside it"
+}

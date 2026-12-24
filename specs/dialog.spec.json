@@ -1,0 +1,31 @@
+{
+  "component": "Dialog",
+  "figma": "Dialog",
+  "code": {
+    "file": "src/Dialog.tsx",
+    "type": "DialogProps"
+  },
+  "props": [
+    {
+      "name": "size",
+      "kind": "enum",
+      "code": "size",
+      "figma": "Size",
+      "values": {
+        "sm": "SM",
+        "md": "MD"
+      }
+    }
+  ],
+  "figmaOnly": [
+    "Kind"
+  ],
+  "codeOnly": [
+    "open",
+    "onClose",
+    "title",
+    "description",
+    "children",
+    "footer"
+  ]
+}

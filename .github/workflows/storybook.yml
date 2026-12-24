@@ -16,7 +16,9 @@ jobs:
       - name: Check token files
         run: node figma-plugin/check-format.mjs
       - name: Token Sync tests, both directions
-        run: node figma-plugin/test-pull.mjs && node figma-plugin/test-apply.mjs
+        run: node figma-plugin/test-pull.mjs && node figma-plugin/test-apply.mjs && node figma-plugin/test-specs.mjs
+      - name: Spec contract, code matches specs
+        run: npm run specs && bash scripts/test-check-specs.sh
       - name: Drift check, no raw colors in components
         run: npm run drift
       - run: npm run build-storybook

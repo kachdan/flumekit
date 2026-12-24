@@ -1,0 +1,15 @@
+{
+  "component": "Table cell",
+  "figma": "Table cell",
+  "code": {
+    "file": "src/Table.tsx",
+    "type": "RowState"
+  },
+  "props": [],
+  "figmaOnly": [
+    "Text",
+    "Secondary",
+    "Type"
+  ],
+  "notes": "Cells are plain td elements in code"
+}

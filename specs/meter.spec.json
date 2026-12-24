@@ -1,0 +1,21 @@
+{
+  "component": "Meter",
+  "figma": "Meter",
+  "code": {
+    "file": "src/Meter.tsx",
+    "type": "MeterProps"
+  },
+  "props": [
+    {
+      "name": "value",
+      "kind": "number",
+      "code": "value",
+      "figma": "Value",
+      "notes": "Figma steps by 10, code takes any number from 0 to 100"
+    }
+  ],
+  "codeOnly": [
+    "label",
+    "showValue"
+  ]
+}

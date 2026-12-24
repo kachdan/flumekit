@@ -12,7 +12,8 @@
     "build-storybook": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && storybook build -o storybook-static",
     "outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite --config vite.outpost.config.ts",
     "build-outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite build --config vite.outpost.config.ts",
-    "drift": "node scripts/check-drift.mjs"
+    "drift": "node scripts/check-drift.mjs",
+    "specs": "node scripts/check-specs.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

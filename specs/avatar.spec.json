@@ -1,0 +1,31 @@
+{
+  "component": "Avatar",
+  "figma": "Avatar",
+  "code": {
+    "file": "src/Avatar.tsx",
+    "type": "AvatarProps"
+  },
+  "props": [
+    {
+      "name": "name",
+      "kind": "text",
+      "code": "name",
+      "figma": "Initials",
+      "notes": "Code takes the full name and draws the initials, Figma holds the initials"
+    },
+    {
+      "name": "size",
+      "kind": "enum",
+      "code": "size",
+      "figma": "Size",
+      "values": {
+        "24": "24",
+        "32": "32",
+        "48": "48"
+      }
+    }
+  ],
+  "codeOnly": [
+    "decorative"
+  ]
+}

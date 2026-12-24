@@ -1,0 +1,40 @@
+{
+  "component": "Checkbox field",
+  "figma": "Checkbox field",
+  "code": {
+    "file": "src/Checkbox.tsx",
+    "type": "CheckboxProps"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "code": "description",
+      "figma": "Description",
+      "toggle": "Show description",
+      "optional": true
+    },
+    {
+      "name": "error",
+      "kind": "text",
+      "code": "error",
+      "state": {
+        "figma": "State",
+        "option": "Error"
+      }
+    }
+  ],
+  "figmaOnly": [
+    "Value",
+    "State"
+  ],
+  "codeOnly": [
+    "indeterminate"
+  ]
+}

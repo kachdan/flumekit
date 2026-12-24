@@ -1,0 +1,32 @@
+{
+  "component": "Step",
+  "figma": "Step",
+  "code": {
+    "file": "src/StepHealth.tsx",
+    "type": "Step"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "code": "value",
+      "figma": "Value"
+    },
+    {
+      "name": "detail",
+      "kind": "text",
+      "code": "detail",
+      "figma": "Detail"
+    }
+  ],
+  "figmaOnly": [
+    "Tone"
+  ],
+  "notes": "Code works out the tone from the value"
+}

@@ -1,0 +1,39 @@
+{
+  "component": "Stat card",
+  "figma": "Stat card",
+  "code": {
+    "file": "src/StatCard.tsx",
+    "type": "StatCardProps"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "code": "value",
+      "figma": "Value"
+    },
+    {
+      "name": "detail",
+      "kind": "text",
+      "code": "detail",
+      "figma": "Change"
+    },
+    {
+      "name": "tone",
+      "kind": "enum",
+      "code": "tone",
+      "figma": "Tone",
+      "values": {
+        "neutral": "Neutral",
+        "danger": "Danger",
+        "success": "Success"
+      }
+    }
+  ]
+}

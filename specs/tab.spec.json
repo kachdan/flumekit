@@ -1,0 +1,30 @@
+{
+  "component": "Tab",
+  "figma": "Tab",
+  "code": {
+    "file": "src/Tabs.tsx",
+    "type": "TabItem"
+  },
+  "props": [
+    {
+      "name": "label",
+      "kind": "text",
+      "code": "label",
+      "figma": "Label"
+    },
+    {
+      "name": "count",
+      "kind": "text",
+      "code": "count",
+      "figma": "Count",
+      "toggle": "Show count",
+      "optional": true
+    }
+  ],
+  "figmaOnly": [
+    "State"
+  ],
+  "codeOnly": [
+    "id"
+  ]
+}

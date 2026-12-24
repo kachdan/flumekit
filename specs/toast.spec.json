@@ -1,0 +1,30 @@
+{
+  "component": "Toast",
+  "figma": "Toast",
+  "code": {
+    "file": "src/Toast.tsx",
+    "type": "ToastProps"
+  },
+  "props": [
+    {
+      "name": "message",
+      "kind": "text",
+      "code": "message",
+      "figma": "Message"
+    },
+    {
+      "name": "actionLabel",
+      "kind": "text",
+      "code": "actionLabel",
+      "figma": "Undo",
+      "values": {
+        "set": "Yes",
+        "unset": "No"
+      },
+      "notes": "Undo shows when an action label is passed"
+    }
+  ],
+  "codeOnly": [
+    "onAction"
+  ]
+}
