@@ -37,3 +37,11 @@ Each component's docs say why it exists, when to use it and when not to, so a te
 
 Every merge to `main` asks kachdan.com to rebuild, so the live Storybook and Outpost follow.
 
+## Inspect mode and the drift check
+
+Storybook has an Inspect switch in the toolbar. Hover or tab to any part of a component to see the tokens it uses, the chain from semantic to primitive, the value in light and dark, text contrast in both modes, the matching Figma variable, and which other components change with each token. Any color that skips the tokens is flagged.
+
+`npm run drift` fails when a component uses a raw color. Exceptions live in `tokens/drift-allowlist.json`, each with a reason. Every pull request runs it.
+
+`dist/token-map.json` is built from the tokens and the component CSS. Inspect mode and Token Sync both read it, so a Token Sync pull request lists the components it changes.
+

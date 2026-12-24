@@ -1,0 +1,22 @@
+/* Inspect mode overlay. Fixed colors on purpose, so the card reads the same in light and dark stories. */
+.fk-insp__box { position: fixed; pointer-events: none; z-index: 9998; outline: 2px solid #6346e0; outline-offset: 1px; border-radius: 2px; background: rgb(99 70 224 / 0.08); }
+.fk-insp__card { position: fixed; z-index: 9999; width: 360px; max-height: 60vh; overflow: auto; padding: 12px; border-radius: 12px;
+  background: #10172a; color: #e8ebf2; border: 1px solid #2c3550; box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.5);
+  font: 12px/1.5 Geist, system-ui, sans-serif; }
+.fk-insp__card code { font: 11px/1.4 "Geist Mono", ui-monospace, monospace; color: #c9c0fa; }
+.fk-insp__head { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #2c3550; }
+.fk-insp__head span { color: #9aa3b8; }
+.fk-insp__row { padding: 8px 0; border-bottom: 1px solid #222a40; display: grid; gap: 4px; }
+.fk-insp__row:last-child { border-bottom: 0; }
+.fk-insp__prop { color: #9aa3b8; }
+.fk-insp__tok { display: grid; gap: 2px; }
+.fk-insp__vals { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.fk-insp__vals .ok { color: #6fd59a; }
+.fk-insp__vals .bad { color: #ff9b9b; font-weight: 600; }
+.fk-insp__figma { color: #9aa3b8; }
+.fk-insp__used { color: #e8ebf2; }
+.fk-insp__sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; border: 1px solid #ffffff40; }
+.fk-insp__raw { margin: 8px 0 0; padding: 8px; border-radius: 6px; background: #3a1418; color: #ffd0d0; display: grid; gap: 2px; }
+.fk-insp__raw code { color: #ffd0d0; }
+.fk-insp__state { margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #2c3550; color: #c9c0fa; }
+.fk-insp__why { color: #f5c98a; }
