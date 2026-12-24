@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Bell, ShieldAlert, Monitor, Users, FileText, SlidersHorizontal, Search, Shield, Sun, Moon } from "lucide-react";
-import { NavItem, Button, SegmentedControl, Toast } from "../../src";
+import { NavItem, Button, SegmentedControl, Toast, Menu, Avatar } from "../../src";
 import { useStore } from "./store";
 import { NewIncident } from "./NewIncident";
 import { Overview } from "./screens/Overview";
@@ -72,6 +72,16 @@ export function App() {
       <a className="op-skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
       <aside className="op-side">
         <div className="op-brand"><Shield aria-hidden="true" /><span>Outpost</span></div>
+        {/* On phones the sidebar bottom is hidden, so the account, Settings and the theme live here, top right. */}
+        <div className="op-account">
+          <Menu align="end" buttonClassName="op-account__btn" ariaLabel="Account, Dana Reyes"
+            label={<Avatar name="Dana Reyes" size={32} decorative />}
+            items={[
+              { id: "settings", label: "Settings" },
+              { id: "dark", label: "Dark mode", checked: theme === "dark" },
+            ]}
+            onSelect={(id) => { if (id === "settings") window.location.hash = "#/settings"; else setTheme(theme === "dark" ? "light" : "dark"); }} />
+        </div>
         <nav aria-label="Main" className="op-nav">
           {nav.map((n) => (
             <NavItem key={n.id} href={`#/${n.id}`} icon={n.icon} current={route === n.id}>{n.label}</NavItem>
