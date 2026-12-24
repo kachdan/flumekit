@@ -1,7 +1,7 @@
 .fk-tabs { display: flex; gap: var(--fk-space-6); border-bottom: var(--fk-stroke-default) solid var(--fk-color-border-default); }
 .fk-tab {
   all: unset; box-sizing: border-box; cursor: pointer;
-  display: inline-flex; align-items: center; gap: var(--fk-space-3);
+  display: inline-flex; align-items: center; gap: var(--fk-space-3); white-space: nowrap; flex: none;
   min-height: 44px; padding: var(--fk-space-3) 0 var(--fk-space-4);
   margin-bottom: -1px; border-bottom: var(--fk-stroke-state) solid transparent;
   font: var(--fk-type-label-weight) var(--fk-type-label-size)/var(--fk-type-label-line-height) var(--fk-font-family-sans);

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Switch, TextField } from "../../../src";
 import { useStore } from "../store";
 import { quietRules } from "../data";
+import { NotificationsSection, IntegrationsSection, PeopleSection, AuditSection } from "./SettingsMore";
 
 const sections = ["Workspace", "Quiet rules", "Notifications", "Integrations", "People and roles", "Audit log"];
 
@@ -15,16 +16,17 @@ export function Settings() {
       <nav aria-label="Settings sections" className="op-subnav">
         {sections.map((s) => (
           <a key={s} href="#/settings" aria-current={section === s ? "page" : undefined}
-            onClick={(e) => { e.preventDefault(); setSection(s);
+            onClick={(e) => { e.preventDefault(); setSection(s); e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
               if (s === "Workspace" || s === "Quiet rules") requestAnimationFrame(() => document.getElementById(s === "Quiet rules" ? "quiet-h" : "ws-h")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}>{s}</a>
         ))}
       </nav>
       {!core ? (
-        <section className="op-card op-stack op-enter" aria-labelledby="sec-h">
-          <h2 id="sec-h" className="op-h2">{section}</h2>
-          <p className="op-muted">This part of settings isn't built in the concept. Workspace and Quiet rules are.</p>
-          <div><Button variant="secondary" size="sm" onClick={() => setSection("Workspace")}>Go to Workspace</Button></div>
-        </section>
+        <div key={section} className="op-stack op-enter">
+          {section === "Notifications" && <NotificationsSection />}
+          {section === "Integrations" && <IntegrationsSection />}
+          {section === "People and roles" && <PeopleSection />}
+          {section === "Audit log" && <AuditSection />}
+        </div>
       ) : (
       <form key={formKey} className="op-stack op-settings__form" onSubmit={(e) => { e.preventDefault(); notify("Settings saved"); }}>
         <section className="op-card op-stack" aria-labelledby="ws-h">

@@ -23,7 +23,8 @@ export function Identities() {
             {list.map((r, i) => (
               <TableRow key={r.handle} state={i === sel ? "selected" : "default"}>
                 <td><div className="op-device"><Avatar name={r.initials.split("").join(" ")} size={32} decorative />
-                  <div><button type="button" className="op-rowlink op-mono" aria-current={i === sel || undefined} onClick={() => setSelHandle(r.handle)}>{r.handle}</button><span className="op-sub">{r.role}</span></div></div></td>
+                  <div><button type="button" className="op-rowlink op-mono" aria-current={i === sel || undefined} onClick={() => { setSelHandle(r.handle);
+                    if (window.matchMedia("(max-width: 760px)").matches) requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>(".op-panel"); el?.scrollIntoView({ behavior: "smooth", block: "start" }); el?.focus({ preventScroll: true }); }); }}>{r.handle}</button><span className="op-sub">{r.role}</span></div></div></td>
                 <td className={r.twoStep === "Off" ? "op-warn" : undefined}>{r.twoStep}</td>
                 <td>{r.last}</td>
                 <td><Badge severity={r.risk} /></td>
@@ -32,7 +33,7 @@ export function Identities() {
           </tbody>
         </Table>
       </section>
-      <aside className="op-card op-panel" aria-label="Person details">
+      <aside className="op-card op-panel" aria-label="Person details" tabIndex={-1}>
         <div className="op-panel__scroll">
           <div className="op-person">
             <Avatar name={p.initials.split("").join(" ")} size={48} decorative />

@@ -15,6 +15,7 @@ export function Alerts() {
   const [picked, setPicked] = useState<Set<string>>(new Set(["4821", "4820"]));
   const { alerts, setAlerts, devices, setDevices, query, notify } = useStore();
   const [more, setMore] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const [facets, setFacets] = useState<Record<string, string[]>>({ severity: [], status: [], source: [] });
   const inView = useMemo(() => alerts.filter((a) => views.find((v) => v.id === view)!.keep(a.severity) && matches(query, a.title, a.target, a.source, a.owner)), [view, alerts, query]);
   const pass = (a: (typeof alerts)[number], skip?: string) =>
@@ -48,7 +49,13 @@ export function Alerts() {
     <div className="op-stack">
       <Tabs label="Alert views" value={view} onChange={setView} panelIdPrefix="op-view"
         items={views.map(({ id, label, count }) => ({ id, label, count }))} />
-      <div className="op-with-rail">
+      <div className="op-filters-toggle">
+        <Button variant="secondary" size="sm" aria-expanded={showFilters} aria-controls="op-filters"
+          onClick={() => setShowFilters(!showFilters)}>
+          {showFilters ? "Hide filters" : `Filters${Object.values(facets).flat().length ? ` (${Object.values(facets).flat().length})` : ""}`}
+        </Button>
+      </div>
+      <div className={`op-with-rail${showFilters ? " op-with-rail--open" : ""}`} id="op-filters">
       <FilterPanel groups={groups} selected={facets} onChange={setFacets} label="Filter alerts" />
       <div id={`op-view-${view}`} role="tabpanel" className="op-stack">
         {shown.length > 0 && (
@@ -76,7 +83,7 @@ export function Alerts() {
                 <TableRow key={r.id} state={picked.has(r.id) ? "selected" : r.status === "Closed by rule" ? "quiet" : "default"}>
                   <td className="op-w-check"><Checkbox aria-label={`Select ${r.title}`} checked={picked.has(r.id)} onChange={() => toggle(r.id)} /></td>
                   <td className="op-w-sev"><Badge severity={r.severity} /></td>
-                  <td>{r.title}</td>
+                  <td className="fk-table__primary">{r.title}</td>
                   <td>{r.source}</td>
                   <td className="fk-mono">{r.target}</td>
                   <td className={r.owner === "Unassigned" || r.owner === "Auto" ? "op-muted" : undefined}>{r.owner}</td>

@@ -197,7 +197,9 @@ export function Overview() {
                 {rows.map((r, i) => (
                   <TableRow key={r.id} state={i === sel ? "selected" : r.severity === "medium" || r.severity === "low" ? "quiet" : "default"}>
                     <td className="op-w-sev"><Badge severity={r.severity} /></td>
-                    <td><button type="button" className="op-rowlink" aria-current={i === sel || undefined} onClick={() => { setSelId(r.id); setTab("overview"); }}>{r.title}</button></td>
+                    <td className="fk-table__primary"><button type="button" className="op-rowlink" aria-current={i === sel || undefined} onClick={() => { setSelId(r.id); setTab("overview");
+                      // On phones the details sit under the list, so bring them into view.
+                      if (window.matchMedia("(max-width: 760px)").matches) requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>(".op-panel"); el?.scrollIntoView({ behavior: "smooth", block: "start" }); el?.focus({ preventScroll: true }); }); }}>{r.title}</button></td>
                     <td className="fk-mono">{r.target}</td>
                     <td className="op-w-status"><Status tone={statusTone[r.status]}>{r.status}</Status></td>
                     <td>{r.seen}</td>
@@ -212,7 +214,7 @@ export function Overview() {
         </section>
       </div>
 
-      <aside className="op-card op-panel" aria-label="Alert details">
+      <aside className="op-card op-panel" aria-label="Alert details" tabIndex={-1}>
         {a ? <>
         <div className="op-panel__scroll" key={a.id}>
           <div className="op-panel__meta">
