@@ -2,7 +2,7 @@
 .fk-menu__button { font: inherit; }
 /* Floats, so it gets the one shadow and the overlay corner. */
 .fk-menu__list {
-  position: absolute; z-index: 20; top: calc(100% + var(--fk-space-2)); min-width: 200px; padding: var(--fk-space-2);
+  position: absolute; z-index: 20; top: calc(100% + var(--fk-space-2)); min-width: min(200px, calc(100vw - 16px)); max-width: calc(100vw - 16px); padding: var(--fk-space-2);
   display: grid; gap: 2px; background: var(--fk-color-bg-surface);
   border: var(--fk-stroke-default) solid var(--fk-color-border-default); border-radius: var(--fk-radius-container);
   box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
@@ -12,7 +12,7 @@
 .fk-menu--end .fk-menu__list { right: 0; }
 .fk-menu__item {
   all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: var(--fk-space-3);
-  min-height: 36px; padding: 0 var(--fk-space-4); border-radius: var(--fk-radius-control); white-space: nowrap;
+  min-height: 36px; padding: 0 var(--fk-space-4); border-radius: var(--fk-radius-control); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans); color: var(--fk-color-text-default);
 }
 .fk-menu__item:focus-visible, .fk-menu__item:hover { background: var(--fk-color-action-subtle-hover); outline: none; }

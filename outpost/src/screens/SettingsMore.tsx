@@ -80,7 +80,7 @@ export function PeopleSection() {
     <section className="op-card op-stack" aria-labelledby="ppl-h">
       <div><h2 id="ppl-h" className="op-h2">People and roles</h2>
         <p className="op-muted">Admins change settings. Analysts work alerts. Viewers can only look.</p></div>
-      <div className="op-card--flush">
+      <div className="op-card--flush op-card--menus">
         <Table caption="Outpost access">
           <thead><tr><th scope="col">Person</th><th scope="col">Role in Outpost</th></tr></thead>
           <tbody>

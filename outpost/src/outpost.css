@@ -348,7 +348,7 @@ svg { flex: none; }
   .op-panel__actions { flex-wrap: wrap; }
   .fk-toast { left: var(--fk-space-3); right: var(--fk-space-3); bottom: var(--fk-space-3); }
   .op-rowlink { display: inline-block; padding-block: 2px; min-height: 24px; }
-  .op-card--flush { overflow-x: visible; }
+  .op-card--flush { overflow: visible; }
   input[type="range"] { min-height: 24px; }
   .op-with-rail > .fk-filters { grid-auto-flow: row; grid-template-columns: 1fr 1fr; overflow: visible; }
   .op-with-rail > .fk-filters > :not(fieldset) { grid-column: 1 / -1; justify-self: start; }
@@ -358,3 +358,4 @@ svg { flex: none; }
 @media (min-width: 761px) { .op-filters-toggle { display: none; } }
 .op-filters-toggle { margin-bottom: var(--fk-space-3); }
 .op-panel:focus { outline: none; }
+.op-card--flush.op-card--menus { overflow: visible; }

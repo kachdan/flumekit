@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import "./menu.css";
 
 export interface MenuItem {
@@ -37,6 +37,30 @@ export function Menu({ label, ariaLabel, items, onSelect, buttonClassName, align
     document.addEventListener("mousedown", off);
     return () => document.removeEventListener("mousedown", off);
   }, [open]);
+  // Keep the list on screen: if it would run past either edge, slide it back in.
+  const [shift, setShift] = useState(0);
+  useLayoutEffect(() => {
+    if (!open || !list.current) { setShift(0); return; }
+    const place = () => {
+      const el = list.current; if (!el) return;
+      el.style.translate = "0px";
+      const r = el.getBoundingClientRect(), gap = 8;
+      // Room is the screen, narrowed by any parent that clips what spills out of it.
+      let lo = 0, hi = document.documentElement.clientWidth;
+      for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+        if (getComputedStyle(n).overflowX === "visible") continue;
+        const b = n.getBoundingClientRect(); lo = Math.max(lo, b.left); hi = Math.min(hi, b.right);
+      }
+      let dx = 0;
+      if (r.right > hi - gap) dx = hi - gap - r.right;
+      if (r.left + dx < lo + gap) dx = lo + gap - r.left;
+      el.style.translate = "";
+      setShift(Math.round(dx));
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
   useEffect(() => { if (open) list.current?.querySelectorAll<HTMLElement>("[role^=menuitem]")[active]?.focus(); }, [open, active]);
 
   const close = (refocus = true) => { setOpen(false); if (refocus) btn.current?.focus(); };
@@ -53,7 +77,7 @@ export function Menu({ label, ariaLabel, items, onSelect, buttonClassName, align
         {label}
       </button>
       {open && (
-        <div ref={list} id={id} role="menu" className="fk-menu__list"
+        <div ref={list} id={id} role="menu" className="fk-menu__list" style={shift ? { translate: `${shift}px 0` } : undefined}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") { e.preventDefault(); step(1); }
             else if (e.key === "ArrowUp") { e.preventDefault(); step(-1); }
