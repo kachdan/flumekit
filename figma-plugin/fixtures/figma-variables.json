@@ -1,0 +1,2525 @@
+{
+ "collections": [
+  {
+   "name": "Primitives",
+   "modes": [
+    "Value"
+   ]
+  },
+  {
+   "name": "Semantic",
+   "modes": [
+    "Light",
+    "Dark"
+   ]
+  },
+  {
+   "name": "Typography",
+   "modes": [
+    "Value"
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "name": "color/neutral/0",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/50",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9686274528503418,
+     "g": 0.9725490212440491,
+     "b": 0.9803921580314636,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/100",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9333333373069763,
+     "g": 0.9411764740943909,
+     "b": 0.95686274766922,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/200",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.8666666746139526,
+     "g": 0.8823529481887817,
+     "b": 0.9098039269447327,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/300",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.7647058963775635,
+     "g": 0.7882353067398071,
+     "b": 0.8313725590705872,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/400",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.5960784554481506,
+     "g": 0.6313725709915161,
+     "b": 0.6980392336845398,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/500",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.41960784792900085,
+     "g": 0.45490196347236633,
+     "b": 0.529411792755127,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/600",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.29411765933036804,
+     "g": 0.3294117748737335,
+     "b": 0.40784314274787903,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/700",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.20000000298023224,
+     "g": 0.23137255012989044,
+     "b": 0.30980393290519714,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/800",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.11372549086809158,
+     "g": 0.1411764770746231,
+     "b": 0.21960784494876862,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/900",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.04313725605607033,
+     "g": 0.07058823853731155,
+     "b": 0.14901961386203766,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/paper",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9792668223381042,
+     "g": 0.976083517074585,
+     "b": 0.9686554074287415,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "space/0",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 0
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/1",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 2
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/2",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 4
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/3",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 8
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/4",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 12
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/5",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 16
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/6",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 24
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/7",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 32
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/8",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 48
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "space/9",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 64
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT",
+    "GAP"
+   ]
+  },
+  {
+   "name": "radius/none",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 0
+    }
+   },
+   "scopes": [
+    "CORNER_RADIUS"
+   ]
+  },
+  {
+   "name": "radius/mark",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 2
+    }
+   },
+   "scopes": [
+    "CORNER_RADIUS"
+   ]
+  },
+  {
+   "name": "radius/control",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 6
+    }
+   },
+   "scopes": [
+    "CORNER_RADIUS"
+   ]
+  },
+  {
+   "name": "radius/container",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 12
+    }
+   },
+   "scopes": [
+    "CORNER_RADIUS"
+   ]
+  },
+  {
+   "name": "radius/pill",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 999
+    }
+   },
+   "scopes": [
+    "CORNER_RADIUS"
+   ]
+  },
+  {
+   "name": "color/violet/50",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.95686274766922,
+     "g": 0.9490196108818054,
+     "b": 0.9843137264251709,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/100",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9254902005195618,
+     "g": 0.9137254953384399,
+     "b": 0.9843137264251709,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/200",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.7882353067398071,
+     "g": 0.7529411911964417,
+     "b": 0.9647058844566345,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/300",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.6627451181411743,
+     "g": 0.6078431606292725,
+     "b": 0.9411764740943909,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/400",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.38823530077934265,
+     "g": 0.27450981736183167,
+     "b": 0.8784313797950745,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/500",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.29411765933036804,
+     "g": 0.16862745583057404,
+     "b": 0.7843137383460999,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/600",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.250980406999588,
+     "g": 0.13725490868091583,
+     "b": 0.686274528503418,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/700",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.2078431397676468,
+     "g": 0.10980392247438431,
+     "b": 0.5882353186607361,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "radius/overlay",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 16
+    }
+   },
+   "scopes": [
+    "CORNER_RADIUS"
+   ]
+  },
+  {
+   "name": "stroke/default",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 1
+    }
+   },
+   "scopes": [
+    "STROKE_FLOAT"
+   ]
+  },
+  {
+   "name": "stroke/state",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 2
+    }
+   },
+   "scopes": [
+    "STROKE_FLOAT"
+   ]
+  },
+  {
+   "name": "focus/width",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 2
+    }
+   },
+   "scopes": [
+    "STROKE_FLOAT"
+   ]
+  },
+  {
+   "name": "focus/offset",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 2
+    }
+   },
+   "scopes": [
+    "GAP"
+   ]
+  },
+  {
+   "name": "icon/size/sm",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 16
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT"
+   ]
+  },
+  {
+   "name": "icon/size/lg",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 20
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT"
+   ]
+  },
+  {
+   "name": "control/height/sm",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 32
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT"
+   ]
+  },
+  {
+   "name": "control/height/md",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 40
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT"
+   ]
+  },
+  {
+   "name": "control/height/lg",
+   "collection": "Primitives",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 48
+    }
+   },
+   "scopes": [
+    "WIDTH_HEIGHT"
+   ]
+  },
+  {
+   "name": "color/highlight/35",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 0.3490196168422699
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/highlight/55",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 0.5490196347236633
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/50",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9882352948188782,
+     "g": 0.9529411792755127,
+     "b": 0.9529411792755127,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/100",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9921568632125854,
+     "g": 0.9254902005195618,
+     "b": 0.9254902005195618,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/200",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9725490212440491,
+     "g": 0.7686274647712708,
+     "b": 0.7686274647712708,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/300",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.95686274766922,
+     "g": 0.6039215922355652,
+     "b": 0.6039215922355652,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/400",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9019607901573181,
+     "g": 0.47058823704719543,
+     "b": 0.4627451002597809,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/500",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.843137264251709,
+     "g": 0.3294117748737335,
+     "b": 0.32156863808631897,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/600",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.7764706015586853,
+     "g": 0.1568627506494522,
+     "b": 0.1568627506494522,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/700",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.6313725709915161,
+     "g": 0.12156862765550613,
+     "b": 0.12156862765550613,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/800",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.49803921580314636,
+     "g": 0.0941176488995552,
+     "b": 0.0941176488995552,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/50",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9921568632125854,
+     "g": 0.9647058844566345,
+     "b": 0.929411768913269,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/100",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 1,
+     "g": 0.9450980424880981,
+     "b": 0.8784313797950745,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/200",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9803921580314636,
+     "g": 0.8196078538894653,
+     "b": 0.6392157077789307,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/300",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9607843160629272,
+     "g": 0.6901960968971252,
+     "b": 0.3843137323856354,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/400",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.8784313797950745,
+     "g": 0.5686274766921997,
+     "b": 0.27450981736183167,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/500",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.7921568751335144,
+     "g": 0.4470588266849518,
+     "b": 0.16470588743686676,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/600",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.7058823704719543,
+     "g": 0.32549020648002625,
+     "b": 0.03529411926865578,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/700",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.5607843399047852,
+     "g": 0.25882354378700256,
+     "b": 0.027450980618596077,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/50",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9411764740943909,
+     "g": 0.9725490212440491,
+     "b": 0.9490196108818054,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/100",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.8980392217636108,
+     "g": 0.9607843160629272,
+     "b": 0.9176470637321472,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/200",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.6823529601097107,
+     "g": 0.886274516582489,
+     "b": 0.7529411911964417,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/300",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.4470588266849518,
+     "g": 0.8117647171020508,
+     "b": 0.5843137502670288,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/400",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.33725491166114807,
+     "g": 0.6980392336845398,
+     "b": 0.46666666865348816,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/500",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.21960784494876862,
+     "g": 0.5882353186607361,
+     "b": 0.3529411852359772,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/600",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.08627451211214066,
+     "g": 0.47843137383461,
+     "b": 0.24313725531101227,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/700",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.06666667014360428,
+     "g": 0.3803921639919281,
+     "b": 0.18431372940540314,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/50",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9450980424880981,
+     "g": 0.9647058844566345,
+     "b": 0.9882352948188782,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/100",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.9058823585510254,
+     "g": 0.9411764740943909,
+     "b": 0.9921568632125854,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/200",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.729411780834198,
+     "g": 0.8313725590705872,
+     "b": 0.9803921580314636,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/300",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.5529412031173706,
+     "g": 0.7215686440467834,
+     "b": 0.9607843160629272,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/400",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.40392157435417175,
+     "g": 0.6078431606292725,
+     "b": 0.9137254953384399,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/500",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.26274511218070984,
+     "g": 0.4941176474094391,
+     "b": 0.8627451062202454,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/600",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.10980392247438431,
+     "g": 0.37254902720451355,
+     "b": 0.8078431487083435,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/700",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.08627451211214066,
+     "g": 0.29019609093666077,
+     "b": 0.6392157077789307,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/800",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.07058823853731155,
+     "g": 0.21568627655506134,
+     "b": 0.43529412150382996,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/900",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.062745101749897,
+     "g": 0.13725490868091583,
+     "b": 0.24705882370471954,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/neutral/950",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.01568627543747425,
+     "g": 0.0313725508749485,
+     "b": 0.08627451211214066,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/800",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.1764705926179886,
+     "g": 0.09019608050584793,
+     "b": 0.5098039507865906,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/900",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.14901961386203766,
+     "g": 0.07450980693101883,
+     "b": 0.4313725531101227,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/violet/950",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.10588235408067703,
+     "g": 0.054901961237192154,
+     "b": 0.32156863808631897,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/900",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.22745098173618317,
+     "g": 0.07058823853731155,
+     "b": 0.07058823853731155,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/red/950",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.1568627506494522,
+     "g": 0.03921568766236305,
+     "b": 0.03921568766236305,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/800",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.38823530077934265,
+     "g": 0.1921568661928177,
+     "b": 0.0235294122248888,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/900",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.22745098173618317,
+     "g": 0.125490203499794,
+     "b": 0.0313725508749485,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/orange/950",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.16470588743686676,
+     "g": 0.08627451211214066,
+     "b": 0.019607843831181526,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/800",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.062745101749897,
+     "g": 0.27843138575553894,
+     "b": 0.14901961386203766,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/900",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.05882352963089943,
+     "g": 0.18039216101169586,
+     "b": 0.10588235408067703,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/green/950",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.03529411926865578,
+     "g": 0.125490203499794,
+     "b": 0.07058823853731155,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/blue/950",
+   "collection": "Primitives",
+   "type": "COLOR",
+   "modes": {
+    "Value": {
+     "kind": "color",
+     "r": 0.03529411926865578,
+     "g": 0.09019608050584793,
+     "b": 0.1764705926179886,
+     "a": 1
+    }
+   },
+   "scopes": []
+  },
+  {
+   "name": "color/bg/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/paper"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/900"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/bg/surface",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/0"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/800"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/bg/inverse",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/900"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/0"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/text/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/900"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/0"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/text/muted",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/600"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/300"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/text/inverse",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/0"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/900"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/border/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/200"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/700"
+    }
+   },
+   "scopes": [
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/border/strong",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/400"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/500"
+    }
+   },
+   "scopes": [
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/action/primary",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/500"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/primary-text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/0"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/900"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/accent/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/500"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL",
+    "TEXT_FILL",
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/focus/ring",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/500"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/300"
+    }
+   },
+   "scopes": [
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/action/primary-hover",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/200"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/primary-pressed",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/200"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/subtle-hover",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/100"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/700"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/subtle-pressed",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/200"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/800"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/disabled",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/200"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/700"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/disabled-text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/500"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/400"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/action/primary-top",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/400"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/200"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/primary-highlight",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/highlight/35"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/highlight/55"
+    }
+   },
+   "scopes": [
+    "EFFECT_COLOR"
+   ]
+  },
+  {
+   "name": "color/action/primary-hover-top",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/500"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/100"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/primary-pressed-top",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/violet/900"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/violet/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/danger",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/red/600"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/red/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/danger-text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/0"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/900"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/action/danger-hover",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/red/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/red/200"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/action/danger-pressed",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/red/800"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/red/100"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/status/danger/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/red/600"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/red/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL",
+    "TEXT_FILL",
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/status/danger/text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/red/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/red/300"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/status/danger/subtle",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/red/100"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/red/900"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/status/warning/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/orange/600"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/orange/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL",
+    "TEXT_FILL",
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/status/warning/text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/orange/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/orange/300"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/status/warning/subtle",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/orange/100"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/orange/900"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/status/success/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/green/600"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/green/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL",
+    "TEXT_FILL",
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/status/success/text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/green/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/green/300"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/status/success/subtle",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/green/100"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/green/900"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/status/info/default",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/blue/600"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/blue/300"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL",
+    "TEXT_FILL",
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/status/info/text",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/blue/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/blue/300"
+    }
+   },
+   "scopes": [
+    "TEXT_FILL"
+   ]
+  },
+  {
+   "name": "color/status/info/subtle",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/blue/100"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/blue/900"
+    }
+   },
+   "scopes": [
+    "FRAME_FILL",
+    "SHAPE_FILL"
+   ]
+  },
+  {
+   "name": "color/border/control",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/500"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/400"
+    }
+   },
+   "scopes": [
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "color/border/control-hover",
+   "collection": "Semantic",
+   "type": "COLOR",
+   "modes": {
+    "Light": {
+     "kind": "alias",
+     "name": "color/neutral/700"
+    },
+    "Dark": {
+     "kind": "alias",
+     "name": "color/neutral/300"
+    }
+   },
+   "scopes": [
+    "STROKE_COLOR"
+   ]
+  },
+  {
+   "name": "font/family/sans",
+   "collection": "Typography",
+   "type": "STRING",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": "Geist"
+    }
+   },
+   "scopes": [
+    "FONT_FAMILY"
+   ]
+  },
+  {
+   "name": "font/family/mono",
+   "collection": "Typography",
+   "type": "STRING",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": "Geist Mono"
+    }
+   },
+   "scopes": [
+    "FONT_FAMILY"
+   ]
+  },
+  {
+   "name": "type/display/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 48
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/display/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 56
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/h1/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 36
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/h1/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 44
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/h2/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 28
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/h2/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 36
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/h3/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 22
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/h3/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 30
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/body-lg/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 18
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/body-lg/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 28
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/body/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 16
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/body/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 24
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/body-sm/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 14
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/body-sm/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 20
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/label/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 14
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/label/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 20
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/caption/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 12
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/caption/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 16
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/code/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 14
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/code/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 20
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  },
+  {
+   "name": "type/label-lg/size",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 16
+    }
+   },
+   "scopes": [
+    "FONT_SIZE"
+   ]
+  },
+  {
+   "name": "type/label-lg/line-height",
+   "collection": "Typography",
+   "type": "FLOAT",
+   "modes": {
+    "Value": {
+     "kind": "raw",
+     "value": 24
+    }
+   },
+   "scopes": [
+    "LINE_HEIGHT"
+   ]
+  }
+ ]
+}
