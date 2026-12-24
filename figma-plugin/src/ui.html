@@ -77,7 +77,7 @@
 </script>
 <script>
 const $ = (id) => document.getElementById(id);
-let settings = null, token = null, result = null, baseFiles = null, variables = null;
+let settings = null, token = null, result = null, baseFiles = null, variables = null, usage = {};
 
 function show(id) { for (const s of ["setup", "review"]) $(s).hidden = s !== id; }
 function status(text, tone) { const el = $("status"); el.hidden = !text; el.textContent = text || ""; el.className = "status" + (tone ? " " + tone : ""); }
@@ -120,12 +120,15 @@ async function afterRead() {
       const f = await gh(`/repos/${owner}/${repo}/contents/${encodeURI(p)}?ref=${encodeURIComponent(base)}`);
       baseFiles[p] = parseTokens(b64ToText(f.content));
     }
+    try { const m = await gh(`/repos/${owner}/${repo}/contents/dist/token-map.json?ref=${encodeURIComponent(base)}`); usage = JSON.parse(b64ToText(m.content)).tokens || {}; } catch (e) { usage = {}; }
     result = diffAndPatch(variables, baseFiles);
     renderReview();
     status("");
   } catch (e) { show("setup"); status(e.message, "bad"); }
 }
 
+// Which components a changed token reaches, from dist/token-map.json in the repo.
+function touches(name) { const t = usage["--fk-" + name.split("/").join("-")]; return t && t.usedBy ? t.usedBy : []; }
 function renderReview() {
   show("review");
   const n = result.changes.length;
@@ -135,7 +138,8 @@ function renderReview() {
     const pairs = typeof c.to === "object" && !Array.isArray(c.to)
       ? Object.keys(c.to).filter((k) => fmt(c.to[k]) !== fmt(c.from && c.from[k])).map((k) => `<div>${esc(k)}: <span class="from">${swatch(c.from && c.from[k])}<code>${esc(fmt(c.from && c.from[k]))}</code></span> → ${swatch(c.to[k])}<code>${esc(fmt(c.to[k]))}</code></div>`).join("")
       : `<div><span class="from">${swatch(c.from)}<code>${esc(fmt(c.from))}</code></span> → ${swatch(c.to)}<code>${esc(fmt(c.to))}</code></div>`;
-    return `<li><strong>${esc(c.name)}</strong>${pairs}<span class="hint">${esc(c.file)}</span></li>`;
+    const hits = touches(c.name);
+    return `<li><strong>${esc(c.name)}</strong>${pairs}${hits.length ? `<span class="hint">Changes ${esc(hits.join(", "))}</span>` : ""}<span class="hint">${esc(c.file)}</span></li>`;
   }).join("");
   $("missingBox").hidden = !result.missing.length;
   $("missingSummary").textContent = `${result.missing.length} variable${result.missing.length === 1 ? "" : "s"} not in the code, left out`;
@@ -164,10 +168,12 @@ async function openPr() {
     }
     const newTree = await gh(`${R}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree }) });
     const lines = latest.changes.map((c) => `- \`${c.name}\`: ${fmt(c.from)} → ${fmt(c.to)}`).join("\n");
+    const reach = [...new Set(latest.changes.flatMap((c) => touches(c.name)))].sort();
+    const impact = reach.length ? `\n\n**Components this changes:** ${reach.join(", ")}` : "";
     const commit = await gh(`${R}/git/commits`, { method: "POST", body: JSON.stringify({ message: $("prTitle").value + "\n\n" + lines, tree: newTree.sha, parents: [ref.object.sha] }) });
     const branch = "tokens/figma-" + new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
     await gh(`${R}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/heads/" + branch, sha: commit.sha }) });
-    const pr = await gh(`${R}/pulls`, { method: "POST", body: JSON.stringify({ title: $("prTitle").value, head: branch, base, body: `Sent from Figma with Token Sync.\n\n${lines}\n\nThe checks on this pull request rebuild the tokens before anything merges.` }) });
+    const pr = await gh(`${R}/pulls`, { method: "POST", body: JSON.stringify({ title: $("prTitle").value, head: branch, base, body: `Sent from Figma with Token Sync.\n\n${lines}${impact}\n\nThe checks on this pull request rebuild the tokens before anything merges.` }) });
     $("status").hidden = false; $("status").className = "status ok";
     $("status").innerHTML = `Pull request #${pr.number} is open. <a href="${esc(pr.html_url)}" target="_blank" rel="noopener">Open it on GitHub</a>`;
   } catch (e) { status(e.message, "bad"); }

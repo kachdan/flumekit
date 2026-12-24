@@ -1,0 +1,2497 @@
+{
+ "generated": "from tokens/*.tokens.json and src/*.css",
+ "tokens": {
+  "--fk-color-neutral-0": {
+   "path": "color.neutral.0",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/0",
+   "light": "#ffffff",
+   "dark": "#ffffff",
+   "usedBy": [
+    "Avatar",
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-color-neutral-50": {
+   "path": "color.neutral.50",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/50",
+   "light": "#f7f8fa",
+   "dark": "#f7f8fa",
+   "usedBy": []
+  },
+  "--fk-color-neutral-100": {
+   "path": "color.neutral.100",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/100",
+   "light": "#eef0f4",
+   "dark": "#eef0f4",
+   "usedBy": []
+  },
+  "--fk-color-neutral-200": {
+   "path": "color.neutral.200",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/200",
+   "light": "#dde1e8",
+   "dark": "#dde1e8",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "SegmentedControl",
+    "Skeleton",
+    "StatCard",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-300": {
+   "path": "color.neutral.300",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/300",
+   "light": "#c3c9d4",
+   "dark": "#c3c9d4",
+   "usedBy": [
+    "Badge",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-400": {
+   "path": "color.neutral.400",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/400",
+   "light": "#98a1b2",
+   "dark": "#98a1b2",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "Menu",
+    "SegmentedControl",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-500": {
+   "path": "color.neutral.500",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/500",
+   "light": "#6b7487",
+   "dark": "#6b7487",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "Menu",
+    "SegmentedControl",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-600": {
+   "path": "color.neutral.600",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/600",
+   "light": "#4b5468",
+   "dark": "#4b5468",
+   "usedBy": [
+    "Badge",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-700": {
+   "path": "color.neutral.700",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/700",
+   "light": "#333b4f",
+   "dark": "#333b4f",
+   "usedBy": [
+    "Avatar",
+    "Badge",
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "NavItem",
+    "SegmentedControl",
+    "Skeleton",
+    "StatCard",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-800": {
+   "path": "color.neutral.800",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/800",
+   "light": "#1d2438",
+   "dark": "#1d2438",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "HealthStrip",
+    "IncidentCard",
+    "Menu",
+    "SegmentedControl",
+    "StatCard",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-neutral-900": {
+   "path": "color.neutral.900",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/900",
+   "light": "#0b1226",
+   "dark": "#0b1226",
+   "usedBy": [
+    "Avatar",
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-color-neutral-950": {
+   "path": "color.neutral.950",
+   "tier": "primitive",
+   "figma": "Primitives / color/neutral/950",
+   "light": "#040816",
+   "dark": "#040816",
+   "usedBy": []
+  },
+  "--fk-color-violet-50": {
+   "path": "color.violet.50",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/50",
+   "light": "#f4f2fb",
+   "dark": "#f4f2fb",
+   "usedBy": []
+  },
+  "--fk-color-violet-100": {
+   "path": "color.violet.100",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/100",
+   "light": "#ece9fb",
+   "dark": "#ece9fb",
+   "usedBy": [
+    "Avatar",
+    "Badge",
+    "Button",
+    "Menu",
+    "NavItem",
+    "Skeleton",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-color-violet-200": {
+   "path": "color.violet.200",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/200",
+   "light": "#c9c0f6",
+   "dark": "#c9c0f6",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Switch"
+   ]
+  },
+  "--fk-color-violet-300": {
+   "path": "color.violet.300",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/300",
+   "light": "#a99bf0",
+   "dark": "#a99bf0",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "NavItem",
+    "SegmentedControl",
+    "Status",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-violet-400": {
+   "path": "color.violet.400",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/400",
+   "light": "#6346e0",
+   "dark": "#6346e0",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-violet-500": {
+   "path": "color.violet.500",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/500",
+   "light": "#4b2bc8",
+   "dark": "#4b2bc8",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "NavItem",
+    "SegmentedControl",
+    "Status",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-violet-600": {
+   "path": "color.violet.600",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/600",
+   "light": "#4023af",
+   "dark": "#4023af",
+   "usedBy": []
+  },
+  "--fk-color-violet-700": {
+   "path": "color.violet.700",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/700",
+   "light": "#351c96",
+   "dark": "#351c96",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Switch"
+   ]
+  },
+  "--fk-color-violet-800": {
+   "path": "color.violet.800",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/800",
+   "light": "#2d1782",
+   "dark": "#2d1782",
+   "usedBy": []
+  },
+  "--fk-color-violet-900": {
+   "path": "color.violet.900",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/900",
+   "light": "#26136e",
+   "dark": "#26136e",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-violet-950": {
+   "path": "color.violet.950",
+   "tier": "primitive",
+   "figma": "Primitives / color/violet/950",
+   "light": "#1b0e52",
+   "dark": "#1b0e52",
+   "usedBy": []
+  },
+  "--fk-color-red-50": {
+   "path": "color.red.50",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/50",
+   "light": "#fcf3f3",
+   "dark": "#fcf3f3",
+   "usedBy": []
+  },
+  "--fk-color-red-100": {
+   "path": "color.red.100",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/100",
+   "light": "#fdecec",
+   "dark": "#fdecec",
+   "usedBy": [
+    "Badge",
+    "Button"
+   ]
+  },
+  "--fk-color-red-200": {
+   "path": "color.red.200",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/200",
+   "light": "#f8c4c4",
+   "dark": "#f8c4c4",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-red-300": {
+   "path": "color.red.300",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/300",
+   "light": "#f49a9a",
+   "dark": "#f49a9a",
+   "usedBy": [
+    "Badge",
+    "Button",
+    "Checkbox",
+    "HealthStrip",
+    "Menu",
+    "Meter",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "TextField"
+   ]
+  },
+  "--fk-color-red-400": {
+   "path": "color.red.400",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/400",
+   "light": "#e67876",
+   "dark": "#e67876",
+   "usedBy": []
+  },
+  "--fk-color-red-500": {
+   "path": "color.red.500",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/500",
+   "light": "#d75452",
+   "dark": "#d75452",
+   "usedBy": []
+  },
+  "--fk-color-red-600": {
+   "path": "color.red.600",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/600",
+   "light": "#c62828",
+   "dark": "#c62828",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "HealthStrip",
+    "Meter",
+    "StepHealth",
+    "TextField"
+   ]
+  },
+  "--fk-color-red-700": {
+   "path": "color.red.700",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/700",
+   "light": "#a11f1f",
+   "dark": "#a11f1f",
+   "usedBy": [
+    "Badge",
+    "Button",
+    "Checkbox",
+    "Menu",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "TextField"
+   ]
+  },
+  "--fk-color-red-800": {
+   "path": "color.red.800",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/800",
+   "light": "#7f1818",
+   "dark": "#7f1818",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-red-900": {
+   "path": "color.red.900",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/900",
+   "light": "#3a1212",
+   "dark": "#3a1212",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-red-950": {
+   "path": "color.red.950",
+   "tier": "primitive",
+   "figma": "Primitives / color/red/950",
+   "light": "#280a0a",
+   "dark": "#280a0a",
+   "usedBy": []
+  },
+  "--fk-color-orange-50": {
+   "path": "color.orange.50",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/50",
+   "light": "#fdf6ed",
+   "dark": "#fdf6ed",
+   "usedBy": []
+  },
+  "--fk-color-orange-100": {
+   "path": "color.orange.100",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/100",
+   "light": "#fff1e0",
+   "dark": "#fff1e0",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-orange-200": {
+   "path": "color.orange.200",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/200",
+   "light": "#fad1a3",
+   "dark": "#fad1a3",
+   "usedBy": []
+  },
+  "--fk-color-orange-300": {
+   "path": "color.orange.300",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/300",
+   "light": "#f5b062",
+   "dark": "#f5b062",
+   "usedBy": [
+    "Badge",
+    "HealthStrip",
+    "Meter",
+    "Status",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-orange-400": {
+   "path": "color.orange.400",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/400",
+   "light": "#e09146",
+   "dark": "#e09146",
+   "usedBy": []
+  },
+  "--fk-color-orange-500": {
+   "path": "color.orange.500",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/500",
+   "light": "#ca722a",
+   "dark": "#ca722a",
+   "usedBy": []
+  },
+  "--fk-color-orange-600": {
+   "path": "color.orange.600",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/600",
+   "light": "#b45309",
+   "dark": "#b45309",
+   "usedBy": [
+    "HealthStrip",
+    "Meter",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-orange-700": {
+   "path": "color.orange.700",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/700",
+   "light": "#8f4207",
+   "dark": "#8f4207",
+   "usedBy": [
+    "Badge",
+    "Status",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-orange-800": {
+   "path": "color.orange.800",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/800",
+   "light": "#633106",
+   "dark": "#633106",
+   "usedBy": []
+  },
+  "--fk-color-orange-900": {
+   "path": "color.orange.900",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/900",
+   "light": "#3a2008",
+   "dark": "#3a2008",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-orange-950": {
+   "path": "color.orange.950",
+   "tier": "primitive",
+   "figma": "Primitives / color/orange/950",
+   "light": "#2a1605",
+   "dark": "#2a1605",
+   "usedBy": []
+  },
+  "--fk-color-green-50": {
+   "path": "color.green.50",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/50",
+   "light": "#f0f8f2",
+   "dark": "#f0f8f2",
+   "usedBy": []
+  },
+  "--fk-color-green-100": {
+   "path": "color.green.100",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/100",
+   "light": "#e5f5ea",
+   "dark": "#e5f5ea",
+   "usedBy": []
+  },
+  "--fk-color-green-200": {
+   "path": "color.green.200",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/200",
+   "light": "#aee2c0",
+   "dark": "#aee2c0",
+   "usedBy": []
+  },
+  "--fk-color-green-300": {
+   "path": "color.green.300",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/300",
+   "light": "#72cf95",
+   "dark": "#72cf95",
+   "usedBy": [
+    "HealthStrip",
+    "Meter",
+    "StatCard",
+    "Status",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-green-400": {
+   "path": "color.green.400",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/400",
+   "light": "#56b277",
+   "dark": "#56b277",
+   "usedBy": []
+  },
+  "--fk-color-green-500": {
+   "path": "color.green.500",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/500",
+   "light": "#38965a",
+   "dark": "#38965a",
+   "usedBy": []
+  },
+  "--fk-color-green-600": {
+   "path": "color.green.600",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/600",
+   "light": "#167a3e",
+   "dark": "#167a3e",
+   "usedBy": [
+    "HealthStrip",
+    "Meter",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-green-700": {
+   "path": "color.green.700",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/700",
+   "light": "#11612f",
+   "dark": "#11612f",
+   "usedBy": [
+    "StatCard",
+    "Status"
+   ]
+  },
+  "--fk-color-green-800": {
+   "path": "color.green.800",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/800",
+   "light": "#104726",
+   "dark": "#104726",
+   "usedBy": []
+  },
+  "--fk-color-green-900": {
+   "path": "color.green.900",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/900",
+   "light": "#0f2e1b",
+   "dark": "#0f2e1b",
+   "usedBy": []
+  },
+  "--fk-color-green-950": {
+   "path": "color.green.950",
+   "tier": "primitive",
+   "figma": "Primitives / color/green/950",
+   "light": "#092012",
+   "dark": "#092012",
+   "usedBy": []
+  },
+  "--fk-color-blue-50": {
+   "path": "color.blue.50",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/50",
+   "light": "#f1f6fc",
+   "dark": "#f1f6fc",
+   "usedBy": []
+  },
+  "--fk-color-blue-100": {
+   "path": "color.blue.100",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/100",
+   "light": "#e7f0fd",
+   "dark": "#e7f0fd",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-blue-200": {
+   "path": "color.blue.200",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/200",
+   "light": "#bad4fa",
+   "dark": "#bad4fa",
+   "usedBy": []
+  },
+  "--fk-color-blue-300": {
+   "path": "color.blue.300",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/300",
+   "light": "#8db8f5",
+   "dark": "#8db8f5",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-blue-400": {
+   "path": "color.blue.400",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/400",
+   "light": "#679be9",
+   "dark": "#679be9",
+   "usedBy": []
+  },
+  "--fk-color-blue-500": {
+   "path": "color.blue.500",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/500",
+   "light": "#437edc",
+   "dark": "#437edc",
+   "usedBy": []
+  },
+  "--fk-color-blue-600": {
+   "path": "color.blue.600",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/600",
+   "light": "#1c5fce",
+   "dark": "#1c5fce",
+   "usedBy": []
+  },
+  "--fk-color-blue-700": {
+   "path": "color.blue.700",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/700",
+   "light": "#164aa3",
+   "dark": "#164aa3",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-blue-800": {
+   "path": "color.blue.800",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/800",
+   "light": "#12376f",
+   "dark": "#12376f",
+   "usedBy": []
+  },
+  "--fk-color-blue-900": {
+   "path": "color.blue.900",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/900",
+   "light": "#10233f",
+   "dark": "#10233f",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-blue-950": {
+   "path": "color.blue.950",
+   "tier": "primitive",
+   "figma": "Primitives / color/blue/950",
+   "light": "#09172d",
+   "dark": "#09172d",
+   "usedBy": []
+  },
+  "--fk-color-paper": {
+   "path": "color.paper",
+   "tier": "primitive",
+   "figma": "Primitives / color/paper",
+   "light": "#faf9f7",
+   "dark": "#faf9f7",
+   "usedBy": [
+    "SegmentedControl"
+   ]
+  },
+  "--fk-color-highlight-35": {
+   "path": "color.highlight.35",
+   "tier": "primitive",
+   "figma": "Primitives / color/highlight/35",
+   "light": "#ffffff59",
+   "dark": "#ffffff59",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-highlight-55": {
+   "path": "color.highlight.55",
+   "tier": "primitive",
+   "figma": "Primitives / color/highlight/55",
+   "light": "#ffffff8c",
+   "dark": "#ffffff8c",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-space-0": {
+   "path": "space.0",
+   "tier": "primitive",
+   "figma": "Primitives / space/0",
+   "light": "0px",
+   "dark": "0px",
+   "usedBy": []
+  },
+  "--fk-space-1": {
+   "path": "space.1",
+   "tier": "primitive",
+   "figma": "Primitives / space/1",
+   "light": "2px",
+   "dark": "2px",
+   "usedBy": [
+    "FilterPanel",
+    "StepHealth"
+   ]
+  },
+  "--fk-space-2": {
+   "path": "space.2",
+   "tier": "primitive",
+   "figma": "Primitives / space/2",
+   "light": "4px",
+   "dark": "4px",
+   "usedBy": [
+    "Badge",
+    "Checkbox",
+    "FilterPanel",
+    "HealthStrip",
+    "Menu",
+    "StepHealth",
+    "TextField"
+   ]
+  },
+  "--fk-space-3": {
+   "path": "space.3",
+   "tier": "primitive",
+   "figma": "Primitives / space/3",
+   "light": "8px",
+   "dark": "8px",
+   "usedBy": [
+    "Badge",
+    "Button",
+    "Dialog",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "NavItem",
+    "SegmentedControl",
+    "Skeleton",
+    "StatCard",
+    "StepHealth",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-space-4": {
+   "path": "space.4",
+   "tier": "primitive",
+   "figma": "Primitives / space/4",
+   "light": "12px",
+   "dark": "12px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "IncidentCard",
+    "Menu",
+    "NavItem",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-space-5": {
+   "path": "space.5",
+   "tier": "primitive",
+   "figma": "Primitives / space/5",
+   "light": "16px",
+   "dark": "16px",
+   "usedBy": [
+    "Button",
+    "Dialog",
+    "FilterPanel",
+    "IncidentCard",
+    "StatCard",
+    "Switch",
+    "Table",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-space-6": {
+   "path": "space.6",
+   "tier": "primitive",
+   "figma": "Primitives / space/6",
+   "light": "24px",
+   "dark": "24px",
+   "usedBy": [
+    "Button",
+    "Dialog",
+    "StepHealth",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-space-7": {
+   "path": "space.7",
+   "tier": "primitive",
+   "figma": "Primitives / space/7",
+   "light": "32px",
+   "dark": "32px",
+   "usedBy": []
+  },
+  "--fk-space-8": {
+   "path": "space.8",
+   "tier": "primitive",
+   "figma": "Primitives / space/8",
+   "light": "48px",
+   "dark": "48px",
+   "usedBy": []
+  },
+  "--fk-space-9": {
+   "path": "space.9",
+   "tier": "primitive",
+   "figma": "Primitives / space/9",
+   "light": "64px",
+   "dark": "64px",
+   "usedBy": []
+  },
+  "--fk-radius-none": {
+   "path": "radius.none",
+   "tier": "primitive",
+   "figma": "Primitives / radius/none",
+   "light": "0px",
+   "dark": "0px",
+   "usedBy": []
+  },
+  "--fk-radius-mark": {
+   "path": "radius.mark",
+   "tier": "primitive",
+   "figma": "Primitives / radius/mark",
+   "light": "2px",
+   "dark": "2px",
+   "usedBy": [
+    "Checkbox",
+    "Skeleton",
+    "StepHealth"
+   ]
+  },
+  "--fk-radius-control": {
+   "path": "radius.control",
+   "tier": "primitive",
+   "figma": "Primitives / radius/control",
+   "light": "6px",
+   "dark": "6px",
+   "usedBy": [
+    "Button",
+    "Menu",
+    "NavItem",
+    "SegmentedControl",
+    "Skeleton",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-radius-container": {
+   "path": "radius.container",
+   "tier": "primitive",
+   "figma": "Primitives / radius/container",
+   "light": "12px",
+   "dark": "12px",
+   "usedBy": [
+    "IncidentCard",
+    "Menu",
+    "Skeleton",
+    "StatCard",
+    "Toast"
+   ]
+  },
+  "--fk-radius-overlay": {
+   "path": "radius.overlay",
+   "tier": "primitive",
+   "figma": "Primitives / radius/overlay",
+   "light": "16px",
+   "dark": "16px",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  "--fk-radius-pill": {
+   "path": "radius.pill",
+   "tier": "primitive",
+   "figma": "Primitives / radius/pill",
+   "light": "999px",
+   "dark": "999px",
+   "usedBy": [
+    "Avatar",
+    "Badge",
+    "Skeleton",
+    "Switch",
+    "Tabs"
+   ]
+  },
+  "--fk-stroke-default": {
+   "path": "stroke.default",
+   "tier": "primitive",
+   "figma": "Primitives / stroke/default",
+   "light": "1px",
+   "dark": "1px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "IncidentCard",
+    "Menu",
+    "SegmentedControl",
+    "StatCard",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-stroke-state": {
+   "path": "stroke.state",
+   "tier": "primitive",
+   "figma": "Primitives / stroke/state",
+   "light": "2px",
+   "dark": "2px",
+   "usedBy": [
+    "Checkbox",
+    "NavItem",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-focus-width": {
+   "path": "focus.width",
+   "tier": "primitive",
+   "figma": "Primitives / focus/width",
+   "light": "2px",
+   "dark": "2px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "NavItem",
+    "SegmentedControl",
+    "Switch",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-focus-offset": {
+   "path": "focus.offset",
+   "tier": "primitive",
+   "figma": "Primitives / focus/offset",
+   "light": "2px",
+   "dark": "2px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "Switch",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-control-height-sm": {
+   "path": "control.height.sm",
+   "tier": "primitive",
+   "figma": "Primitives / control/height/sm",
+   "light": "32px",
+   "dark": "32px",
+   "usedBy": [
+    "Button",
+    "SegmentedControl",
+    "TextField"
+   ]
+  },
+  "--fk-control-height-md": {
+   "path": "control.height.md",
+   "tier": "primitive",
+   "figma": "Primitives / control/height/md",
+   "light": "40px",
+   "dark": "40px",
+   "usedBy": [
+    "Button",
+    "NavItem",
+    "SegmentedControl",
+    "Skeleton",
+    "TextField"
+   ]
+  },
+  "--fk-control-height-lg": {
+   "path": "control.height.lg",
+   "tier": "primitive",
+   "figma": "Primitives / control/height/lg",
+   "light": "48px",
+   "dark": "48px",
+   "usedBy": [
+    "Button",
+    "TextField"
+   ]
+  },
+  "--fk-icon-size-sm": {
+   "path": "icon.size.sm",
+   "tier": "primitive",
+   "figma": "Primitives / icon/size/sm",
+   "light": "16px",
+   "dark": "16px",
+   "usedBy": [
+    "Button",
+    "TextField"
+   ]
+  },
+  "--fk-icon-size-lg": {
+   "path": "icon.size.lg",
+   "tier": "primitive",
+   "figma": "Primitives / icon/size/lg",
+   "light": "20px",
+   "dark": "20px",
+   "usedBy": [
+    "Button",
+    "NavItem"
+   ]
+  },
+  "--fk-motion-duration-color": {
+   "path": "motion.duration.color",
+   "tier": "primitive",
+   "figma": "Primitives / motion/duration/color",
+   "light": "120ms",
+   "dark": "120ms",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "NavItem",
+    "SegmentedControl",
+    "Switch",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-motion-duration-move": {
+   "path": "motion.duration.move",
+   "tier": "primitive",
+   "figma": "Primitives / motion/duration/move",
+   "light": "200ms",
+   "dark": "200ms",
+   "usedBy": [
+    "Dialog",
+    "Menu",
+    "Switch",
+    "Toast"
+   ]
+  },
+  "--fk-motion-easing-standard": {
+   "path": "motion.easing.standard",
+   "tier": "primitive",
+   "figma": "Primitives / motion/easing/standard",
+   "light": "cubic-bezier(0.2, 0, 0, 1)",
+   "dark": "cubic-bezier(0.2, 0, 0, 1)",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "Menu",
+    "NavItem",
+    "SegmentedControl",
+    "Switch",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-color-bg-default": {
+   "path": "color.bg.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/bg/default",
+   "lightRef": "--fk-color-paper",
+   "darkRef": "--fk-color-neutral-900",
+   "light": "#faf9f7",
+   "dark": "#0b1226",
+   "usedBy": [
+    "SegmentedControl"
+   ]
+  },
+  "--fk-color-bg-surface": {
+   "path": "color.bg.surface",
+   "tier": "semantic",
+   "figma": "Semantic / color/bg/surface",
+   "lightRef": "--fk-color-neutral-0",
+   "darkRef": "--fk-color-neutral-800",
+   "light": "#ffffff",
+   "dark": "#1d2438",
+   "usedBy": [
+    "Checkbox",
+    "Dialog",
+    "HealthStrip",
+    "IncidentCard",
+    "Menu",
+    "SegmentedControl",
+    "StatCard",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-bg-inverse": {
+   "path": "color.bg.inverse",
+   "tier": "semantic",
+   "figma": "Semantic / color/bg/inverse",
+   "lightRef": "--fk-color-neutral-900",
+   "darkRef": "--fk-color-neutral-0",
+   "light": "#0b1226",
+   "dark": "#ffffff",
+   "usedBy": [
+    "Toast"
+   ]
+  },
+  "--fk-color-text-default": {
+   "path": "color.text.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/text/default",
+   "lightRef": "--fk-color-neutral-900",
+   "darkRef": "--fk-color-neutral-0",
+   "light": "#0b1226",
+   "dark": "#ffffff",
+   "usedBy": [
+    "Avatar",
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-text-muted": {
+   "path": "color.text.muted",
+   "tier": "semantic",
+   "figma": "Semantic / color/text/muted",
+   "lightRef": "--fk-color-neutral-600",
+   "darkRef": "--fk-color-neutral-300",
+   "light": "#4b5468",
+   "dark": "#c3c9d4",
+   "usedBy": [
+    "Badge",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-text-inverse": {
+   "path": "color.text.inverse",
+   "tier": "semantic",
+   "figma": "Semantic / color/text/inverse",
+   "lightRef": "--fk-color-neutral-0",
+   "darkRef": "--fk-color-neutral-900",
+   "light": "#ffffff",
+   "dark": "#0b1226",
+   "usedBy": [
+    "Toast"
+   ]
+  },
+  "--fk-color-border-default": {
+   "path": "color.border.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/border/default",
+   "lightRef": "--fk-color-neutral-200",
+   "darkRef": "--fk-color-neutral-700",
+   "light": "#dde1e8",
+   "dark": "#333b4f",
+   "usedBy": [
+    "Dialog",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "SegmentedControl",
+    "Skeleton",
+    "StatCard",
+    "StepHealth",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-color-border-strong": {
+   "path": "color.border.strong",
+   "tier": "semantic",
+   "figma": "Semantic / color/border/strong",
+   "lightRef": "--fk-color-neutral-400",
+   "darkRef": "--fk-color-neutral-500",
+   "light": "#98a1b2",
+   "dark": "#6b7487",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-border-control": {
+   "path": "color.border.control",
+   "tier": "semantic",
+   "figma": "Semantic / color/border/control",
+   "description": "Edge of inputs and other fields. At least 3 to 1 against the surface, so the field is findable.",
+   "lightRef": "--fk-color-neutral-500",
+   "darkRef": "--fk-color-neutral-400",
+   "light": "#6b7487",
+   "dark": "#98a1b2",
+   "usedBy": [
+    "Checkbox",
+    "SegmentedControl",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-border-control-hover": {
+   "path": "color.border.control-hover",
+   "tier": "semantic",
+   "figma": "Semantic / color/border/control-hover",
+   "lightRef": "--fk-color-neutral-700",
+   "darkRef": "--fk-color-neutral-300",
+   "light": "#333b4f",
+   "dark": "#c3c9d4",
+   "usedBy": [
+    "Checkbox",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-action-primary-top": {
+   "path": "color.action.primary-top",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-top",
+   "description": "Top of the primary gradient. Light comes from above.",
+   "lightRef": "--fk-color-violet-400",
+   "darkRef": "--fk-color-violet-200",
+   "light": "#6346e0",
+   "dark": "#c9c0f6",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-primary": {
+   "path": "color.action.primary",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary",
+   "description": "Bottom of the primary gradient, and the solid fallback",
+   "lightRef": "--fk-color-violet-500",
+   "darkRef": "--fk-color-violet-300",
+   "light": "#4b2bc8",
+   "dark": "#a99bf0",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Switch"
+   ]
+  },
+  "--fk-color-action-primary-highlight": {
+   "path": "color.action.primary-highlight",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-highlight",
+   "description": "1px light line on the inner top edge",
+   "lightRef": "--fk-color-highlight-35",
+   "darkRef": "--fk-color-highlight-55",
+   "light": "#ffffff59",
+   "dark": "#ffffff8c",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-primary-text": {
+   "path": "color.action.primary-text",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-text",
+   "lightRef": "--fk-color-neutral-0",
+   "darkRef": "--fk-color-neutral-900",
+   "light": "#ffffff",
+   "dark": "#0b1226",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Switch"
+   ]
+  },
+  "--fk-color-action-primary-hover-top": {
+   "path": "color.action.primary-hover-top",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-hover-top",
+   "lightRef": "--fk-color-violet-500",
+   "darkRef": "--fk-color-violet-100",
+   "light": "#4b2bc8",
+   "dark": "#ece9fb",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-primary-hover": {
+   "path": "color.action.primary-hover",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-hover",
+   "lightRef": "--fk-color-violet-700",
+   "darkRef": "--fk-color-violet-200",
+   "light": "#351c96",
+   "dark": "#c9c0f6",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Switch"
+   ]
+  },
+  "--fk-color-action-primary-pressed-top": {
+   "path": "color.action.primary-pressed-top",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-pressed-top",
+   "description": "Pressed flips the gradient, darker on top, so it reads as pushed in",
+   "lightRef": "--fk-color-violet-900",
+   "darkRef": "--fk-color-violet-300",
+   "light": "#26136e",
+   "dark": "#a99bf0",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-primary-pressed": {
+   "path": "color.action.primary-pressed",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/primary-pressed",
+   "lightRef": "--fk-color-violet-700",
+   "darkRef": "--fk-color-violet-200",
+   "light": "#351c96",
+   "dark": "#c9c0f6",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-subtle-hover": {
+   "path": "color.action.subtle-hover",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/subtle-hover",
+   "description": "Background for secondary and ghost buttons on hover",
+   "lightRef": "--fk-color-violet-100",
+   "darkRef": "--fk-color-neutral-700",
+   "light": "#ece9fb",
+   "dark": "#333b4f",
+   "usedBy": [
+    "Avatar",
+    "Badge",
+    "Button",
+    "Menu",
+    "NavItem",
+    "Skeleton",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-color-action-subtle-pressed": {
+   "path": "color.action.subtle-pressed",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/subtle-pressed",
+   "lightRef": "--fk-color-neutral-200",
+   "darkRef": "--fk-color-neutral-800",
+   "light": "#dde1e8",
+   "dark": "#1d2438",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-disabled": {
+   "path": "color.action.disabled",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/disabled",
+   "lightRef": "--fk-color-neutral-200",
+   "darkRef": "--fk-color-neutral-700",
+   "light": "#dde1e8",
+   "dark": "#333b4f",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-action-disabled-text": {
+   "path": "color.action.disabled-text",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/disabled-text",
+   "description": "Disabled controls are exempt from contrast rules, kept readable anyway",
+   "lightRef": "--fk-color-neutral-500",
+   "darkRef": "--fk-color-neutral-400",
+   "light": "#6b7487",
+   "dark": "#98a1b2",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "Menu",
+    "Switch",
+    "TextField"
+   ]
+  },
+  "--fk-color-action-danger": {
+   "path": "color.action.danger",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/danger",
+   "description": "Destructive actions like Delete. Flat on purpose: only the primary button is lit.",
+   "lightRef": "--fk-color-red-600",
+   "darkRef": "--fk-color-red-300",
+   "light": "#c62828",
+   "dark": "#f49a9a",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-danger-text": {
+   "path": "color.action.danger-text",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/danger-text",
+   "lightRef": "--fk-color-neutral-0",
+   "darkRef": "--fk-color-neutral-900",
+   "light": "#ffffff",
+   "dark": "#0b1226",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-danger-hover": {
+   "path": "color.action.danger-hover",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/danger-hover",
+   "lightRef": "--fk-color-red-700",
+   "darkRef": "--fk-color-red-200",
+   "light": "#a11f1f",
+   "dark": "#f8c4c4",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-action-danger-pressed": {
+   "path": "color.action.danger-pressed",
+   "tier": "semantic",
+   "figma": "Semantic / color/action/danger-pressed",
+   "lightRef": "--fk-color-red-800",
+   "darkRef": "--fk-color-red-100",
+   "light": "#7f1818",
+   "dark": "#fdecec",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-color-accent-default": {
+   "path": "color.accent.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/accent/default",
+   "description": "Brand accent. 7.5 to 1 on paper and 7.7 to 1 on ink, safe for text.",
+   "lightRef": "--fk-color-violet-500",
+   "darkRef": "--fk-color-violet-300",
+   "light": "#4b2bc8",
+   "dark": "#a99bf0",
+   "usedBy": [
+    "Button",
+    "FilterPanel",
+    "Menu",
+    "NavItem",
+    "Status",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-color-focus-ring": {
+   "path": "color.focus.ring",
+   "tier": "semantic",
+   "figma": "Semantic / color/focus/ring",
+   "lightRef": "--fk-color-violet-500",
+   "darkRef": "--fk-color-violet-300",
+   "light": "#4b2bc8",
+   "dark": "#a99bf0",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "NavItem",
+    "SegmentedControl",
+    "Switch",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-color-status-danger-default": {
+   "path": "color.status.danger.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/danger/default",
+   "description": "Icons, borders, solid fills",
+   "lightRef": "--fk-color-red-600",
+   "darkRef": "--fk-color-red-300",
+   "light": "#c62828",
+   "dark": "#f49a9a",
+   "usedBy": [
+    "Checkbox",
+    "HealthStrip",
+    "Meter",
+    "StepHealth",
+    "TextField"
+   ]
+  },
+  "--fk-color-status-danger-text": {
+   "path": "color.status.danger.text",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/danger/text",
+   "description": "Text on bg, surface or subtle, AA",
+   "lightRef": "--fk-color-red-700",
+   "darkRef": "--fk-color-red-300",
+   "light": "#a11f1f",
+   "dark": "#f49a9a",
+   "usedBy": [
+    "Badge",
+    "Checkbox",
+    "Menu",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "TextField"
+   ]
+  },
+  "--fk-color-status-danger-subtle": {
+   "path": "color.status.danger.subtle",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/danger/subtle",
+   "description": "Quiet background for alerts and badges",
+   "lightRef": "--fk-color-red-100",
+   "darkRef": "--fk-color-red-900",
+   "light": "#fdecec",
+   "dark": "#3a1212",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-status-warning-default": {
+   "path": "color.status.warning.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/warning/default",
+   "description": "Icons, borders, solid fills",
+   "lightRef": "--fk-color-orange-600",
+   "darkRef": "--fk-color-orange-300",
+   "light": "#b45309",
+   "dark": "#f5b062",
+   "usedBy": [
+    "HealthStrip",
+    "Meter",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-status-warning-text": {
+   "path": "color.status.warning.text",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/warning/text",
+   "description": "Text on bg, surface or subtle, AA",
+   "lightRef": "--fk-color-orange-700",
+   "darkRef": "--fk-color-orange-300",
+   "light": "#8f4207",
+   "dark": "#f5b062",
+   "usedBy": [
+    "Badge",
+    "Status",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-status-warning-subtle": {
+   "path": "color.status.warning.subtle",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/warning/subtle",
+   "description": "Quiet background for alerts and badges",
+   "lightRef": "--fk-color-orange-100",
+   "darkRef": "--fk-color-orange-900",
+   "light": "#fff1e0",
+   "dark": "#3a2008",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-status-success-default": {
+   "path": "color.status.success.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/success/default",
+   "description": "Icons, borders, solid fills",
+   "lightRef": "--fk-color-green-600",
+   "darkRef": "--fk-color-green-300",
+   "light": "#167a3e",
+   "dark": "#72cf95",
+   "usedBy": [
+    "HealthStrip",
+    "Meter",
+    "StepHealth"
+   ]
+  },
+  "--fk-color-status-success-text": {
+   "path": "color.status.success.text",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/success/text",
+   "description": "Text on bg, surface or subtle, AA",
+   "lightRef": "--fk-color-green-700",
+   "darkRef": "--fk-color-green-300",
+   "light": "#11612f",
+   "dark": "#72cf95",
+   "usedBy": [
+    "StatCard",
+    "Status"
+   ]
+  },
+  "--fk-color-status-success-subtle": {
+   "path": "color.status.success.subtle",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/success/subtle",
+   "description": "Quiet background for alerts and badges",
+   "lightRef": "--fk-color-green-100",
+   "darkRef": "--fk-color-green-900",
+   "light": "#e5f5ea",
+   "dark": "#0f2e1b",
+   "usedBy": []
+  },
+  "--fk-color-status-info-default": {
+   "path": "color.status.info.default",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/info/default",
+   "description": "Icons, borders, solid fills",
+   "lightRef": "--fk-color-blue-600",
+   "darkRef": "--fk-color-blue-300",
+   "light": "#1c5fce",
+   "dark": "#8db8f5",
+   "usedBy": []
+  },
+  "--fk-color-status-info-text": {
+   "path": "color.status.info.text",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/info/text",
+   "description": "Text on bg, surface or subtle, AA",
+   "lightRef": "--fk-color-blue-700",
+   "darkRef": "--fk-color-blue-300",
+   "light": "#164aa3",
+   "dark": "#8db8f5",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-color-status-info-subtle": {
+   "path": "color.status.info.subtle",
+   "tier": "semantic",
+   "figma": "Semantic / color/status/info/subtle",
+   "description": "Quiet background for alerts and badges",
+   "lightRef": "--fk-color-blue-100",
+   "darkRef": "--fk-color-blue-900",
+   "light": "#e7f0fd",
+   "dark": "#10233f",
+   "usedBy": [
+    "Badge"
+   ]
+  },
+  "--fk-font-family-sans": {
+   "path": "font.family.sans",
+   "tier": "typography",
+   "figma": "Typography / font/family/sans",
+   "light": "Geist, system-ui, sans-serif",
+   "dark": "Geist, system-ui, sans-serif",
+   "usedBy": [
+    "Avatar",
+    "Badge",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Table",
+    "Tabs",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-font-family-mono": {
+   "path": "font.family.mono",
+   "tier": "typography",
+   "figma": "Typography / font/family/mono",
+   "light": "Geist Mono, ui-monospace, monospace",
+   "dark": "Geist Mono, ui-monospace, monospace",
+   "usedBy": [
+    "IncidentCard",
+    "Table"
+   ]
+  },
+  "--fk-font-weight-regular": {
+   "path": "font.weight.regular",
+   "tier": "typography",
+   "figma": "Typography / font/weight/regular",
+   "light": "400",
+   "dark": "400",
+   "usedBy": [
+    "IncidentCard",
+    "TextField"
+   ]
+  },
+  "--fk-font-weight-medium": {
+   "path": "font.weight.medium",
+   "tier": "typography",
+   "figma": "Typography / font/weight/medium",
+   "light": "500",
+   "dark": "500",
+   "usedBy": [
+    "Avatar"
+   ]
+  },
+  "--fk-font-weight-semibold": {
+   "path": "font.weight.semibold",
+   "tier": "typography",
+   "figma": "Typography / font/weight/semibold",
+   "light": "600",
+   "dark": "600",
+   "usedBy": [
+    "Toast"
+   ]
+  },
+  "--fk-type-display-family": {
+   "path": "type.display.family",
+   "tier": "typography",
+   "figma": "Typography / text style display",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-display-weight": {
+   "path": "type.display.weight",
+   "tier": "typography",
+   "figma": "Typography / text style display",
+   "lightRef": "--fk-font-weight-semibold",
+   "darkRef": "--fk-font-weight-semibold",
+   "light": "font.weight.semibold",
+   "dark": "font.weight.semibold",
+   "usedBy": []
+  },
+  "--fk-type-display-letter-spacing": {
+   "path": "type.display.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style display",
+   "light": "-0.02em",
+   "dark": "-0.02em",
+   "usedBy": []
+  },
+  "--fk-type-display-size": {
+   "path": "type.display.size",
+   "tier": "typography",
+   "figma": "Typography / type/display/size",
+   "light": "48px",
+   "dark": "48px",
+   "usedBy": []
+  },
+  "--fk-type-display-line-height": {
+   "path": "type.display.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/display/line-height",
+   "light": "56px",
+   "dark": "56px",
+   "usedBy": []
+  },
+  "--fk-type-h1-family": {
+   "path": "type.h1.family",
+   "tier": "typography",
+   "figma": "Typography / text style h1",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-h1-weight": {
+   "path": "type.h1.weight",
+   "tier": "typography",
+   "figma": "Typography / text style h1",
+   "lightRef": "--fk-font-weight-semibold",
+   "darkRef": "--fk-font-weight-semibold",
+   "light": "font.weight.semibold",
+   "dark": "font.weight.semibold",
+   "usedBy": []
+  },
+  "--fk-type-h1-letter-spacing": {
+   "path": "type.h1.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style h1",
+   "light": "-0.02em",
+   "dark": "-0.02em",
+   "usedBy": []
+  },
+  "--fk-type-h1-size": {
+   "path": "type.h1.size",
+   "tier": "typography",
+   "figma": "Typography / type/h1/size",
+   "light": "36px",
+   "dark": "36px",
+   "usedBy": []
+  },
+  "--fk-type-h1-line-height": {
+   "path": "type.h1.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/h1/line-height",
+   "light": "44px",
+   "dark": "44px",
+   "usedBy": []
+  },
+  "--fk-type-h2-family": {
+   "path": "type.h2.family",
+   "tier": "typography",
+   "figma": "Typography / text style h2",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-h2-weight": {
+   "path": "type.h2.weight",
+   "tier": "typography",
+   "figma": "Typography / text style h2",
+   "lightRef": "--fk-font-weight-semibold",
+   "darkRef": "--fk-font-weight-semibold",
+   "light": "font.weight.semibold",
+   "dark": "font.weight.semibold",
+   "usedBy": [
+    "StatCard"
+   ]
+  },
+  "--fk-type-h2-letter-spacing": {
+   "path": "type.h2.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style h2",
+   "light": "-0.01em",
+   "dark": "-0.01em",
+   "usedBy": [
+    "StatCard"
+   ]
+  },
+  "--fk-type-h2-size": {
+   "path": "type.h2.size",
+   "tier": "typography",
+   "figma": "Typography / type/h2/size",
+   "light": "28px",
+   "dark": "28px",
+   "usedBy": [
+    "StatCard"
+   ]
+  },
+  "--fk-type-h2-line-height": {
+   "path": "type.h2.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/h2/line-height",
+   "light": "36px",
+   "dark": "36px",
+   "usedBy": [
+    "StatCard"
+   ]
+  },
+  "--fk-type-h3-family": {
+   "path": "type.h3.family",
+   "tier": "typography",
+   "figma": "Typography / text style h3",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-h3-weight": {
+   "path": "type.h3.weight",
+   "tier": "typography",
+   "figma": "Typography / text style h3",
+   "lightRef": "--fk-font-weight-semibold",
+   "darkRef": "--fk-font-weight-semibold",
+   "light": "font.weight.semibold",
+   "dark": "font.weight.semibold",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  "--fk-type-h3-letter-spacing": {
+   "path": "type.h3.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style h3",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-h3-size": {
+   "path": "type.h3.size",
+   "tier": "typography",
+   "figma": "Typography / type/h3/size",
+   "light": "22px",
+   "dark": "22px",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  "--fk-type-h3-line-height": {
+   "path": "type.h3.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/h3/line-height",
+   "light": "30px",
+   "dark": "30px",
+   "usedBy": [
+    "Dialog"
+   ]
+  },
+  "--fk-type-body-lg-family": {
+   "path": "type.body-lg.family",
+   "tier": "typography",
+   "figma": "Typography / text style body-lg",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-body-lg-weight": {
+   "path": "type.body-lg.weight",
+   "tier": "typography",
+   "figma": "Typography / text style body-lg",
+   "lightRef": "--fk-font-weight-regular",
+   "darkRef": "--fk-font-weight-regular",
+   "light": "font.weight.regular",
+   "dark": "font.weight.regular",
+   "usedBy": []
+  },
+  "--fk-type-body-lg-letter-spacing": {
+   "path": "type.body-lg.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style body-lg",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-body-lg-size": {
+   "path": "type.body-lg.size",
+   "tier": "typography",
+   "figma": "Typography / type/body-lg/size",
+   "light": "18px",
+   "dark": "18px",
+   "usedBy": [
+    "TextField"
+   ]
+  },
+  "--fk-type-body-lg-line-height": {
+   "path": "type.body-lg.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/body-lg/line-height",
+   "light": "28px",
+   "dark": "28px",
+   "usedBy": [
+    "TextField"
+   ]
+  },
+  "--fk-type-body-family": {
+   "path": "type.body.family",
+   "tier": "typography",
+   "figma": "Typography / text style body",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-body-weight": {
+   "path": "type.body.weight",
+   "tier": "typography",
+   "figma": "Typography / text style body",
+   "lightRef": "--fk-font-weight-regular",
+   "darkRef": "--fk-font-weight-regular",
+   "light": "font.weight.regular",
+   "dark": "font.weight.regular",
+   "usedBy": []
+  },
+  "--fk-type-body-letter-spacing": {
+   "path": "type.body.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style body",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-body-size": {
+   "path": "type.body.size",
+   "tier": "typography",
+   "figma": "Typography / type/body/size",
+   "light": "16px",
+   "dark": "16px",
+   "usedBy": [
+    "TextField"
+   ]
+  },
+  "--fk-type-body-line-height": {
+   "path": "type.body.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/body/line-height",
+   "light": "24px",
+   "dark": "24px",
+   "usedBy": [
+    "TextField"
+   ]
+  },
+  "--fk-type-body-sm-family": {
+   "path": "type.body-sm.family",
+   "tier": "typography",
+   "figma": "Typography / text style body-sm",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-body-sm-weight": {
+   "path": "type.body-sm.weight",
+   "tier": "typography",
+   "figma": "Typography / text style body-sm",
+   "lightRef": "--fk-font-weight-regular",
+   "darkRef": "--fk-font-weight-regular",
+   "light": "font.weight.regular",
+   "dark": "font.weight.regular",
+   "usedBy": [
+    "Dialog",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "StatCard",
+    "Switch",
+    "Table",
+    "Toast"
+   ]
+  },
+  "--fk-type-body-sm-letter-spacing": {
+   "path": "type.body-sm.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style body-sm",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-body-sm-size": {
+   "path": "type.body-sm.size",
+   "tier": "typography",
+   "figma": "Typography / type/body-sm/size",
+   "light": "14px",
+   "dark": "14px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "StatCard",
+    "Switch",
+    "Table",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-type-body-sm-line-height": {
+   "path": "type.body-sm.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/body-sm/line-height",
+   "light": "20px",
+   "dark": "20px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "Dialog",
+    "FilterPanel",
+    "IncidentCard",
+    "Menu",
+    "Meter",
+    "StatCard",
+    "Switch",
+    "Table",
+    "TextField",
+    "Toast"
+   ]
+  },
+  "--fk-type-label-family": {
+   "path": "type.label.family",
+   "tier": "typography",
+   "figma": "Typography / text style label",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-type-label-weight": {
+   "path": "type.label.weight",
+   "tier": "typography",
+   "figma": "Typography / text style label",
+   "lightRef": "--fk-font-weight-medium",
+   "darkRef": "--fk-font-weight-medium",
+   "light": "font.weight.medium",
+   "dark": "font.weight.medium",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "FilterPanel",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-type-label-letter-spacing": {
+   "path": "type.label.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style label",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-label-size": {
+   "path": "type.label.size",
+   "tier": "typography",
+   "figma": "Typography / type/label/size",
+   "light": "14px",
+   "dark": "14px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-type-label-line-height": {
+   "path": "type.label.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/label/line-height",
+   "light": "20px",
+   "dark": "20px",
+   "usedBy": [
+    "Button",
+    "Checkbox",
+    "IncidentCard",
+    "NavItem",
+    "StatCard",
+    "Status",
+    "StepHealth",
+    "Switch",
+    "Tabs",
+    "TextField"
+   ]
+  },
+  "--fk-type-label-lg-family": {
+   "path": "type.label-lg.family",
+   "tier": "typography",
+   "figma": "Typography / text style label-lg",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-label-lg-weight": {
+   "path": "type.label-lg.weight",
+   "tier": "typography",
+   "figma": "Typography / text style label-lg",
+   "lightRef": "--fk-font-weight-medium",
+   "darkRef": "--fk-font-weight-medium",
+   "light": "font.weight.medium",
+   "dark": "font.weight.medium",
+   "usedBy": []
+  },
+  "--fk-type-label-lg-letter-spacing": {
+   "path": "type.label-lg.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style label-lg",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-label-lg-size": {
+   "path": "type.label-lg.size",
+   "tier": "typography",
+   "figma": "Typography / type/label-lg/size",
+   "light": "16px",
+   "dark": "16px",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-type-label-lg-line-height": {
+   "path": "type.label-lg.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/label-lg/line-height",
+   "light": "24px",
+   "dark": "24px",
+   "usedBy": [
+    "Button"
+   ]
+  },
+  "--fk-type-caption-family": {
+   "path": "type.caption.family",
+   "tier": "typography",
+   "figma": "Typography / text style caption",
+   "lightRef": "--fk-font-family-sans",
+   "darkRef": "--fk-font-family-sans",
+   "light": "font.family.sans",
+   "dark": "font.family.sans",
+   "usedBy": []
+  },
+  "--fk-type-caption-weight": {
+   "path": "type.caption.weight",
+   "tier": "typography",
+   "figma": "Typography / text style caption",
+   "lightRef": "--fk-font-weight-medium",
+   "darkRef": "--fk-font-weight-medium",
+   "light": "font.weight.medium",
+   "dark": "font.weight.medium",
+   "usedBy": [
+    "Badge",
+    "FilterPanel",
+    "IncidentCard",
+    "NavItem",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-type-caption-letter-spacing": {
+   "path": "type.caption.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style caption",
+   "light": "0.01em",
+   "dark": "0.01em",
+   "usedBy": []
+  },
+  "--fk-type-caption-size": {
+   "path": "type.caption.size",
+   "tier": "typography",
+   "figma": "Typography / type/caption/size",
+   "light": "12px",
+   "dark": "12px",
+   "usedBy": [
+    "Badge",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "NavItem",
+    "SegmentedControl",
+    "StepHealth",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-type-caption-line-height": {
+   "path": "type.caption.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/caption/line-height",
+   "light": "16px",
+   "dark": "16px",
+   "usedBy": [
+    "Badge",
+    "FilterPanel",
+    "HealthStrip",
+    "IncidentCard",
+    "NavItem",
+    "StepHealth",
+    "Table",
+    "Tabs"
+   ]
+  },
+  "--fk-type-code-family": {
+   "path": "type.code.family",
+   "tier": "typography",
+   "figma": "Typography / text style code",
+   "lightRef": "--fk-font-family-mono",
+   "darkRef": "--fk-font-family-mono",
+   "light": "font.family.mono",
+   "dark": "font.family.mono",
+   "usedBy": []
+  },
+  "--fk-type-code-weight": {
+   "path": "type.code.weight",
+   "tier": "typography",
+   "figma": "Typography / text style code",
+   "lightRef": "--fk-font-weight-regular",
+   "darkRef": "--fk-font-weight-regular",
+   "light": "font.weight.regular",
+   "dark": "font.weight.regular",
+   "usedBy": [
+    "IncidentCard"
+   ]
+  },
+  "--fk-type-code-letter-spacing": {
+   "path": "type.code.letter-spacing",
+   "tier": "typography",
+   "figma": "Typography / text style code",
+   "light": "0em",
+   "dark": "0em",
+   "usedBy": []
+  },
+  "--fk-type-code-size": {
+   "path": "type.code.size",
+   "tier": "typography",
+   "figma": "Typography / type/code/size",
+   "light": "14px",
+   "dark": "14px",
+   "usedBy": [
+    "IncidentCard"
+   ]
+  },
+  "--fk-type-code-line-height": {
+   "path": "type.code.line-height",
+   "tier": "typography",
+   "figma": "Typography / type/code/line-height",
+   "light": "20px",
+   "dark": "20px",
+   "usedBy": [
+    "IncidentCard"
+   ]
+  }
+ }
+}

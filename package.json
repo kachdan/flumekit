@@ -8,10 +8,11 @@
   "scripts": {
     "tokens": "node scripts/build-css.mjs",
     "demo": "node scripts/build-css.mjs && esbuild demo/main.tsx --bundle --jsx=automatic --outdir=demo/build",
-    "storybook": "node scripts/build-css.mjs && storybook dev -p 6006",
-    "build-storybook": "node scripts/build-css.mjs && storybook build -o storybook-static",
-    "outpost": "node scripts/build-css.mjs && vite --config vite.outpost.config.ts",
-    "build-outpost": "node scripts/build-css.mjs && vite build --config vite.outpost.config.ts"
+    "storybook": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && storybook dev -p 6006",
+    "build-storybook": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && storybook build -o storybook-static",
+    "outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite --config vite.outpost.config.ts",
+    "build-outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite build --config vite.outpost.config.ts",
+    "drift": "node scripts/check-drift.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
