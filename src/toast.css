@@ -1,12 +1,35 @@
-.fk-toast {
-  position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: var(--fk-space-5);
-  padding: var(--fk-space-3) var(--fk-space-5); border-radius: var(--fk-radius-container);
-  background: var(--fk-color-bg-inverse); color: var(--fk-color-text-inverse);
-  font: var(--fk-type-body-sm-weight) var(--fk-type-body-sm-size)/var(--fk-type-body-sm-line-height) var(--fk-font-family-sans);
-  opacity: 0; transform: translateY(8px); pointer-events: none;
-  transition: opacity var(--fk-motion-duration-move) ease-out, transform var(--fk-motion-duration-move) ease-out;
+/* Floats above the page, so it gets the overlay corner and the one shadow. */
+.fk-toast-region {
+  position: fixed; top: var(--fk-space-5); right: var(--fk-space-5); z-index: 30;
+  display: flex; flex-direction: column; gap: var(--fk-space-3);
+  width: min(360px, calc(100vw - 2 * var(--fk-space-5)));
+  pointer-events: none;
 }
-.fk-toast[data-on] { opacity: 1; transform: none; pointer-events: auto; transition-duration: 300ms; transition-timing-function: var(--fk-motion-easing-standard); }
-.fk-toast__action { all: unset; cursor: pointer; font-weight: var(--fk-font-weight-semibold); text-decoration: underline; border-radius: 4px; }
-.fk-toast__action:focus-visible { outline: var(--fk-focus-width) solid currentColor; outline-offset: var(--fk-focus-offset); }
-@media (prefers-reduced-motion: reduce) { .fk-toast { transition: none; } }
+.fk-toast {
+  display: flex; align-items: flex-start; gap: var(--fk-space-4);
+  padding: var(--fk-space-5); border: var(--fk-stroke-default) solid var(--fk-color-border-default); border-radius: var(--fk-radius-overlay);
+  background: var(--fk-color-bg-surface); color: var(--fk-color-text-default);
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.22);
+  font-family: var(--fk-font-family-sans);
+  pointer-events: auto;
+  animation: fk-toast-in 300ms var(--fk-motion-easing-standard);
+}
+@keyframes fk-toast-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .fk-toast { animation: none; } }
+
+/* Status shows as an icon on a soft tint, plus the words. */
+.fk-toast__mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--fk-radius-pill); color: var(--fk-color-text-muted); background: var(--fk-color-bg-default); }
+.fk-toast--info .fk-toast__mark { color: var(--fk-color-status-info-default); background: var(--fk-color-status-info-subtle); }
+.fk-toast--success .fk-toast__mark { color: var(--fk-color-status-success-default); background: var(--fk-color-status-success-subtle); }
+.fk-toast--warning .fk-toast__mark { color: var(--fk-color-status-warning-default); background: var(--fk-color-status-warning-subtle); }
+.fk-toast--danger .fk-toast__mark { color: var(--fk-color-status-danger-default); background: var(--fk-color-status-danger-subtle); }
+
+.fk-toast__body { flex: 1; min-width: 0; display: grid; gap: var(--fk-space-1); padding-top: var(--fk-space-1); }
+.fk-toast__title { margin: 0; font-size: var(--fk-type-label-size); line-height: var(--fk-type-label-line-height); font-weight: var(--fk-type-label-weight); }
+.fk-toast__message { margin: 0; color: var(--fk-color-text-muted); font-size: var(--fk-type-body-sm-size); line-height: var(--fk-type-body-sm-line-height); }
+.fk-toast__action { all: unset; justify-self: start; margin-top: var(--fk-space-1); cursor: pointer; border-radius: var(--fk-radius-mark);
+  color: var(--fk-color-accent-default); font-size: var(--fk-type-label-size); line-height: var(--fk-type-label-line-height); font-weight: var(--fk-type-label-weight); }
+.fk-toast__action:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fk-toast__close { all: unset; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--fk-radius-control); cursor: pointer; color: var(--fk-color-text-muted); }
+.fk-toast__close:hover { background: var(--fk-color-action-subtle-hover); color: var(--fk-color-text-default); }
+.fk-toast__action:focus-visible, .fk-toast__close:focus-visible { outline: var(--fk-focus-width) solid var(--fk-color-focus-ring); outline-offset: var(--fk-focus-offset); }

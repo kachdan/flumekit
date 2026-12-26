@@ -7,24 +7,44 @@
   },
   "props": [
     {
+      "name": "status",
+      "kind": "enum",
+      "code": "status",
+      "figma": "Status",
+      "values": {
+        "neutral": "Neutral",
+        "info": "Info",
+        "success": "Success",
+        "warning": "Warning",
+        "danger": "Danger"
+      },
+      "default": "neutral"
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "code": "title",
+      "figma": "Title"
+    },
+    {
       "name": "message",
       "kind": "text",
       "code": "message",
-      "figma": "Message"
+      "figma": "Message",
+      "toggle": "Show message",
+      "optional": true
     },
     {
       "name": "actionLabel",
       "kind": "text",
       "code": "actionLabel",
-      "figma": "Undo",
-      "values": {
-        "set": "Yes",
-        "unset": "No"
-      },
-      "notes": "Undo shows when an action label is passed"
+      "figma": "Action",
+      "toggle": "Show action",
+      "optional": true
     }
   ],
   "codeOnly": [
-    "onAction"
+    "onAction",
+    "onClose"
   ]
 }
