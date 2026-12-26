@@ -45,3 +45,7 @@ Storybook has an Inspect switch in the toolbar. Hover or tab to any part of a co
 
 `dist/token-map.json` is built from the tokens and the component CSS. Inspect mode and Token Sync both read it, so a Token Sync pull request lists the components it changes.
 
+
+## License
+
+Copyright 2026 Dan Kachula. All rights reserved. The code is public to read, not to reuse. See [LICENSE](LICENSE).
