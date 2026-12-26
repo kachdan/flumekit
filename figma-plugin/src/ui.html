@@ -34,6 +34,7 @@
   button:disabled { opacity: 0.5; cursor: default; }
   a { color: var(--accent); font-weight: 600; text-underline-offset: 2px; }
   .link { background: none; border: 0; padding: 0; height: auto; color: var(--accent); text-decoration: underline; }
+  ul.changes:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   ul.changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 260px; overflow: auto; }
   ul.changes li { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); display: grid; gap: 4px; }
   code { font: 11px/1.4 ui-monospace, monospace; word-break: break-all; }
@@ -82,7 +83,7 @@
   <!-- Components -->
   <section id="comps" hidden role="tabpanel" aria-labelledby="tabComps">
     <div style="display:grid;gap:4px"><h1 id="compTitle">Checking components</h1><p id="compSub">Each component's spec in the repo says which options it has, in Figma and in code.</p></div>
-    <ul class="changes" id="compList" aria-label="Component findings"></ul>
+    <ul class="changes" id="compList" aria-label="Component findings" tabindex="0"></ul>
     <p class="hint" id="compOk"></p>
     <label id="specTitleLabel" hidden>Pull request title<input id="specTitle" /></label>
     <div class="btns split"><button id="compRefresh">Check again</button><button id="specBtn" class="primary" hidden>Send to spec</button></div>
@@ -92,10 +93,10 @@
   <!-- Review -->
   <section id="review" hidden role="tabpanel" aria-labelledby="tabTokens">
     <div style="display:grid;gap:4px"><h1 id="reviewTitle">Comparing</h1><p id="reviewSub"></p></div>
-    <ul class="changes" id="changes" aria-label="Differences"></ul>
+    <ul class="changes" id="changes" aria-label="Differences" tabindex="0"></ul>
     <div class="group" id="newBox" hidden>
       <h2 id="newTitle"></h2><p class="hint">Not ticked unless you want them. Update Figma adds the ticked ones.</p>
-      <ul class="changes" id="newList" aria-label="In code only"></ul>
+      <ul class="changes" id="newList" aria-label="In code only" tabindex="0"></ul>
     </div>
     <details id="missingBox" hidden><summary id="missingSummary"></summary><p id="missing" style="margin-top:8px"></p></details>
     <details id="skipBox" hidden><summary id="skipSummary"></summary><p id="skipped" style="margin-top:8px"></p></details>
