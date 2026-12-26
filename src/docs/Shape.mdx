@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Corners and lines" />
+
+# Corners and lines
+
+## Corners follow the role, not the size
+
+| Role | Corner | Token | Used on |
+| --- | --- | --- | --- |
+| Mark | 2 | `--fk-radius-mark` | Badges, checkbox boxes, small marks |
+| Control | 6 | `--fk-radius-control` | Buttons, fields, anything you press or type in |
+| Container | 12 | `--fk-radius-container` | Cards, panels, tables |
+| Overlay | 16 | `--fk-radius-overlay` | Dialogs and menus that float above the page |
+| Pill | fully round | `--fk-radius-pill` | Switches, counts, avatars |
+
+A big button and a small button both get 6, because they are both controls. A corner inside another corner is the outer corner minus the gap between them, so nested shapes look parallel.
+
+## One line weight
+
+Every line is 1px, `--fk-stroke-default`. **2px only means something changed**: focus, selected or error, `--fk-stroke-state`. If a line is 2px and nothing changed, it is a bug.
+
+## Focus is never hidden
+
+Every component that takes focus shows the same ring: 2px violet, 2px gap from the edge (`--fk-focus-width`, `--fk-focus-offset`, `--fk-color-focus-ring`). It shows for keyboard focus only, so a mouse click doesn't leave a ring behind.
+
+## Do and don't
+
+- **Do** use the container corner on a card even when it is small.
+- **Don't** round a button more to make it feel friendlier. Use a different variant instead.
+- **Don't** remove the focus ring, restyle it, or hide it behind an overflow.
