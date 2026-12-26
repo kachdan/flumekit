@@ -7,7 +7,7 @@ export default defineMain({
   stories: [
     "../src/docs/Introduction.mdx",
     "../src/docs/Colors.mdx", "../src/docs/Type.mdx", "../src/docs/Spacing.mdx", "../src/docs/Shape.mdx", "../src/docs/Light.mdx", "../src/docs/Motion.mdx",
-    "../src/docs/Accessibility.mdx", "../src/docs/Writing.mdx",
+    "../src/docs/Accessibility.mdx", "../src/docs/Writing.mdx", "../src/docs/Voice.mdx",
     "../src/docs/PatternFilter.mdx", "../src/docs/PatternConfirm.mdx", "../src/docs/PatternForms.mdx", "../src/docs/PatternLoading.mdx",
     "../src/**/*.stories.@(ts|tsx)",
   ],

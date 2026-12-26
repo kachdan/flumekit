@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Voice and tone" />
+
+# Voice and tone
+
+FlumeKit's motto, quiet until it matters, is also how it talks. The interface stays calm and plain, and only raises its voice when someone has to act.
+
+## 3 traits
+
+| Trait | Means | Not |
+| --- | --- | --- |
+| **Calm** | Steady words, even when something broke. No exclamation points | Alarmed, cute, shouting |
+| **Plain** | Everyday words, the point first, one idea per sentence | Jargon, codes, "invalid", "failure" |
+| **Helpful** | Every problem comes with the next step | Blame, dead ends, "an error occurred" |
+
+## Tone rises with what's at stake
+
+The voice never changes. How much it says does.
+
+| What happened | How it sounds | Example |
+| --- | --- | --- |
+| Something worked | As short as it can be | Changes saved |
+| Something to know | One fact, one next step | Export started. We'll email you when the file is ready |
+| Something might go wrong | Say what and what you're doing about it | Connection unstable. Changes will sync when you're back online |
+| Something broke | What happened, then how to fix it | Couldn't save changes. Check your connection and try again |
+| Can't be undone | Name exactly what will happen | Delete project Atlas? This can't be undone |
+
+## Where each message goes
+
+| Message | Where | Words |
+| --- | --- | --- |
+| **Toast** | Top right, then goes away | A title of a few words, an optional line, one action. Success: past tense, "Alert assigned to you" |
+| **Page alert** | At the top of the area it's about, stays until fixed | What's wrong and the fix: "2 devices haven't checked in for 7 days. Review them" |
+| **Field error** | Under the field | How to fix it: "Enter an email like name@company.com" |
+| **Empty state** | Where the content would be | Why it's empty and what to do: "No alerts match. Clear a filter to see more" |
+| **Confirm dialog** | Center, before the action | The action and the thing in the title, the action word on the button |
+
+## Do and don't
+
+- **Do** start with what matters: "Couldn't save changes", not "We're sorry, but there was a problem".
+- **Do** use numerals and real names: "3 devices", "Alert 4821".
+- **Do** say "you" for the person and "we" only for the product doing something on its own, like sending an email.
+- **Don't** use please, sorry, oops or exclamation points.
+- **Don't** blame the person: "Invalid date" becomes "Enter a date like Mar 4".
+- **Don't** write "Are you sure?". Say what will happen.
+- **Don't** make a joke in an error. Nobody is in the mood.
