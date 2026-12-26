@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Bell, ShieldAlert, Monitor, Users, FileText, SlidersHorizontal, Search, Shield, Sun, Moon } from "lucide-react";
-import { NavItem, Button, SegmentedControl, Toast, Menu, Avatar } from "../../src";
+import { NavItem, Button, SegmentedControl, Toast, ToastRegion, Menu, Avatar } from "../../src";
 import { useStore } from "./store";
 import { NewIncident } from "./NewIncident";
 import { Overview } from "./screens/Overview";
@@ -131,8 +131,14 @@ export function App() {
           </div>}
           </div>
           <NewIncident open={creating} onClose={() => setCreating(false)} />
-          <Toast message={store.toast.message} actionLabel={store.toast.undo ? "Undo" : undefined}
-            onAction={() => { store.toast.undo?.(); store.notify("Undone"); }} />
+          <ToastRegion>
+            {store.toasts.map((t) => (
+              <Toast key={t.id} status={t.status} title={t.title} message={t.message}
+                actionLabel={t.undo ? "Undo" : undefined}
+                onAction={() => { store.dismiss(t.id); t.undo?.(); store.notify("Undone", undefined, { status: "neutral" }); }}
+                onClose={() => store.dismiss(t.id)} />
+            ))}
+          </ToastRegion>
           <p className="op-concept op-concept--foot">Concept product. The company, the people and the data are made up.</p>
         </main>
       </div>

@@ -346,7 +346,7 @@ svg { flex: none; }
   .op-card { min-width: 0; }
   .fk-table--stack td.op-w-sev, .fk-table--stack td.op-w-status { width: auto; }
   .op-panel__actions { flex-wrap: wrap; }
-  .fk-toast { left: var(--fk-space-3); right: var(--fk-space-3); bottom: var(--fk-space-3); }
+  .fk-toast-region { top: var(--fk-space-3); right: var(--fk-space-3); width: calc(100vw - 2 * var(--fk-space-3)); }
   .op-rowlink { display: inline-block; padding-block: 2px; min-height: 24px; }
   .op-card--flush { overflow: visible; }
   input[type="range"] { min-height: 24px; }

@@ -70,7 +70,7 @@ export function Reports() {
           { label: "Triage", value: 81, detail: "Median 18 min" }, { label: "Contain", value: 64, detail: "1 incident still open" }]} />
       </Dialog>
       <Dialog open={!!r} onClose={() => setOpen(null)} title={r?.title ?? ""} description={r ? `${r.meta} · ${r.state}` : undefined}
-        footer={<><Button variant="secondary" onClick={() => { notify(`${r?.title} is downloading`); }}>Download PDF</Button><Button onClick={() => setOpen(null)}>Done</Button></>}>
+        footer={<><Button variant="secondary" onClick={() => { notify(`${r?.title} is downloading`, undefined, { status: "info", message: "It lands in your downloads in a few seconds." }); }}>Download PDF</Button><Button onClick={() => setOpen(null)}>Done</Button></>}>
         <p className="op-muted">This report is part of the concept, so there's no file behind it.</p>
       </Dialog>
       <Dialog open={creating} onClose={() => { setCreating(false); setErr(""); }} title="Custom report" description="Pick a name. It runs every Monday."
