@@ -19,6 +19,8 @@ jobs:
         run: node figma-plugin/test-pull.mjs && node figma-plugin/test-apply.mjs && node figma-plugin/test-specs.mjs
       - name: Spec contract, code matches specs
         run: npm run specs && bash scripts/test-check-specs.sh
+      - name: Skill references match the code
+        run: npm run skill && git diff --exit-code -- skill/
       - name: Drift check, no raw colors in components
         run: npm run drift
       - run: npm run build-storybook

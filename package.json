@@ -14,7 +14,8 @@
     "build-outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite build --config vite.outpost.config.ts",
     "drift": "node scripts/check-drift.mjs",
     "specs": "node scripts/check-specs.mjs",
-    "a11y": "node scripts/check-a11y.mjs"
+    "a11y": "node scripts/check-a11y.mjs",
+    "skill": "node scripts/build-token-map.mjs && node scripts/build-skill.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

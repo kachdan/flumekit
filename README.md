@@ -46,6 +46,12 @@ Storybook has an Inspect switch in the toolbar. Hover or tab to any part of a co
 `dist/token-map.json` is built from the tokens and the component CSS. Inspect mode and Token Sync both read it, so a Token Sync pull request lists the components it changes.
 
 
+## The FlumeKit skill
+
+`skill/flumekit/` teaches AI coding tools to build with FlumeKit the way it was designed: the rules, when to use each component, the patterns, the writing and the checks to run before calling something done. Its reference files are generated from the stories, specs and tokens by `npm run skill`, and CI fails if they fall behind the code.
+
+To use it with Claude Code, copy the `skill/flumekit` folder into `.claude/skills/` in your project or `~/.claude/skills/` for every project.
+
 ## License
 
 Copyright 2026 Dan Kachula. All rights reserved. The code is public to read, not to reuse. See [LICENSE](LICENSE).
