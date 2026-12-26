@@ -13,7 +13,8 @@
     "outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite --config vite.outpost.config.ts",
     "build-outpost": "node scripts/build-css.mjs && node scripts/build-token-map.mjs && vite build --config vite.outpost.config.ts",
     "drift": "node scripts/check-drift.mjs",
-    "specs": "node scripts/check-specs.mjs"
+    "specs": "node scripts/check-specs.mjs",
+    "a11y": "node scripts/check-a11y.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -28,9 +29,12 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "4.14.1",
     "esbuild": "^0.28.2",
+    "playwright": "1.63.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "remark-gfm": "4.0.1",
     "storybook": "^11.1.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"

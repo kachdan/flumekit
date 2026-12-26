@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Patterns/Forms" />
+
+# Forms
+
+Short forms, in a page section or a dialog. Built from Text field, Checkbox, Switch, Segmented control and Button.
+
+## Layout
+
+- One column. People read down, not across.
+- 8 from label to field, 4 from field to hint, 24 between fields.
+- The main action at the end, left aligned with the fields on a page, right aligned in a dialog footer, 8 from Cancel.
+- All controls in a form use the same size, medium by default.
+
+## Choosing the control
+
+| The answer | Use |
+| --- | --- |
+| Short text, like a name or an email | Text field |
+| On or off that takes effect right away | Switch |
+| Yes or no that takes effect on Save | Checkbox |
+| One of 2 to 5 short options | Segmented control |
+| One of many options | A select, not in FlumeKit yet |
+
+## Errors
+
+- Check a field when people leave it, not while they type.
+- Say what happened and how to fix it, next to the field, with an icon so red is never the only signal.
+- On submit, move focus to the first field with an error.
+- Keep everything people typed. Never clear a form because one field was wrong.
+
+## Don't
+
+- Don't use the placeholder as the label.
+- Don't mark every field required. Fields are required by default, only the exceptions say (optional).
+- Don't disable the Save button until the form is valid. Let people press it and show what's missing.

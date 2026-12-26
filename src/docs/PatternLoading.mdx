@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Patterns/Loading and empty" />
+
+# Loading and empty
+
+## Loading
+
+| How long | Show |
+| --- | --- |
+| Under a few hundred milliseconds | Nothing. A flash of loading is worse than a short wait |
+| A moment, like switching pages | Skeletons in the shape of the real layout |
+| A long task with known progress | A progress bar that says what it's doing, not in FlumeKit yet |
+
+- Skeletons match what's coming: text lines, controls, cards, avatars. When the content arrives nothing moves.
+- The loading region says Loading once to screen readers. The skeletons themselves stay silent.
+- Keep what's already on screen while new data loads. Don't blank a table to refresh it.
+
+## Empty
+
+Every empty state says why it's empty and what to do next, in one line.
+
+| Why it's empty | Example |
+| --- | --- |
+| Filters hide everything | No alerts match. Clear a filter to see more |
+| Nothing yet | No incidents yet. They show up here when an alert is escalated |
+| All done | You're caught up. New alerts show up here |
+
+- Offer the action that fixes it as a button, like Clear filters.
+- Don't use an illustration where one line will do.

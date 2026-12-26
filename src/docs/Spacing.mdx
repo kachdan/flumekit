@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Spacing and size" />
+
+# Spacing and size
+
+Everything sits on a 4px grid. Fewer numbers get followed, so FlumeKit keeps the list short and gives the common cases one answer each.
+
+## The one number to remember
+
+**8 between buttons and controls, everywhere.** In a toolbar, in a dialog footer, between filter chips, between a field and the button beside it.
+
+## Inside a component
+
+| Gap | Token | Where |
+| --- | --- | --- |
+| 4 | `--fk-space-2` | Field to hint |
+| 8 | `--fk-space-3` | Label to field, between controls, icon to label, inside stat cards |
+| 12 | `--fk-space-4` | Side padding of small buttons |
+| 16 | `--fk-space-5` | Side padding of medium buttons, table cells, stat and incident cards, gaps inside dialogs |
+| 24 | `--fk-space-6` | Side padding of large buttons, padding inside dialogs |
+
+Components only use 4, 8, 12, 16 and 24. The larger steps, 32, 48 and 64, are for laying out a page, between sections.
+
+## Three heights
+
+| Size | Height | Token |
+| --- | --- | --- |
+| Small | 32 | `--fk-control-height-sm` |
+| Medium | 40 | `--fk-control-height-md` |
+| Large | 48 | `--fk-control-height-lg` |
+
+Buttons, text fields and the segmented control share these, so a field and its button always line up in a row. Medium is the default. Anything people tap is at least 24 by 24.
+
+## Do and don't
+
+- **Do** put 8 between a Cancel and a Save button.
+- **Do** pick the same size for every control in one row.
+- **Don't** mix 40 and 48 controls in the same toolbar.
+- **Don't** invent an in-between gap like 10 or 20. If 8 feels tight and 12 feels loose, the layout needs grouping, not a new number.

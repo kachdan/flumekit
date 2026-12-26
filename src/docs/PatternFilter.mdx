@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Patterns/Filter a table" />
+
+# Filter a table
+
+For a list of records longer than a screen, like alerts or devices. Built from Tabs, Filter panel, Table and Button.
+
+## The layout
+
+1. **Tabs on top** for the views people flip between all day, like Need you now, Open and Closed. Each tab shows its count.
+2. **Filter panel on the left** for the 2 or 3 fields people narrow by. Every option shows how many rows it would match.
+3. **Table on the right.** The most important column first, quiet rows muted so urgent ones stand out.
+4. **Actions in the toolbar**, right aligned, 8 apart. When rows are selected, the bulk actions take over the toolbar and say how many are selected.
+
+## How it behaves
+
+- Counts update with every pick, so a count is always what you'd get if you ticked it.
+- An option that would match 0 goes muted but stays, so the list never jumps.
+- Search and filters work together. Clearing filters never clears the search.
+- On phones the filter panel folds behind a Filters button that shows how many are active, and every row becomes a card with its title on top.
+
+## When not to use it
+
+- Under 10 rows, show the table with no filters.
+- One quick switch between views, use Tabs alone.
+
+See it working in [Outpost, Alerts](https://kachdan.com/outpost/#/alerts).

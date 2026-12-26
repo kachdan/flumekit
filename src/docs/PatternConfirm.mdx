@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Patterns/Confirm and undo" />
+
+# Confirm and undo
+
+Ask before an action only when it can't be taken back. Everything else happens right away and offers Undo.
+
+## Can it be undone?
+
+| The action | Do this | Built from |
+| --- | --- | --- |
+| Easy to undo, like resolve, assign or archive | Do it now, show a toast with Undo for 6 seconds | Toast |
+| Can't be undone, like delete or isolate a device | Ask first in a dialog that names exactly what happens | Dialog, Button danger |
+| Small and personal, like a filter or a sort | Just do it, no toast | |
+
+## The confirm dialog
+
+- **Title says the action and the thing:** Delete project Atlas?
+- **One line on what happens**, only if it isn't obvious: This can't be undone.
+- **Cancel first, the action second.** The action button repeats the action word, never OK.
+- **The danger button is flat** and never the default, so pressing Enter by habit is safe.
+
+## The undo toast
+
+- One short sentence in past tense: Alert resolved.
+- Undo stays for 6 seconds, then the toast leaves.
+- Undo puts everything back exactly as it was, including the row's place in the list.
+
+## Don't
+
+- Don't ask "Are you sure?" for something that has Undo. Two safety nets slow people down and teach them to click through.
+- Don't use a toast for an error people have to fix. Show it next to the field.

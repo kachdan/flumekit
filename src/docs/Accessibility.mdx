@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+Built in, not checked at the end. On every pull request, every story in this Storybook gets an automatic accessibility check in light and in dark, and the pull request can't merge if one breaks. The Accessibility panel under each story runs the same check while you work.
+
+## What every component already does
+
+- **Contrast.** Text passes 4.5 to 1, large text and control edges pass 3 to 1, in both modes.
+- **Keyboard.** Everything works without a mouse. Tabs and menus move with the arrow keys, Home and End. Dialogs keep focus inside and give it back when they close.
+- **Focus.** The same violet ring on every component, never hidden.
+- **Never color alone.** Severity has a word, errors have an icon, status has a shape.
+- **Screen readers.** Labels are always connected to their fields. Toasts are read out. Skeletons stay silent and the region says Loading once.
+
+## What you still have to do
+
+- **Name icon-only buttons and row checkboxes.** They have no visible text, so give them an aria-label that says what they act on, like "Select alert 4821".
+- **Write real labels.** Never use the placeholder as the label.
+- **Keep headings in order** on the page, one h1, no skipping levels.
+- **Check your own colors** if you ever step outside the tokens. The drift check will flag a raw color.
+
+## Inspect mode
+
+Turn on Inspect in the toolbar and hover or tab to any part of a component. It shows the tokens behind it, its contrast in light and dark, and what else changes if a token changes.

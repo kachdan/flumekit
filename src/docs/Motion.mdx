@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Motion explains a change. It never decorates.
+
+| What changes | Time | Token |
+| --- | --- | --- |
+| Color, like hover and pressed | 120ms | `--fk-motion-duration-color` |
+| Position and size, like a panel opening | 200ms | `--fk-motion-duration-move` |
+| Easing for both | quick start, soft landing | `--fk-motion-easing-standard` |
+
+Toasts come in at 300ms and leave at 200ms, coming in a little slower so people notice them.
+
+## Reduced motion
+
+When someone has reduced motion turned on, movement stops and only color changes stay. The skeleton's flow holds still. Nothing important ever lives only in an animation.
+
+## Do and don't
+
+- **Do** animate what changed, so the eye follows it: a row sliding into a new column, a panel opening from its button.
+- **Don't** animate on page load just to look alive.
+- **Don't** go over 300ms. Slow motion feels like waiting.
