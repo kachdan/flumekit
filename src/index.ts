@@ -38,5 +38,5 @@ export { Menu } from "./Menu";
 export type { MenuProps, MenuItem } from "./Menu";
 export { Dialog } from "./Dialog";
 export type { DialogProps } from "./Dialog";
-export { Toast } from "./Toast";
-export type { ToastProps } from "./Toast";
+export { Toast, ToastRegion } from "./Toast";
+export type { ToastProps, ToastStatus } from "./Toast";

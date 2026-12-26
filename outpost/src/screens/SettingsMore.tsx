@@ -48,7 +48,7 @@ export function IntegrationsSection() {
   const toggle = (id: string) => setList((l) => l.map((x) => {
     if (x.id !== id) return x;
     const on = !x.on;
-    notify(on ? `${x.name} connected` : `${x.name} disconnected`);
+    notify(on ? `${x.name} connected` : `${x.name} disconnected`, undefined, on ? { message: "Events start flowing in a minute." } : { status: "warning", message: "Outpost stops getting its events until you connect it again." });
     return { ...x, on, seen: on ? "Synced just now" : "Not connected" };
   }));
   return (
