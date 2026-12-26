@@ -42,5 +42,6 @@
   },
   "dependencies": {
     "lucide-react": "^1.96.0"
-  }
+  },
+  "license": "SEE LICENSE IN LICENSE"
 }
