@@ -250,12 +250,14 @@ Import everything from the package root: `import { Button, TextField } from "flu
 
 ## Toast
 
-**Why it exists.** To confirm that something happened, and offer a way back when it's easy to undo.
+**Why it exists.** To tell people something happened, or failed, without stopping them.
 
-**When to use.** After an action that changes data, like resolve, assign or isolate.
+**When to use.** An action finished or failed in the background, like a save, an export or an assignment. Offer Undo when it's easy to take back.
 
-**When not to use.** Errors people must fix, show them next to the field. Anything people need to read later.
+**When not to use.** People must decide first, use a Dialog. It must stay until fixed, show it next to what broke. Errors in a form go under the field.
 
-**Rules it follows.** Bottom right, read out by screen readers. One short sentence in past tense. Undo for 6 seconds, otherwise gone in 3.5. Comes in at 300ms, leaves at 200ms.
+**Rules it follows.** Top right inside a ToastRegion, 16 from the edges, newest on top, 8 apart, at most 3. Success and info leave after 5 seconds, 6 with Undo. Warning and danger stay until closed and are read out right away. Status is an icon on a soft tint plus the words, never color alone. Overlay corner and the one shadow, because it floats. Comes in at 300ms.
 
-**Toast options** (ToastProps): `message`: text; `actionLabel`: text. Also takes: `onAction`.
+**Voice.** A title of a few words, past tense for something done: Alert assigned to you. An optional second line with the detail or the next step. One action at most.
+
+**Toast options** (ToastProps): `status`: enum, neutral | info | success | warning | danger, default neutral; `title`: text; `message` (optional): text; `actionLabel` (optional): text. Also takes: `onAction`, `onClose`.
