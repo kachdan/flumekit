@@ -61,7 +61,7 @@ export function Identities() {
         </div>
         <div className="op-panel__actions">
           <Button variant="danger" disabled={main && sessions === 0} onClick={() => setConfirm(true)}>{main && sessions === 0 ? "Signed out" : "Sign out everywhere"}</Button>
-          <Button variant="secondary" onClick={() => notify(`Reset link sent to ${p.handle}`)}>Reset password</Button>
+          <Button variant="secondary" onClick={() => notify(`Reset link sent to ${p.handle}`, undefined, { message: "It works for 30 minutes." })}>Reset password</Button>
         </div>
       </aside>
       <Dialog open={confirm} onClose={() => setConfirm(false)} title={`Sign ${p.handle} out everywhere?`}

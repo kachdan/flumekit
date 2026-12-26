@@ -1,1 +1,765 @@
-[{"page":"Avatar","id":"52:769","name":"Avatar","type":"COMPONENT_SET","props":[{"key":"Initials#52:13","name":"Initials","type":"TEXT","default":"DR"},{"key":"Size","name":"Size","type":"VARIANT","default":"24","options":["24","32","48"]}]},{"page":"Badge","id":"34:50","name":"Severity badge","type":"COMPONENT_SET","props":[{"key":"Severity","name":"Severity","type":"VARIANT","default":"Critical","options":["Critical","High","Medium","Low"]}]},{"page":"Button","id":"21:104","name":"Button","type":"COMPONENT_SET","props":[{"key":"Label#21:0","name":"Label","type":"TEXT","default":"Button"},{"key":"Variant","name":"Variant","type":"VARIANT","default":"Primary","options":["Primary","Secondary","Ghost","Danger"]},{"key":"Size","name":"Size","type":"VARIANT","default":"SM","options":["SM","MD","LG"]},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Hover","Pressed","Focus","Disabled"]}]},{"page":"Checkbox","id":"46:26","name":"Checkbox","type":"COMPONENT_SET","props":[{"key":"Value","name":"Value","type":"VARIANT","default":"Unchecked","options":["Unchecked","Checked","Indeterminate"]},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Hover","Focus","Disabled","Error"]}]},{"page":"Checkbox","id":"46:87","name":"Checkbox field","type":"COMPONENT_SET","props":[{"key":"Label#46:0","name":"Label","type":"TEXT","default":"Notify me about Critical alerts"},{"key":"Description#46:6","name":"Description","type":"TEXT","default":"Sent to your phone, day or night."},{"key":"Show description#46:12","name":"Show description","type":"BOOLEAN","default":true},{"key":"Value","name":"Value","type":"VARIANT","default":"Unchecked","options":["Unchecked","Checked","Indeterminate"]},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Error","Disabled"]}]},{"page":"Dialog","id":"64:67","name":"Dialog","type":"COMPONENT_SET","props":[{"key":"Kind","name":"Kind","type":"VARIANT","default":"Create","options":["Create","Confirm"]}]},{"page":"Filter panel","id":"63:212","name":"Filter option","type":"COMPONENT_SET","props":[{"key":"Label#63:12","name":"Label","type":"TEXT","default":"Open"},{"key":"Count#63:15","name":"Count","type":"TEXT","default":"8"},{"key":"Value","name":"Value","type":"VARIANT","default":"Unchecked","options":["Unchecked","Checked"]}]},{"page":"Health strip","id":"63:81","name":"Health strip","type":"COMPONENT","props":[]},{"page":"Incident card","id":"52:886","name":"Incident card","type":"COMPONENT_SET","props":[{"key":"Title#52:32","name":"Title","type":"TEXT","default":"Credential stuffing on VPN gateway"},{"key":"ID#52:35","name":"ID","type":"TEXT","default":"INC-111"},{"key":"Scope#52:38","name":"Scope","type":"TEXT","default":"1 gateway · 212 accounts"},{"key":"When#52:41","name":"When","type":"TEXT","default":"Opened 22 min ago"},{"key":"Show owner#72:0","name":"Show owner","type":"BOOLEAN","default":true},{"key":"Show owner label#72:3","name":"Show owner label","type":"BOOLEAN","default":false},{"key":"Owner label#72:6","name":"Owner label","type":"TEXT","default":"Unassigned"},{"key":"State","name":"State","type":"VARIANT","default":"Open","options":["Open","Resolved"]}]},{"page":"Menu","id":"64:17","name":"Menu item","type":"COMPONENT_SET","props":[{"key":"Label#64:0","name":"Label","type":"TEXT","default":"Resolve"},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Hover","Checked","Danger","Disabled"]}]},{"page":"Meter","id":"52:790","name":"Meter","type":"COMPONENT_SET","props":[{"key":"Value","name":"Value","type":"VARIANT","default":"0","options":["10","60","100","0","20","30","40","50","70","80","90"]}]},{"page":"Nav item","id":"34:65","name":"Nav item","type":"COMPONENT_SET","props":[{"key":"Label#34:3","name":"Label","type":"TEXT","default":"Overview"},{"key":"Icon#35:0","name":"Icon","type":"INSTANCE_SWAP","default":"35:8"},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Active"]}]},{"page":"Segmented control","id":"63:42","name":"Segmented control","type":"COMPONENT_SET","props":[{"key":"Selected","name":"Selected","type":"VARIANT","default":"1h","options":["1h","1D","1W","1M"]}]},{"page":"Skeleton","id":"60:7","name":"Skeleton","type":"COMPONENT_SET","props":[{"key":"Shape","name":"Shape","type":"VARIANT","default":"Text","options":["Text","Control","Container","Circle"]}]},{"page":"Stat card","id":"34:66","name":"Stat card","type":"COMPONENT","props":[{"key":"Label#34:6","name":"Label","type":"TEXT","default":"Open alerts"},{"key":"Value#34:7","name":"Value","type":"TEXT","default":"128"},{"key":"Change#34:8","name":"Change","type":"TEXT","default":"12 more than yesterday"}]},{"page":"Status","id":"52:648","name":"Status","type":"COMPONENT_SET","props":[{"key":"Label#52:0","name":"Label","type":"TEXT","default":"Open"},{"key":"Tone","name":"Tone","type":"VARIANT","default":"Default","options":["Default","Active","Warning","Danger","Success","Muted"]},{"key":"Mark","name":"Mark","type":"VARIANT","default":"Ring","options":["Ring","Filled"]}]},{"page":"Step health","id":"63:135","name":"Step","type":"COMPONENT_SET","props":[{"key":"Label#63:0","name":"Label","type":"TEXT","default":"Triage"},{"key":"Value#63:4","name":"Value","type":"TEXT","default":"81%"},{"key":"Detail#63:8","name":"Detail","type":"TEXT","default":"Median 18 min"},{"key":"Tone","name":"Tone","type":"VARIANT","default":"Ok","options":["Ok","Warning","Danger"]}]},{"page":"Switch","id":"52:742","name":"Switch","type":"COMPONENT_SET","props":[{"key":"Value","name":"Value","type":"VARIANT","default":"Off","options":["Off","On"]},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Hover","Focus","Disabled"]}]},{"page":"Table","id":"52:936","name":"Table row","type":"COMPONENT_SET","props":[{"key":"Primary#52:44","name":"Primary","type":"TEXT","default":"Credential stuffing on VPN gateway"},{"key":"Secondary#52:50","name":"Secondary","type":"TEXT","default":"vpn-gw-01"},{"key":"Meta#52:56","name":"Meta","type":"TEXT","default":"2m"},{"key":"State","name":"State","type":"VARIANT","default":"Header","options":["Header","Default","Hover","Selected","Quiet"]}]},{"page":"Table","id":"72:1101","name":"Table cell","type":"COMPONENT_SET","props":[{"key":"Text#72:21","name":"Text","type":"TEXT","default":"Cell text"},{"key":"Secondary#72:27","name":"Secondary","type":"TEXT","default":"Detail"},{"key":"Type","name":"Type","type":"VARIANT","default":"Header","options":["Header","Text","Muted","Mono","Two line"]}]},{"page":"Tabs","id":"52:822","name":"Tab","type":"COMPONENT_SET","props":[{"key":"Label#52:17","name":"Label","type":"TEXT","default":"All"},{"key":"Count#52:22","name":"Count","type":"TEXT","default":"128"},{"key":"Show count#52:27","name":"Show count","type":"BOOLEAN","default":true},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Hover","Active","Focus"]}]},{"page":"Text field","id":"33:131","name":"Text field","type":"COMPONENT_SET","props":[{"key":"Label#33:0","name":"Label","type":"TEXT","default":"Email"},{"key":"Value#33:19","name":"Value","type":"TEXT","default":"name@example.com"},{"key":"Hint#33:38","name":"Hint","type":"TEXT","default":"Used for sign in only."},{"key":"Show hint#33:57","name":"Show hint","type":"BOOLEAN","default":true},{"key":"Error message#33:76","name":"Error message","type":"TEXT","default":"Enter an email address like name@example.com."},{"key":"Size","name":"Size","type":"VARIANT","default":"SM","options":["SM","MD","LG"]},{"key":"State","name":"State","type":"VARIANT","default":"Default","options":["Default","Hover","Focus","Filled","Error","Disabled"]}]},{"page":"Toast","id":"64:99","name":"Toast","type":"COMPONENT_SET","props":[{"key":"Message#64:6","name":"Message","type":"TEXT","default":"2 alerts resolved"},{"key":"Undo","name":"Undo","type":"VARIANT","default":"Yes","options":["Yes","No"]}]}]
+[
+ {
+  "page": "Avatar",
+  "id": "52:769",
+  "name": "Avatar",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Initials#52:13",
+    "name": "Initials",
+    "type": "TEXT",
+    "default": "DR"
+   },
+   {
+    "key": "Size",
+    "name": "Size",
+    "type": "VARIANT",
+    "default": "24",
+    "options": [
+     "24",
+     "32",
+     "48"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Badge",
+  "id": "34:50",
+  "name": "Severity badge",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Severity",
+    "name": "Severity",
+    "type": "VARIANT",
+    "default": "Critical",
+    "options": [
+     "Critical",
+     "High",
+     "Medium",
+     "Low"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Button",
+  "id": "21:104",
+  "name": "Button",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#21:0",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Button"
+   },
+   {
+    "key": "Variant",
+    "name": "Variant",
+    "type": "VARIANT",
+    "default": "Primary",
+    "options": [
+     "Primary",
+     "Secondary",
+     "Ghost",
+     "Danger"
+    ]
+   },
+   {
+    "key": "Size",
+    "name": "Size",
+    "type": "VARIANT",
+    "default": "SM",
+    "options": [
+     "SM",
+     "MD",
+     "LG"
+    ]
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Hover",
+     "Pressed",
+     "Focus",
+     "Disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Checkbox",
+  "id": "46:26",
+  "name": "Checkbox",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Value",
+    "name": "Value",
+    "type": "VARIANT",
+    "default": "Unchecked",
+    "options": [
+     "Unchecked",
+     "Checked",
+     "Indeterminate"
+    ]
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Hover",
+     "Focus",
+     "Disabled",
+     "Error"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Checkbox",
+  "id": "46:87",
+  "name": "Checkbox field",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#46:0",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Notify me about Critical alerts"
+   },
+   {
+    "key": "Description#46:6",
+    "name": "Description",
+    "type": "TEXT",
+    "default": "Sent to your phone, day or night."
+   },
+   {
+    "key": "Show description#46:12",
+    "name": "Show description",
+    "type": "BOOLEAN",
+    "default": true
+   },
+   {
+    "key": "Value",
+    "name": "Value",
+    "type": "VARIANT",
+    "default": "Unchecked",
+    "options": [
+     "Unchecked",
+     "Checked",
+     "Indeterminate"
+    ]
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Error",
+     "Disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Dialog",
+  "id": "64:67",
+  "name": "Dialog",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Kind",
+    "name": "Kind",
+    "type": "VARIANT",
+    "default": "Create",
+    "options": [
+     "Create",
+     "Confirm"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Filter panel",
+  "id": "63:212",
+  "name": "Filter option",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#63:12",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Open"
+   },
+   {
+    "key": "Count#63:15",
+    "name": "Count",
+    "type": "TEXT",
+    "default": "8"
+   },
+   {
+    "key": "Value",
+    "name": "Value",
+    "type": "VARIANT",
+    "default": "Unchecked",
+    "options": [
+     "Unchecked",
+     "Checked"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Health strip",
+  "id": "63:81",
+  "name": "Health strip",
+  "type": "COMPONENT",
+  "props": []
+ },
+ {
+  "page": "Incident card",
+  "id": "52:886",
+  "name": "Incident card",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Title#52:32",
+    "name": "Title",
+    "type": "TEXT",
+    "default": "Credential stuffing on VPN gateway"
+   },
+   {
+    "key": "ID#52:35",
+    "name": "ID",
+    "type": "TEXT",
+    "default": "INC-111"
+   },
+   {
+    "key": "Scope#52:38",
+    "name": "Scope",
+    "type": "TEXT",
+    "default": "1 gateway \u00b7 212 accounts"
+   },
+   {
+    "key": "When#52:41",
+    "name": "When",
+    "type": "TEXT",
+    "default": "Opened 22 min ago"
+   },
+   {
+    "key": "Show owner#72:0",
+    "name": "Show owner",
+    "type": "BOOLEAN",
+    "default": true
+   },
+   {
+    "key": "Show owner label#72:3",
+    "name": "Show owner label",
+    "type": "BOOLEAN",
+    "default": false
+   },
+   {
+    "key": "Owner label#72:6",
+    "name": "Owner label",
+    "type": "TEXT",
+    "default": "Unassigned"
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Open",
+    "options": [
+     "Open",
+     "Resolved"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Menu",
+  "id": "64:17",
+  "name": "Menu item",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#64:0",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Resolve"
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Hover",
+     "Checked",
+     "Danger",
+     "Disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Meter",
+  "id": "52:790",
+  "name": "Meter",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Value",
+    "name": "Value",
+    "type": "VARIANT",
+    "default": "0",
+    "options": [
+     "10",
+     "60",
+     "100",
+     "0",
+     "20",
+     "30",
+     "40",
+     "50",
+     "70",
+     "80",
+     "90"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Nav item",
+  "id": "34:65",
+  "name": "Nav item",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#34:3",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Overview"
+   },
+   {
+    "key": "Icon#35:0",
+    "name": "Icon",
+    "type": "INSTANCE_SWAP",
+    "default": "35:8"
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Active"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Segmented control",
+  "id": "63:42",
+  "name": "Segmented control",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Selected",
+    "name": "Selected",
+    "type": "VARIANT",
+    "default": "1h",
+    "options": [
+     "1h",
+     "1D",
+     "1W",
+     "1M"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Skeleton",
+  "id": "60:7",
+  "name": "Skeleton",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Shape",
+    "name": "Shape",
+    "type": "VARIANT",
+    "default": "Text",
+    "options": [
+     "Text",
+     "Control",
+     "Container",
+     "Circle"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Stat card",
+  "id": "34:66",
+  "name": "Stat card",
+  "type": "COMPONENT",
+  "props": [
+   {
+    "key": "Label#34:6",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Open alerts"
+   },
+   {
+    "key": "Value#34:7",
+    "name": "Value",
+    "type": "TEXT",
+    "default": "128"
+   },
+   {
+    "key": "Change#34:8",
+    "name": "Change",
+    "type": "TEXT",
+    "default": "12 more than yesterday"
+   }
+  ]
+ },
+ {
+  "page": "Status",
+  "id": "52:648",
+  "name": "Status",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#52:0",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Open"
+   },
+   {
+    "key": "Tone",
+    "name": "Tone",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Active",
+     "Warning",
+     "Danger",
+     "Success",
+     "Muted"
+    ]
+   },
+   {
+    "key": "Mark",
+    "name": "Mark",
+    "type": "VARIANT",
+    "default": "Ring",
+    "options": [
+     "Ring",
+     "Filled"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Step health",
+  "id": "63:135",
+  "name": "Step",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#63:0",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Triage"
+   },
+   {
+    "key": "Value#63:4",
+    "name": "Value",
+    "type": "TEXT",
+    "default": "81%"
+   },
+   {
+    "key": "Detail#63:8",
+    "name": "Detail",
+    "type": "TEXT",
+    "default": "Median 18 min"
+   },
+   {
+    "key": "Tone",
+    "name": "Tone",
+    "type": "VARIANT",
+    "default": "Ok",
+    "options": [
+     "Ok",
+     "Warning",
+     "Danger"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Switch",
+  "id": "52:742",
+  "name": "Switch",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Value",
+    "name": "Value",
+    "type": "VARIANT",
+    "default": "Off",
+    "options": [
+     "Off",
+     "On"
+    ]
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Hover",
+     "Focus",
+     "Disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Table",
+  "id": "52:936",
+  "name": "Table row",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Primary#52:44",
+    "name": "Primary",
+    "type": "TEXT",
+    "default": "Credential stuffing on VPN gateway"
+   },
+   {
+    "key": "Secondary#52:50",
+    "name": "Secondary",
+    "type": "TEXT",
+    "default": "vpn-gw-01"
+   },
+   {
+    "key": "Meta#52:56",
+    "name": "Meta",
+    "type": "TEXT",
+    "default": "2m"
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Header",
+    "options": [
+     "Header",
+     "Default",
+     "Hover",
+     "Selected",
+     "Quiet"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Table",
+  "id": "72:1101",
+  "name": "Table cell",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Text#72:21",
+    "name": "Text",
+    "type": "TEXT",
+    "default": "Cell text"
+   },
+   {
+    "key": "Secondary#72:27",
+    "name": "Secondary",
+    "type": "TEXT",
+    "default": "Detail"
+   },
+   {
+    "key": "Type",
+    "name": "Type",
+    "type": "VARIANT",
+    "default": "Header",
+    "options": [
+     "Header",
+     "Text",
+     "Muted",
+     "Mono",
+     "Two line"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Tabs",
+  "id": "52:822",
+  "name": "Tab",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#52:17",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "All"
+   },
+   {
+    "key": "Count#52:22",
+    "name": "Count",
+    "type": "TEXT",
+    "default": "128"
+   },
+   {
+    "key": "Show count#52:27",
+    "name": "Show count",
+    "type": "BOOLEAN",
+    "default": true
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Hover",
+     "Active",
+     "Focus"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Text field",
+  "id": "33:131",
+  "name": "Text field",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Label#33:0",
+    "name": "Label",
+    "type": "TEXT",
+    "default": "Email"
+   },
+   {
+    "key": "Value#33:19",
+    "name": "Value",
+    "type": "TEXT",
+    "default": "name@example.com"
+   },
+   {
+    "key": "Hint#33:38",
+    "name": "Hint",
+    "type": "TEXT",
+    "default": "Used for sign in only."
+   },
+   {
+    "key": "Show hint#33:57",
+    "name": "Show hint",
+    "type": "BOOLEAN",
+    "default": true
+   },
+   {
+    "key": "Error message#33:76",
+    "name": "Error message",
+    "type": "TEXT",
+    "default": "Enter an email address like name@example.com."
+   },
+   {
+    "key": "Size",
+    "name": "Size",
+    "type": "VARIANT",
+    "default": "SM",
+    "options": [
+     "SM",
+     "MD",
+     "LG"
+    ]
+   },
+   {
+    "key": "State",
+    "name": "State",
+    "type": "VARIANT",
+    "default": "Default",
+    "options": [
+     "Default",
+     "Hover",
+     "Focus",
+     "Filled",
+     "Error",
+     "Disabled"
+    ]
+   }
+  ]
+ },
+ {
+  "page": "Toast",
+  "id": "101:101",
+  "name": "Toast",
+  "type": "COMPONENT_SET",
+  "props": [
+   {
+    "key": "Title#101:0",
+    "name": "Title",
+    "type": "TEXT"
+   },
+   {
+    "key": "Message#101:6",
+    "name": "Message",
+    "type": "TEXT"
+   },
+   {
+    "key": "Show message#101:12",
+    "name": "Show message",
+    "type": "BOOLEAN"
+   },
+   {
+    "key": "Action#101:18",
+    "name": "Action",
+    "type": "TEXT"
+   },
+   {
+    "key": "Show action#101:24",
+    "name": "Show action",
+    "type": "BOOLEAN"
+   },
+   {
+    "key": "Status",
+    "name": "Status",
+    "type": "VARIANT",
+    "options": [
+     "Neutral",
+     "Info",
+     "Success",
+     "Warning",
+     "Danger"
+    ]
+   }
+  ]
+ }
+]

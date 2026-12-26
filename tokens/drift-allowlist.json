@@ -1,9 +1,30 @@
 {
   "note": "Raw colors that are allowed on purpose. Each one is a candidate for a future elevation token tier.",
   "allow": [
-    { "file": "dialog.css", "match": "rgb(0 0 0 / 0.45)", "reason": "Dialog shadow. Shadows have no token tier yet." },
-    { "file": "dialog.css", "match": "rgb(5 8 20 / 0.55)", "reason": "Backdrop behind a dialog. Same in light and dark, needs a scrim token." },
-    { "file": "menu.css", "match": "rgb(0 0 0 / 0.35)", "reason": "Menu shadow. Shadows have no token tier yet." },
-    { "file": "meter.css", "match": "rgb(255 255 255 / 0.28)", "reason": "Shine on the meter bar, a light effect that sits on top of the scale gradient." }
+    {
+      "file": "dialog.css",
+      "match": "rgb(0 0 0 / 0.45)",
+      "reason": "Dialog shadow. Shadows have no token tier yet."
+    },
+    {
+      "file": "dialog.css",
+      "match": "rgb(5 8 20 / 0.55)",
+      "reason": "Backdrop behind a dialog. Same in light and dark, needs a scrim token."
+    },
+    {
+      "file": "menu.css",
+      "match": "rgb(0 0 0 / 0.35)",
+      "reason": "Menu shadow. Shadows have no token tier yet."
+    },
+    {
+      "file": "meter.css",
+      "match": "rgb(255 255 255 / 0.28)",
+      "reason": "Shine on the meter bar, a light effect that sits on top of the scale gradient."
+    },
+    {
+      "file": "toast.css",
+      "match": "rgb(0 0 0 / 0.22)",
+      "reason": "Toast shadow. Shadows have no token tier yet."
+    }
   ]
 }
