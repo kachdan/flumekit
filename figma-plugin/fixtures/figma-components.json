@@ -199,6 +199,16 @@
      "SM",
      "MD"
     ]
+   },
+   {
+    "key": "Actions",
+    "name": "Actions",
+    "type": "VARIANT",
+    "default": "Row",
+    "options": [
+     "Row",
+     "Stacked"
+    ]
    }
   ]
  },

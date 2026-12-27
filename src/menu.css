@@ -8,6 +8,7 @@
   box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
   animation: fk-menu-in var(--fk-motion-duration-move) var(--fk-motion-easing-standard);
 }
+.fk-menu__list--up { top: auto; bottom: calc(100% + var(--fk-space-2)); }
 .fk-menu--start .fk-menu__list { left: 0; }
 .fk-menu--end .fk-menu__list { right: 0; }
 .fk-menu__item {

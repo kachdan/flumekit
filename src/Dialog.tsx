@@ -11,13 +11,15 @@ export interface DialogProps {
   /** Buttons, the main action last. */
   footer?: React.ReactNode;
   size?: "sm" | "md";
+  /** Row keeps the buttons side by side. Stacked makes them full width, main action on top. On phones they always stack. */
+  actions?: "row" | "stacked";
 }
 
 /**
  * A modal for one focused task, like creating something or confirming a destructive action.
  * Built on the native dialog element, so focus stays inside, Escape closes, and focus returns to what opened it.
  */
-export function Dialog({ open, onClose, title, description, children, footer, size = "sm" }: DialogProps) {
+export function Dialog({ open, onClose, title, description, children, footer, size = "sm", actions = "row" }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId(); const descId = useId();
   useEffect(() => {
@@ -26,7 +28,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} className={`fk-dialog fk-dialog--${size}`} aria-labelledby={titleId} aria-describedby={description ? descId : undefined}
+    <dialog ref={ref} className={`fk-dialog fk-dialog--${size} fk-dialog--${actions}`} aria-labelledby={titleId} aria-describedby={description ? descId : undefined}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       <div className="fk-dialog__panel">

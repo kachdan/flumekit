@@ -64,9 +64,9 @@ Import everything from the package root: `import { Button, TextField } from "flu
 
 **When not to use.** Long forms or anything people compare against the page, use a page or a side panel.
 
-**Rules it follows.** Built on the native dialog element: focus stays inside, Escape and a click outside close it, focus returns to what opened it. Corner 16, the overlay radius. The confirming button repeats the action word, never OK. A destructive confirm uses the flat danger button.
+**Rules it follows.** Built on the native dialog element: focus stays inside, Escape and a click outside close it, focus returns to what opened it. Corner 16, the overlay radius. The confirming button repeats the action word, never OK. A destructive confirm uses the flat danger button. Buttons sit side by side, and stack full width on phones and in small confirms.
 
-**Dialog options** (DialogProps): `size`: enum, sm | md. Also takes: `open`, `onClose`, `title`, `description`, `children`, `footer`.
+**Dialog options** (DialogProps): `size`: enum, sm | md; `actions`: enum, row | stacked. Also takes: `open`, `onClose`, `title`, `description`, `children`, `footer`.
 
 ## Filter panel
 
