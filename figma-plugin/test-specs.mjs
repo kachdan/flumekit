@@ -14,7 +14,10 @@ const ok = (c, m) => { console.log((c ? "pass  " : "FAIL  ") + m); if (!c) fail+
 const all = specs.flatMap((s) => checkFigma(s, comps.get(s.figma)));
 console.log("Today's findings:\n  " + all.map((x) => `${x.component} / ${x.prop}: ${x.issue} [${x.fix}]`).join("\n  "));
 ok(all.some((x) => x.component === "Button" && x.prop === "icon" && x.fix === "add-slot"), "Button icon gap found, and Token Sync can add it");
-ok(all.some((x) => x.component === "Nav item" && x.prop === "count"), "Nav item count gap found");
+ok(!all.some((x) => ["Nav item", "Stat card", "Dialog", "Segmented control"].includes(x.component)), "the 4 gaps drawn in Figma on Dec 27 are closed");
+const nav = JSON.parse(JSON.stringify(comps.get("Nav item")));
+nav.props = nav.props.filter((p) => p.name !== "Count" && p.name !== "Show count");
+ok(checkFigma(specs.find((s) => s.component === "Nav item"), nav).some((x) => x.prop === "count"), "a missing count is still caught");
 ok(!all.some((x) => x.component === "Badge" || x.component === "Status" || x.component === "Tab"), "components that match report nothing");
 
 // Designer adds Show icon and Icon to the Button in Figma: no gap left, spec unchanged.

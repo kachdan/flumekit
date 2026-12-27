@@ -189,6 +189,16 @@
      "Create",
      "Confirm"
     ]
+   },
+   {
+    "key": "Size",
+    "name": "Size",
+    "type": "VARIANT",
+    "default": "SM",
+    "options": [
+     "SM",
+     "MD"
+    ]
    }
   ]
  },
@@ -370,6 +380,18 @@
      "Default",
      "Active"
     ]
+   },
+   {
+    "key": "Count#110:0",
+    "name": "Count",
+    "type": "TEXT",
+    "default": "7"
+   },
+   {
+    "key": "Show count#110:3",
+    "name": "Show count",
+    "type": "BOOLEAN",
+    "default": false
    }
   ]
  },
@@ -389,6 +411,16 @@
      "1D",
      "1W",
      "1M"
+    ]
+   },
+   {
+    "key": "Size",
+    "name": "Size",
+    "type": "VARIANT",
+    "default": "SM",
+    "options": [
+     "SM",
+     "MD"
     ]
    }
   ]
@@ -415,9 +447,9 @@
  },
  {
   "page": "Stat card",
-  "id": "34:66",
+  "id": "115:13",
   "name": "Stat card",
-  "type": "COMPONENT",
+  "type": "COMPONENT_SET",
   "props": [
    {
     "key": "Label#34:6",
@@ -436,6 +468,17 @@
     "name": "Change",
     "type": "TEXT",
     "default": "12 more than yesterday"
+   },
+   {
+    "key": "Tone",
+    "name": "Tone",
+    "type": "VARIANT",
+    "default": "Neutral",
+    "options": [
+     "Neutral",
+     "Danger",
+     "Success"
+    ]
    }
   ]
  },
