@@ -15,7 +15,7 @@ function Create() {
 function Confirm() {
   const [open, setOpen] = useState(false);
   return <><Button variant="danger" onClick={() => setOpen(true)}>Sign out everywhere</Button>
-    <Dialog open={open} onClose={() => setOpen(false)} title="Sign j.ortiz out everywhere?" description="Every open session ends now. They sign in again with two step sign in."
+    <Dialog open={open} onClose={() => setOpen(false)} title="Sign j.ortiz out everywhere?" actions="stacked" description="Every open session ends now. They sign in again with two step sign in."
       footer={<><Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button><Button variant="danger" onClick={() => setOpen(false)}>Sign out everywhere</Button></>} /></>;
 }
 
@@ -29,7 +29,7 @@ const meta = preview.meta({
     "",
     "**When not to use.** Long forms or anything people compare against the page, use a page or a side panel.",
     "",
-    "**Rules it follows.** Built on the native dialog element: focus stays inside, Escape and a click outside close it, focus returns to what opened it. Corner 16, the overlay radius. The confirming button repeats the action word, never OK. A destructive confirm uses the flat danger button.",
+    "**Rules it follows.** Built on the native dialog element: focus stays inside, Escape and a click outside close it, focus returns to what opened it. Corner 16, the overlay radius. The confirming button repeats the action word, never OK. A destructive confirm uses the flat danger button. Buttons sit side by side, and stack full width on phones and in small confirms.",
   ].join("\n") } } },
 });
 export const CreateSomething = meta.story({ name: "Create", render: () => <Create /> });

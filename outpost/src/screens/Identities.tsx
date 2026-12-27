@@ -64,7 +64,7 @@ export function Identities() {
           <Button variant="secondary" onClick={() => notify(`Reset link sent to ${p.handle}`, undefined, { message: "It works for 30 minutes." })}>Reset password</Button>
         </div>
       </aside>
-      <Dialog open={confirm} onClose={() => setConfirm(false)} title={`Sign ${p.handle} out everywhere?`}
+      <Dialog open={confirm} onClose={() => setConfirm(false)} title={`Sign ${p.handle} out everywhere?`} actions="stacked"
         description="Every open session ends now. They sign in again with two step sign in."
         footer={<><Button variant="secondary" onClick={() => setConfirm(false)}>Cancel</Button>
           <Button variant="danger" onClick={() => { const before = sessions; if (main) setSessions(0); setConfirm(false); notify(`${p.handle} signed out of every session`, main ? () => setSessions(before) : undefined); }}>Sign out everywhere</Button></>} />

@@ -15,6 +15,16 @@
         "sm": "SM",
         "md": "MD"
       }
+    },
+    {
+      "name": "actions",
+      "kind": "enum",
+      "code": "actions",
+      "figma": "Actions",
+      "values": {
+        "row": "Row",
+        "stacked": "Stacked"
+      }
     }
   ],
   "figmaOnly": [
