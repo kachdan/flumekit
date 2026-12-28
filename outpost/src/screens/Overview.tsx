@@ -1,74 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Play, Pause, Sparkles, X } from "lucide-react";
-import { Badge, Button, HealthStrip, Menu, Status, Table, TableRow, Tabs } from "../../../src";
+import { Badge, Button, Menu, Status, Table, TableRow, Tabs } from "../../../src";
 import { statusTone, timeline } from "../data";
 import { matches, useStore } from "../store";
-
-const stages = [
-  { n: "1,912", label: "Raw events", tone: "raw" },
-  { n: "128", label: "Alerts after grouping", tone: "grouped" },
-  { n: "24", label: "Worth a look", tone: "look" },
-  { n: "7", label: "Need you now", tone: "now" },
-];
-
-/** The flume: a channel that narrows from everything that happened to what needs a person. */
-function Flume() {
-  // Drawn at the real pixel width so corners never stretch on wide screens.
-  const wrap = useRef<HTMLDivElement>(null);
-  const [W, setW] = useState(1000);
-  useEffect(() => {
-    const el = wrap.current; if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.max(320, Math.round(e.contentRect.width))));
-    ro.observe(el); return () => ro.disconnect();
-  }, []);
-  const H = 124, cy = 62;
-  const h = [124, 72, 38, 18];
-  const w = W * 0.175, gap = (W - 4 * w) / 3;
-  const x = [0, 1, 2, 3].map((i) => i * (w + gap));
-  const fills = ["var(--op-flume-raw)", "var(--op-flume-grouped)", "var(--op-flume-look)", "var(--op-flume-now)"];
-  // Only the outer ends are rounded. Where a band meets a stage, both are square, so nothing notches.
-  const stage = (i: number) => {
-    const x0 = x[i], x1 = x[i] + w, t = cy - h[i] / 2, bt = cy + h[i] / 2;
-    const rl = i === 0 ? 2 : 0, rr = i === 3 ? 4 : 0;
-    return `M${x0 + rl} ${t} H${x1 - rr} Q${x1} ${t} ${x1} ${t + rr} V${bt - rr} Q${x1} ${bt} ${x1 - rr} ${bt} H${x0 + rl} Q${x0} ${bt} ${x0} ${bt - rl} V${t + rl} Q${x0} ${t} ${x0 + rl} ${t} Z`;
-  };
-  const band = (i: number) => {
-    const x0 = x[i] + w, x1 = x[i + 1], m = (x0 + x1) / 2, a = h[i] / 2, b = h[i + 1] / 2;
-    return `M${x0} ${cy - a} C${m} ${cy - a} ${m} ${cy - b} ${x1} ${cy - b} L${x1} ${cy + b} C${m} ${cy + b} ${m} ${cy + a} ${x0} ${cy + a} Z`;
-  };
-  return (
-    <div ref={wrap} className="op-flume-wrap">
-      <svg className="op-flume" viewBox={`0 0 ${W} ${H}`} role="img"
-        aria-label="1,912 raw events narrow to 128 alerts after grouping, 24 worth a look, and 7 that need you now">
-        <defs>
-          {[0, 1, 2].map((i) => (
-            <linearGradient key={i} id={`op-c${i}`} x1="0" x2="1">
-              <stop offset="0" style={{ stopColor: fills[i], stopOpacity: 0.55 }} />
-              <stop offset="1" style={{ stopColor: fills[i + 1], stopOpacity: 0.55 }} />
-            </linearGradient>
-          ))}
-          <linearGradient id="op-sheen" x1="0" x2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#fff" stopOpacity="0.16" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <clipPath id="op-flume-bands">{[0, 1, 2].map((i) => <path key={i} d={band(i)} />)}</clipPath>
-          <clipPath id="op-flume-draw"><rect className="op-flume__reveal" x="0" y="0" width={W} height={H} /></clipPath>
-          <filter id="op-glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10" /></filter>
-        </defs>
-        <g clipPath="url(#op-flume-draw)">
-          {[0, 1, 2].map((i) => <path key={i} fill={`url(#op-c${i})`} d={band(i)} />)}
-          {/* The water moving through the channel: a slow sheen inside the bands only. */}
-          <g clipPath="url(#op-flume-bands)">
-            <rect className="op-flume__sheen" x={-W * 0.3} y="0" width={W * 0.3} height={H} fill="url(#op-sheen)" style={{ ["--op-w" as string]: `${W * 1.3}px` }} />
-          </g>
-          <rect className="op-flume__glow" x={x[3]} y={cy - 9} width={w} height={18} rx="4" fill={fills[3]} filter="url(#op-glow)" />
-          {h.map((_, i) => <path key={i} d={stage(i)} fill={fills[i]} />)}
-        </g>
-      </svg>
-    </div>
-  );
-}
+import { WaterLevel, hourOf } from "../WaterLevel";
 
 function Replay() {
   const [p, setP] = useState(1);
@@ -122,13 +57,18 @@ function Replay() {
 export function Overview() {
   const { alerts, setAlerts, devices, setDevices, query, notify, go } = useStore();
   const [views, setViews] = useState<string[]>(["now", "look"]);
-  const [statuses, setStatuses] = useState<string[]>(["Open", "Investigating"]);
+  const [statuses, setStatuses] = useState<string[]>(["Open", "Investigating", "Resolved"]);
   const [sources, setSources] = useState<string[]>([]);
   const [selId, setSelId] = useState("4821");
   const [tab, setTab] = useState("overview");
+  // The chart and the table point at each other: an hour lights up its alerts, an alert lights up its hour.
+  const [hour, setHour] = useState<number | null>(null);
+  const [landed, setLanded] = useState<boolean[] | null>(null);
   const sevOf = (sev: string) => (sev === "critical" ? "now" : sev === "high" || sev === "medium" ? "look" : "quiet");
   const rows = alerts.filter((a) => views.includes(sevOf(a.severity)) && statuses.includes(a.status)
     && (!sources.length || sources.includes(a.source)) && matches(query, a.title, a.target, a.source));
+  const seenKey = rows.map((r) => r.seen).join();
+  const alertHours = useMemo(() => (seenKey ? seenKey.split(",").map(hourOf) : []), [seenKey]);
   const sel = Math.max(0, rows.findIndex((r) => r.id === selId));
   const a = rows[sel];
   const main = a?.id === "4821";
@@ -148,29 +88,7 @@ export function Overview() {
   return (
     <div className="op-grid op-grid--overview">
       <div className="op-col">
-        <section className="op-card op-flume-card" aria-labelledby="flume-h">
-          <div className="op-flume-card__head">
-            <div>
-              <h2 id="flume-h" className="op-h2">1 in 273 events needs a person</h2>
-              <p className="op-muted">Outpost groups and clears the rest, so tonight you only look at 7.</p>
-            </div>
-            <p className="op-muted op-small">Time to respond 18 min · 4 faster than last week</p>
-          </div>
-          <Flume />
-          <dl className="op-stages">
-            {stages.map((s) => (
-              <div key={s.label} className={`op-stage op-stage--${s.tone}`}><dt>{s.label}</dt><dd>{s.n}</dd></div>
-            ))}
-          </dl>
-          <HealthStrip start="24 h ago" end="Now" summary="Quiet until the last hour: 2 critical and 3 high alerts."
-            marks={[
-              { at: 0.964, label: "High, mass download from shared drive, 52 min ago", tone: "warning" },
-              { at: 0.978, label: "High, admin role added outside change window, 31 min ago", tone: "warning" },
-              { at: 0.99, label: "High, impossible travel sign in, 14 min ago", tone: "warning" },
-              { at: 0.994, label: "Critical, ransomware behavior on a finance laptop, 9 min ago" },
-              { at: 0.999, label: "Critical, credential stuffing on VPN gateway, 2 min ago" },
-            ]} />
-        </section>
+        <WaterLevel hour={hour} onHour={setHour} alertHours={alertHours} onLanded={setLanded} />
 
         <section className="op-card op-card--flush" aria-label="Alerts that need a person">
           <div className="op-filters">
@@ -195,7 +113,9 @@ export function Overview() {
               <thead><tr><th scope="col">Severity</th><th scope="col">Alert</th><th scope="col">Device or person</th><th scope="col">Status</th><th scope="col">Seen</th></tr></thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <TableRow key={r.id} state={i === sel ? "selected" : r.severity === "medium" || r.severity === "low" ? "quiet" : "default"}>
+                  <TableRow key={r.id} data-linked={hour === hourOf(r.seen) || undefined} data-waiting={(landed && landed[i] === false) || undefined}
+                    onMouseEnter={() => setHour(hourOf(r.seen))} onMouseLeave={() => setHour(null)}
+                    state={i === sel ? "selected" : r.severity === "medium" || r.severity === "low" ? "quiet" : "default"}>
                     <td className="op-w-sev"><Badge severity={r.severity} /></td>
                     <td className="fk-table__primary"><button type="button" className="op-rowlink" aria-current={i === sel || undefined} onClick={() => { setSelId(r.id); setTab("overview");
                       // On phones the details sit under the list, so bring them into view.
@@ -209,7 +129,7 @@ export function Overview() {
             </Table>
           ) : (
             <div className="op-empty"><p>No alerts match these filters.</p>
-              <Button variant="secondary" size="sm" onClick={() => { setViews(["now", "look"]); setStatuses(["Open", "Investigating"]); setSources([]); }}>Reset filters</Button></div>
+              <Button variant="secondary" size="sm" onClick={() => { setViews(["now", "look"]); setStatuses(["Open", "Investigating", "Resolved"]); setSources([]); }}>Reset filters</Button></div>
           )}
         </section>
       </div>
