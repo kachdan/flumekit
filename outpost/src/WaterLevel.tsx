@@ -97,11 +97,6 @@ export function WaterLevel({ hour, onHour, alertHours, onLanded }: Props) {
     put(get("tint"), { x: tintX, width: W - tintX, opacity: live * breath * 0.55 });
     put(get("tint-line"), { d: `M${near.join("L")}`, opacity: live });
 
-    root.querySelectorAll("[data-drop]").forEach((drop, i) => {
-      const a = s - 0.02 * i, v = 95 + ((i * 53) % 70), y = BASE - 64 * SCALE - v * a * 2.1 + 330 * a * a;
-      put(drop, { cx: nowX + (i - 4) * 11 * (1 + a * 2.2), cy: y, opacity: a > 0 && a < 1.4 && y < BASE - 60 * SCALE ? 0.9 : 0 });
-    });
-
     put(get("base"), { x2: W });
     put(get("axis-noon"), { x: noonX }); put(get("axis-now"), { x: W });
     put(get("usual"), { opacity: rise });
@@ -200,7 +195,6 @@ export function WaterLevel({ hour, onHour, alertHours, onLanded }: Props) {
             <rect data-part="tint" y="0" height={BASE} fill="url(#op-tint)" clipPath="url(#op-water-clip)" />
             <path data-part="tint-line" fill="none" stroke="url(#op-tint)" strokeWidth="2.5" />
           </g>
-          {Array.from({ length: 9 }, (_, i) => <circle key={i} data-drop r={1.6 + ((i * 7) % 3) * 0.7} fill="var(--fk-color-accent-default)" opacity="0" />)}
           <line data-part="base" y1={BASE} y2={BASE} stroke="var(--fk-color-border-default)" />
           <text x="0" y={BASE + 20}>3 AM</text>
           <text data-part="axis-noon" y={BASE + 20} textAnchor="middle">Noon</text>
