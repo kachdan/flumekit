@@ -18,7 +18,7 @@ export function ScreenSkeleton({ route }: { route: string }) {
     return (
       <div className="op-grid op-grid--overview">
         <div className="op-col">
-          {route === "overview" && <div className="op-card op-stack"><Skeleton width="40%" height={20} /><Skeleton shape="container" height={124} /><Skeleton width="80%" /></div>}
+          {route === "overview" && <div className="op-card op-stack"><Skeleton width="40%" height={20} /><Skeleton shape="container" height={214} /></div>}
           <div className="op-card"><Rows n={route === "overview" ? 8 : 7} cols="96px 1fr 120px 80px" /></div>
         </div>
         <div className="op-card op-stack"><Skeleton width="50%" /><Skeleton height={24} width="85%" /><SkeletonText lines={3} /><Skeleton shape="container" height={140} /><Skeleton shape="control" width="60%" /></div>

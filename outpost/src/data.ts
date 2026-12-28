@@ -21,6 +21,7 @@ export const alerts: Alert[] = [
   { id: "4801", severity: "medium", title: "Unsigned driver loaded", source: "Endpoint", target: "wh-pc-022", owner: "Unassigned", status: "Open", seen: "1h" },
   { id: "4796", severity: "medium", title: "Outbound traffic to a new domain", source: "Network", target: "dock-cam-07", owner: "Unassigned", status: "Open", seen: "2h" },
   { id: "4790", severity: "medium", title: "Disabled antivirus on a kiosk", source: "Endpoint", target: "yard-kiosk-3", owner: "Sam Okafor", status: "Open", seen: "3h" },
+  { id: "4752", severity: "medium", title: "Burst of failed sign ins at lunch", source: "Identity", target: "guest-wifi", owner: "Sam Okafor", status: "Resolved", seen: "14h" },
   { id: "4788", severity: "low", title: "Port scan from a known scanner", source: "Network", target: "edge-fw-02", owner: "Auto", status: "Closed by rule", seen: "3h" },
   { id: "4781", severity: "low", title: "Expired certificate on intranet site", source: "Cloud", target: "intranet-01", owner: "Unassigned", status: "Open", seen: "4h" },
   { id: "4776", severity: "low", title: "Too many failed badge reads", source: "Physical", target: "dock-door-2", owner: "Unassigned", status: "Open", seen: "5h" },

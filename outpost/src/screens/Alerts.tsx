@@ -27,7 +27,7 @@ export function Alerts() {
   const count = (g: "severity" | "status" | "source", v: string) => inView.filter((a) => pass(a, g) && a[g] === v).length;
   const groups = [
     { id: "severity", label: "Severity", options: (["critical", "high", "medium", "low"] as const).map((v) => ({ value: v, label: <Badge severity={v} />, name: v[0].toUpperCase() + v.slice(1), count: count("severity", v) })) },
-    { id: "status", label: "Status", options: ["Open", "Investigating", "Closed by rule"].map((v) => ({ value: v, label: v, count: count("status", v) })) },
+    { id: "status", label: "Status", options: ["Open", "Investigating", "Resolved", "Closed by rule"].map((v) => ({ value: v, label: v, count: count("status", v) })) },
     { id: "source", label: "Source", options: ["Network", "Endpoint", "Identity", "Cloud", "Physical"].map((v) => ({ value: v, label: v, count: count("source", v) })) },
   ];
   const shown = rows.filter((r) => picked.has(r.id));

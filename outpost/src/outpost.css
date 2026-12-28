@@ -1,12 +1,11 @@
 /* Outpost, a concept product built only from FlumeKit tokens and components. */
 :root {
   --op-side: 232px;
-  --op-flume-raw: var(--fk-color-neutral-500);
-  --op-flume-grouped: var(--fk-color-violet-500);
-  --op-flume-look: var(--fk-color-status-warning-default);
-  --op-flume-now: var(--fk-color-status-danger-default);
+  --op-water-bar: var(--fk-color-neutral-400);
+  --op-water-now: var(--fk-color-status-danger-default);
+  --op-water-now-deep: var(--fk-color-red-400);
 }
-[data-theme="dark"] { --op-flume-grouped: var(--fk-color-violet-300); }
+[data-theme="dark"] { --op-water-bar: var(--fk-color-neutral-500); --op-water-now-deep: var(--fk-color-red-500); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -108,25 +107,31 @@ svg { flex: none; }
 .op-grid--overview { grid-template-columns: minmax(0, 1fr) 360px; }
 .op-grid--split { grid-template-columns: minmax(0, 1fr) 360px; }
 .op-col { display: grid; gap: var(--fk-space-5); min-width: 0; }
-.op-flume-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fk-space-5); }
-.op-flume-card__head { display: flex; gap: var(--fk-space-5); align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
-.op-flume-card__head .op-muted:not(.op-small) { margin-top: var(--fk-space-1); }
-.op-flume-wrap { width: 100%; min-width: 0; }
-.op-flume { display: block; width: 100%; height: 124px; overflow: visible; }
-/* Drawn in once, left to right, the way the events flow. */
-.op-flume__reveal { transform-origin: 0 0; transform-box: fill-box; animation: op-flume-draw 900ms var(--fk-motion-easing-standard) both; }
-@keyframes op-flume-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-/* Then a slow drift inside the bands, like water in a channel. Never a pulse. */
-.op-flume__sheen { animation: op-flume-sheen 7s linear 900ms infinite; }
-@keyframes op-flume-sheen { from { transform: translateX(0); } to { transform: translateX(var(--op-w)); } }
-@media (prefers-reduced-motion: reduce) { .op-flume__reveal, .op-flume__sheen { animation: none; } .op-flume__sheen { display: none; } }
-.op-flume__glow { opacity: 0.55; }
-.op-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--fk-space-4); }
-.op-stage { display: flex; flex-direction: column-reverse; gap: 2px; }
-.op-stage dd { font: var(--fk-type-h2-weight) var(--fk-type-h2-size)/var(--fk-type-h2-line-height) var(--fk-font-family-sans); font-variant-numeric: tabular-nums; }
-.op-stage dt { color: var(--fk-color-text-muted); font-size: var(--fk-type-caption-size); }
-.op-stage--look dd { color: var(--fk-color-status-warning-text); }
-.op-stage--now dd { color: var(--fk-color-status-danger-text); }
+/* The water level: the line is a usual day, the bars are what really happened. */
+.op-water { position: relative; overflow: hidden; padding-bottom: var(--fk-space-5); }
+.op-water__head { display: flex; gap: var(--fk-space-4); align-items: flex-start; justify-content: space-between; }
+.op-water__title { font: var(--fk-type-h2-weight) var(--fk-type-h2-size)/var(--fk-type-h2-line-height) var(--fk-font-family-sans); letter-spacing: var(--fk-type-h2-letter-spacing); }
+.op-water__total { margin-top: var(--fk-space-1); font-variant-numeric: tabular-nums; }
+.op-water__controls { display: flex; gap: var(--fk-space-3); }
+.op-water__plot { position: relative; margin-top: var(--fk-space-2); border-radius: var(--fk-radius-control); touch-action: pan-y; }
+.op-water__plot:focus-visible { outline: var(--fk-focus-width) solid var(--fk-color-focus-ring); outline-offset: var(--fk-space-2); }
+.op-water__plot svg { display: block; width: 100%; overflow: visible; }
+.op-water__plot text { font: var(--fk-font-weight-medium) var(--fk-type-caption-size) var(--fk-font-family-sans); fill: var(--fk-color-text-muted); }
+.op-water__plot .op-water__usual { fill: var(--fk-color-accent-default); }
+.op-water__plot .op-water__noon { fill: var(--fk-color-status-info-text); font-weight: var(--fk-font-weight-semibold); font-size: var(--fk-type-body-sm-size); }
+.op-water__plot .op-water__now { fill: var(--fk-color-status-danger-text); font-weight: var(--fk-font-weight-semibold); font-size: 20px; }
+.op-water__tip { position: absolute; z-index: 2; pointer-events: none; padding: var(--fk-space-3) var(--fk-space-4); border-radius: var(--fk-radius-control); white-space: nowrap;
+  background: var(--fk-color-bg-inverse); color: var(--fk-color-text-inverse); font-size: var(--fk-type-caption-size); line-height: var(--fk-type-caption-line-height); }
+.op-water__tip strong { display: block; font-weight: var(--fk-font-weight-semibold); }
+.op-water__tip[data-side="above"] { transform: translate(-50%, calc(-100% - 8px)); }
+.op-water__tip[data-side="start"] { transform: translateY(calc(-100% - 8px)); }
+.op-water__tip[data-side="left"] { transform: translateX(calc(-100% - 8px)); }
+/* Alerts land in the table as their hour breaks the surface. */
+.op-main .fk-table__row { transition: opacity 350ms var(--fk-motion-easing-standard), transform 450ms var(--fk-motion-easing-standard); }
+.op-main .fk-table__row[data-waiting] { opacity: 0; transform: translateY(-10px); }
+.op-main .fk-table__row[data-linked]:not(.fk-table__row--selected) { background: var(--fk-color-action-subtle-hover); }
+@media (prefers-reduced-motion: reduce) { .op-main .fk-table__row { transition: none; } }
+@media (max-width: 760px) { .op-water__title { font-size: var(--fk-type-h3-size); line-height: var(--fk-type-h3-line-height); min-height: calc(2 * var(--fk-type-h3-line-height)); } }
 .op-filters { display: flex; align-items: center; gap: var(--fk-space-3); flex-wrap: wrap; padding: var(--fk-space-3) var(--fk-space-4); border-bottom: var(--fk-stroke-default) solid var(--fk-color-border-default); }
 .op-select {
   all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: var(--fk-space-2);
@@ -221,7 +226,7 @@ svg { flex: none; }
 .op-week { display: flex; gap: var(--fk-space-2); align-items: flex-end; height: 92px; }
 .op-week__day { display: grid; justify-items: center; gap: var(--fk-space-1); }
 .op-week__bar { width: 32px; border-radius: 2px; background: var(--fk-color-border-control); }
-.op-week__bar[data-today] { background: var(--op-flume-grouped); }
+.op-week__bar[data-today] { background: var(--fk-color-accent-default); }
 .op-reports { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--fk-space-4); }
 .op-report { display: grid; gap: var(--fk-space-3); }
 .op-report[data-dashed] { background: transparent; border-style: dashed; }
@@ -264,7 +269,6 @@ svg { flex: none; }
   .op-search { flex: 1 1 100%; width: auto; }
   .op-main { padding: var(--fk-space-4); }
   .op-card--flush { overflow-x: auto; }
-  .op-stages { grid-template-columns: 1fr 1fr; }
   .op-reports, .op-two, .op-settings { grid-template-columns: 1fr; }
   .op-subnav { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }
   .op-subnav a { flex: none; white-space: nowrap; }
@@ -272,7 +276,7 @@ svg { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .op-toast, .op-timeline li { transition: none; } }
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
-  .op-flume__glow, .op-flume__sheen { display: none; }
+  .op-water__tint { display: none; }
   .op-play { background-image: none; background-color: var(--fk-color-action-primary); box-shadow: none; }
 }
 .op-rowlink.op-mono { font-family: var(--fk-font-family-mono); }
@@ -300,7 +304,6 @@ svg { flex: none; }
 .op-live__pill { display: inline-flex; align-items: center; gap: var(--fk-space-2); padding: 2px var(--fk-space-3); border-radius: var(--fk-radius-pill); background: var(--fk-color-status-danger-subtle); color: var(--fk-color-status-danger-text); font: var(--fk-type-label-weight) var(--fk-type-caption-size)/var(--fk-type-caption-line-height) var(--fk-font-family-sans); }
 .op-live__jump { all: unset; cursor: pointer; border-radius: 4px; color: var(--fk-color-accent-default); font: var(--fk-type-label-weight) var(--fk-type-caption-size)/var(--fk-type-caption-line-height) var(--fk-font-family-sans); }
 .op-live__jump:focus-visible { outline: var(--fk-focus-width) solid var(--fk-color-focus-ring); outline-offset: var(--fk-focus-offset); }
-.op-flume-card .fk-health { margin-top: var(--fk-space-2); }
 
 /* Live: a slow pulse on the dot, calm but clearly now. Still under reduced motion. */
 .op-live__dot { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }

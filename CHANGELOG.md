@@ -4,6 +4,7 @@ FlumeKit follows semantic versioning. Before 1.0, a minor version can change a c
 
 ## Unreleased
 
+- Outpost: the water level replaces the flume and the health strip on the Overview. The line is a usual day, the bars are what really happened, and the chart and the alert table light each other up. Pause and Replay, arrow keys, still under reduced motion. The Health strip component stays in the library.
 - Outpost flume: drawn at the real width so corners never stretch on wide screens; square joins where bands meet stages; draws in left to right on load, then a slow sheen drifts through the bands. Still under reduced motion.
 - New components: Menu, Dialog, Toast. Incident card can open in place (onOpen).
 - Outpost: every control works. Filter menus and Add filter on the Overview, More and Assign on alerts, undo on changes, search on every list, New incident dialog, open and move incidents (or drag them), bulk resolve and isolate, Load more, Export CSV, Add device, Sign out everywhere with a confirm, report dialogs, Custom report, Settings sections, Cancel and Save. Phone nav scrolls without a visible bar.
