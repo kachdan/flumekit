@@ -11,6 +11,7 @@ import { Identities } from "./screens/Identities";
 import { Reports } from "./screens/Reports";
 import { Settings } from "./screens/Settings";
 import { ScreenSkeleton } from "./ScreenSkeleton";
+import { demoTheme } from "./demo";
 
 type Route = "overview" | "alerts" | "incidents" | "devices" | "identities" | "reports" | "settings";
 
@@ -40,7 +41,7 @@ function readRoute(): Route {
 
 export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">(demoTheme);
   const [range, setRange] = useState("1d");
   const [creating, setCreating] = useState(false);
   const store = useStore();

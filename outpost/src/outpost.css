@@ -362,3 +362,7 @@ svg { flex: none; }
 .op-filters-toggle { margin-bottom: var(--fk-space-3); }
 .op-panel:focus { outline: none; }
 .op-card--flush.op-card--menus { overflow: visible; }
+
+/* Inside the design system page: nothing moves on its own. */
+[data-demo] *, [data-demo] *::before, [data-demo] *::after { animation: none !important; }
+[data-demo] body { overflow: hidden; }
