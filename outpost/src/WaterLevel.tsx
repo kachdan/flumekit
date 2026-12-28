@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import { isDemo } from "./demo";
 
 /** Events per hour, 3 AM to now (just after 2 AM). Adds up to 1,912. */
 const events = [52, 56, 60, 65, 54, 46, 43, 49, 57, 148, 92, 62, 55, 52, 61, 67, 59, 54, 58, 77, 83, 96, 142, 324];
@@ -31,7 +32,7 @@ function hourName(i: number) {
 /** "14m" is this hour, "2h" is 2 hours back. */
 export const hourOf = (seen: string) => (seen.endsWith("h") ? NOW - parseInt(seen, 10) : NOW);
 
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = () => isDemo || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // The full story plays on the first visit. Coming back to the page shows the result right away.
 let played = false;
 
